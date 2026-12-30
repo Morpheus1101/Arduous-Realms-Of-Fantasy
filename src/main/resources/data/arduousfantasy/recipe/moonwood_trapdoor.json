@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:moonwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:moonwood_trapdoor",
+    "count": 2
+  }
+}

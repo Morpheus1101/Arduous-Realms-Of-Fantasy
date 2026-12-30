@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/frostwood_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/frostwood_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/frostwood_planks"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/moonveil_forest_bloom"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/moonveil_forest_bloom_folded"
+    }
+  }
+}

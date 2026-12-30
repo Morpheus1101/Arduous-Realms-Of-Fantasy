@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:verdantwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:verdantwood_pressure_plate",
+    "count": 1
+  }
+}

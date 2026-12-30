@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:glasswood_branch"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:glasswood_planks",
+    "count": 4
+  }
+}

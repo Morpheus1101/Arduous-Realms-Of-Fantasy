@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/violet_marshlands_frond_folded"
+  },
+  "render_type": "minecraft:cutout"
+}

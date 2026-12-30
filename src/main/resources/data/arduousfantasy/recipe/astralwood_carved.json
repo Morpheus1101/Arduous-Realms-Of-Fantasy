@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:astralwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:astralwood_carved",
+    "count": 4
+  }
+}

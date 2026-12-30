@@ -1,0 +1,13 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "arch",
+    "body": {
+      "Name": "arduousfantasy:ivory_highlands_stone"
+    },
+    "accent": {
+      "Name": "arduousfantasy:aurora_crystal"
+    },
+    "size": 6
+  }
+}

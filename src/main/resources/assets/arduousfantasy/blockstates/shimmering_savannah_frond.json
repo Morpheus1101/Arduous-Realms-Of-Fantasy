@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/shimmering_savannah_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/shimmering_savannah_frond_folded"
+    }
+  }
+}

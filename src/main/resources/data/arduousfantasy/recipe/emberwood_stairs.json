@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:emberwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:emberwood_stairs",
+    "count": 4
+  }
+}

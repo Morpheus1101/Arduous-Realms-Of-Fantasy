@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:phantomwood_planks"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:phantomwood_button",
+    "count": 1
+  }
+}

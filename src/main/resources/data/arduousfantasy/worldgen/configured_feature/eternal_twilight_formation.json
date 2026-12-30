@@ -1,0 +1,18 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "titan",
+    "body": {
+      "Name": "arduousfantasy:twilightwood_log"
+    },
+    "accent": {
+      "Name": "arduousfantasy:twilightwood_leaves",
+      "Properties": {
+        "persistent": "true",
+        "distance": "1",
+        "waterlogged": "false"
+      }
+    },
+    "size": 62
+  }
+}

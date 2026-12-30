@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/whisperwood_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/whisperwood_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/whisperwood_planks"
+    }
+  }
+}

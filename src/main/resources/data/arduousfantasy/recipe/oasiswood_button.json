@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:oasiswood_planks"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:oasiswood_button",
+    "count": 1
+  }
+}

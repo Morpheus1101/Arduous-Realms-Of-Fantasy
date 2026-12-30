@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "arduousfantasy:block/cloudwood_log",
+    "end": "arduousfantasy:block/cloudwood_log_top"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/amethyst_woodlands_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/amethyst_woodlands_sporepod_folded"
+    }
+  }
+}

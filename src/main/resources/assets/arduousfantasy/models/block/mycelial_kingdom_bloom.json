@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/mycelial_kingdom_bloom"
+  },
+  "render_type": "minecraft:cutout"
+}

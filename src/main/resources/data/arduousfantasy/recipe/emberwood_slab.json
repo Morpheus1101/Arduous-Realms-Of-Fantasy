@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:emberwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:emberwood_slab",
+    "count": 6
+  }
+}

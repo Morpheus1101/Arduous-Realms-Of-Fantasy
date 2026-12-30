@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "arduousfantasy:emberwood_log"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:emberwood_wood",
+    "count": 3
+  }
+}

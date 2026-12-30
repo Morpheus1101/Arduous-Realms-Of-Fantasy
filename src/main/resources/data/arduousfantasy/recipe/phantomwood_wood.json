@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "arduousfantasy:phantomwood_log"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:phantomwood_wood",
+    "count": 3
+  }
+}

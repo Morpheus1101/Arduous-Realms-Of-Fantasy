@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "arduousfantasy:block/emeraldwood_wood"
+    },
+    "axis=x": {
+      "model": "arduousfantasy:block/emeraldwood_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "arduousfantasy:block/emeraldwood_wood_horizontal",
+      "x": 90
+    }
+  }
+}

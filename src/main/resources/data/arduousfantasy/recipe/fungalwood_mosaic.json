@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "arduousfantasy:fungalwood_slab"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:fungalwood_mosaic",
+    "count": 1
+  }
+}

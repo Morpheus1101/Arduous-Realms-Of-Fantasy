@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:fungalwood_branch"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:fungalwood_planks",
+    "count": 4
+  }
+}

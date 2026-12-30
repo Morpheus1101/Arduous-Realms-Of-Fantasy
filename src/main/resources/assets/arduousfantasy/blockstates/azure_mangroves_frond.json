@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/azure_mangroves_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/azure_mangroves_frond_folded"
+    }
+  }
+}

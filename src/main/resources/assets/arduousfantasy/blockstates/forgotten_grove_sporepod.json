@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/forgotten_grove_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/forgotten_grove_sporepod_folded"
+    }
+  }
+}

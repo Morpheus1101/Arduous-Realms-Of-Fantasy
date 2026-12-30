@@ -1,0 +1,13 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "cave",
+    "body": {
+      "Name": "arduousfantasy:opal_caverns_stone"
+    },
+    "accent": {
+      "Name": "arduousfantasy:opal_crystal"
+    },
+    "size": 6
+  }
+}

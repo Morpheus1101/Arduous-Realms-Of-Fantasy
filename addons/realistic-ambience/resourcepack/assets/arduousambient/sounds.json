@@ -1,0 +1,362 @@
+{
+  "biome.luminescent_wilds": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/luminescent_wilds",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.celestial_highlands": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/celestial_highlands",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.spiritwood_sanctuary": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/spiritwood_sanctuary",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.primordial_expanse": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/primordial_expanse",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.luminous_reefs": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/luminous_reefs",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.amethyst_woodlands": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/amethyst_woodlands",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.ancient_titanwood_forest": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/ancient_titanwood_forest",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.moonveil_forest": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/moonveil_forest",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.shadowthorn_woods": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/shadowthorn_woods",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.golden_evergrove": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/golden_evergrove",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.crystalline_wastes": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/crystalline_wastes",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.emberfall_badlands": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/emberfall_badlands",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.frostfire_glades": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/frostfire_glades",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.mycelial_kingdom": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/mycelial_kingdom",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.subterranean_eden": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/subterranean_eden",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.dreamweaver_forest": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/dreamweaver_forest",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.astral_meadows": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/astral_meadows",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.violet_marshlands": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/violet_marshlands",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.obsidian_grove": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/obsidian_grove",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.emerald_basin": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/emerald_basin",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.sapphire_coast": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/sapphire_coast",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.whispering_fen": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/whispering_fen",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.bloodroot_forest": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/bloodroot_forest",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.rainbow_canopy": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/rainbow_canopy",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.celestial_plains": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/celestial_plains",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.forgotten_grove": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/forgotten_grove",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.glasswood_forest": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/glasswood_forest",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.thunderpeak_mountains": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/thunderpeak_mountains",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.azure_mangroves": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/azure_mangroves",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.enchanted_oasis": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/enchanted_oasis",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.eternal_twilight": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/eternal_twilight",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.shimmering_savannah": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/shimmering_savannah",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.ivory_highlands": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/ivory_highlands",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.arcane_wetlands": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/arcane_wetlands",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.sunfire_forest": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/sunfire_forest",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.cloudwood_isles": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/cloudwood_isles",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.abyssal_gardens": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/abyssal_gardens",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.opal_caverns": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/opal_caverns",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.verdant_hollows": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/verdant_hollows",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "biome.phantom_marsh": {
+    "sounds": [
+      {
+        "name": "arduousambient:biome/phantom_marsh",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  }
+}

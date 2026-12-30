@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_left_open",
+  "textures": {
+    "bottom": "arduousfantasy:block/sunwood_door_bottom",
+    "top": "arduousfantasy:block/sunwood_door_top"
+  },
+  "render_type": "minecraft:cutout"
+}

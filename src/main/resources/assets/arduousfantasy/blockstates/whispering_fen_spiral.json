@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/whispering_fen_spiral"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/whispering_fen_spiral_folded"
+    }
+  }
+}

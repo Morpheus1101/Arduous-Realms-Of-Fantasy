@@ -1,0 +1,2372 @@
+{
+  "woods": [
+    {
+      "id": "luminwood",
+      "tree": "jungle_tree",
+      "leaf_light": 8
+    },
+    {
+      "id": "spiritwood",
+      "tree": "cherry",
+      "leaf_light": 7
+    },
+    {
+      "id": "titanwood",
+      "tree": "mega_spruce",
+      "leaf_light": 0
+    },
+    {
+      "id": "crystalwood",
+      "tree": "spruce",
+      "leaf_light": 4
+    },
+    {
+      "id": "shadowthorn",
+      "tree": "acacia",
+      "leaf_light": 2
+    },
+    {
+      "id": "frostwood",
+      "tree": "pine",
+      "leaf_light": 4
+    },
+    {
+      "id": "emberwood",
+      "tree": "acacia",
+      "leaf_light": 7
+    },
+    {
+      "id": "moonwood",
+      "tree": "cherry",
+      "leaf_light": 3
+    },
+    {
+      "id": "prismwood",
+      "tree": "fancy_oak",
+      "leaf_light": 5
+    },
+    {
+      "id": "dreamwood",
+      "tree": "cherry",
+      "leaf_light": 4
+    },
+    {
+      "id": "astralwood",
+      "tree": "fancy_oak",
+      "leaf_light": 5
+    },
+    {
+      "id": "mirewood",
+      "tree": "oak",
+      "leaf_light": 1
+    },
+    {
+      "id": "obsidianwood",
+      "tree": "spruce",
+      "leaf_light": 3
+    },
+    {
+      "id": "emeraldwood",
+      "tree": "jungle_tree",
+      "leaf_light": 0
+    },
+    {
+      "id": "sapphirewood",
+      "tree": "acacia",
+      "leaf_light": 2
+    },
+    {
+      "id": "whisperwood",
+      "tree": "cherry",
+      "leaf_light": 0
+    },
+    {
+      "id": "bloodroot",
+      "tree": "fancy_oak",
+      "leaf_light": 2
+    },
+    {
+      "id": "glasswood",
+      "tree": "spruce",
+      "leaf_light": 5
+    },
+    {
+      "id": "stormwood",
+      "tree": "pine",
+      "leaf_light": 2
+    },
+    {
+      "id": "azurewood",
+      "tree": "jungle_tree",
+      "leaf_light": 4
+    },
+    {
+      "id": "oasiswood",
+      "tree": "acacia",
+      "leaf_light": 0
+    },
+    {
+      "id": "twilightwood",
+      "tree": "fancy_oak",
+      "leaf_light": 4
+    },
+    {
+      "id": "sunwood",
+      "tree": "acacia",
+      "leaf_light": 1
+    },
+    {
+      "id": "ivorywood",
+      "tree": "oak",
+      "leaf_light": 0
+    },
+    {
+      "id": "arcanewood",
+      "tree": "cherry",
+      "leaf_light": 5
+    },
+    {
+      "id": "cloudwood",
+      "tree": "fancy_oak",
+      "leaf_light": 3
+    },
+    {
+      "id": "opalwood",
+      "tree": "oak",
+      "leaf_light": 6
+    },
+    {
+      "id": "verdantwood",
+      "tree": "jungle_tree",
+      "leaf_light": 0
+    },
+    {
+      "id": "phantomwood",
+      "tree": "cherry",
+      "leaf_light": 4
+    },
+    {
+      "id": "fungalwood",
+      "tree": "oak",
+      "leaf_light": 5
+    }
+  ],
+  "biomes": [
+    {
+      "id": "luminescent_wilds",
+      "wood": "luminwood",
+      "secondary": "prismwood",
+      "type": "forest",
+      "formation": "titan",
+      "temperature": 0.9,
+      "rainfall": 0.95,
+      "alien": true
+    },
+    {
+      "id": "celestial_highlands",
+      "wood": "cloudwood",
+      "secondary": "astralwood",
+      "type": "mountain",
+      "formation": "island",
+      "temperature": 0.35,
+      "rainfall": 0.6,
+      "alien": true
+    },
+    {
+      "id": "spiritwood_sanctuary",
+      "wood": "spiritwood",
+      "secondary": "dreamwood",
+      "type": "forest",
+      "formation": "titan",
+      "temperature": 0.7,
+      "rainfall": 0.8,
+      "alien": true
+    },
+    {
+      "id": "primordial_expanse",
+      "wood": "titanwood",
+      "secondary": "emeraldwood",
+      "type": "forest",
+      "formation": "titan",
+      "temperature": 1.0,
+      "rainfall": 0.95,
+      "alien": true
+    },
+    {
+      "id": "luminous_reefs",
+      "wood": "luminwood",
+      "secondary": "sapphirewood",
+      "type": "ocean",
+      "formation": "spire",
+      "temperature": 0.8,
+      "rainfall": 1,
+      "alien": true
+    },
+    {
+      "id": "amethyst_woodlands",
+      "wood": "crystalwood",
+      "secondary": "arcanewood",
+      "type": "forest",
+      "formation": "spire",
+      "temperature": 0.6,
+      "rainfall": 0.7,
+      "alien": false
+    },
+    {
+      "id": "ancient_titanwood_forest",
+      "wood": "titanwood",
+      "secondary": "verdantwood",
+      "type": "forest",
+      "formation": "titan",
+      "temperature": 0.6,
+      "rainfall": 0.8,
+      "alien": false
+    },
+    {
+      "id": "moonveil_forest",
+      "wood": "moonwood",
+      "secondary": "whisperwood",
+      "type": "forest",
+      "formation": "arch",
+      "temperature": 0.4,
+      "rainfall": 0.6,
+      "alien": false
+    },
+    {
+      "id": "shadowthorn_woods",
+      "wood": "shadowthorn",
+      "secondary": "bloodroot",
+      "type": "forest",
+      "formation": "arch",
+      "temperature": 0.6,
+      "rainfall": 0.5,
+      "alien": false
+    },
+    {
+      "id": "golden_evergrove",
+      "wood": "sunwood",
+      "secondary": "ivorywood",
+      "type": "forest",
+      "formation": "spire",
+      "temperature": 0.8,
+      "rainfall": 0.55,
+      "alien": false
+    },
+    {
+      "id": "crystalline_wastes",
+      "wood": "crystalwood",
+      "secondary": "glasswood",
+      "type": "dry",
+      "formation": "spire",
+      "temperature": 1.25,
+      "rainfall": 0,
+      "alien": true
+    },
+    {
+      "id": "emberfall_badlands",
+      "wood": "emberwood",
+      "secondary": "obsidianwood",
+      "type": "dry",
+      "formation": "spire",
+      "temperature": 1.8,
+      "rainfall": 0,
+      "alien": false
+    },
+    {
+      "id": "frostfire_glades",
+      "wood": "frostwood",
+      "secondary": "moonwood",
+      "type": "cold",
+      "formation": "spire",
+      "temperature": -0.35,
+      "rainfall": 0.5,
+      "alien": false
+    },
+    {
+      "id": "mycelial_kingdom",
+      "wood": "fungalwood",
+      "secondary": "dreamwood",
+      "type": "forest",
+      "formation": "fungus",
+      "temperature": 0.7,
+      "rainfall": 0.9,
+      "alien": true
+    },
+    {
+      "id": "subterranean_eden",
+      "wood": "luminwood",
+      "secondary": "verdantwood",
+      "type": "cave",
+      "formation": "cave",
+      "temperature": 0.7,
+      "rainfall": 0.9,
+      "alien": true
+    },
+    {
+      "id": "dreamweaver_forest",
+      "wood": "dreamwood",
+      "secondary": "spiritwood",
+      "type": "forest",
+      "formation": "arch",
+      "temperature": 0.65,
+      "rainfall": 0.8,
+      "alien": false
+    },
+    {
+      "id": "astral_meadows",
+      "wood": "astralwood",
+      "secondary": "cloudwood",
+      "type": "meadow",
+      "formation": "spire",
+      "temperature": 0.4,
+      "rainfall": 0.5,
+      "alien": true
+    },
+    {
+      "id": "violet_marshlands",
+      "wood": "mirewood",
+      "secondary": "dreamwood",
+      "type": "wetland",
+      "formation": "fungus",
+      "temperature": 0.8,
+      "rainfall": 0.95,
+      "alien": true
+    },
+    {
+      "id": "obsidian_grove",
+      "wood": "obsidianwood",
+      "secondary": "shadowthorn",
+      "type": "forest",
+      "formation": "spire",
+      "temperature": 0.9,
+      "rainfall": 0.4,
+      "alien": false
+    },
+    {
+      "id": "emerald_basin",
+      "wood": "emeraldwood",
+      "secondary": "verdantwood",
+      "type": "forest",
+      "formation": "arch",
+      "temperature": 0.85,
+      "rainfall": 0.95,
+      "alien": false
+    },
+    {
+      "id": "sapphire_coast",
+      "wood": "sapphirewood",
+      "secondary": "azurewood",
+      "type": "coast",
+      "formation": "spire",
+      "temperature": 0.65,
+      "rainfall": 0.75,
+      "alien": true
+    },
+    {
+      "id": "whispering_fen",
+      "wood": "whisperwood",
+      "secondary": "mirewood",
+      "type": "wetland",
+      "formation": "arch",
+      "temperature": 0.4,
+      "rainfall": 0.9,
+      "alien": false
+    },
+    {
+      "id": "bloodroot_forest",
+      "wood": "bloodroot",
+      "secondary": "shadowthorn",
+      "type": "forest",
+      "formation": "titan",
+      "temperature": 0.8,
+      "rainfall": 0.65,
+      "alien": false
+    },
+    {
+      "id": "rainbow_canopy",
+      "wood": "prismwood",
+      "secondary": "dreamwood",
+      "type": "forest",
+      "formation": "titan",
+      "temperature": 0.8,
+      "rainfall": 0.95,
+      "alien": true
+    },
+    {
+      "id": "celestial_plains",
+      "wood": "astralwood",
+      "secondary": "ivorywood",
+      "type": "meadow",
+      "formation": "arch",
+      "temperature": 0.5,
+      "rainfall": 0.5,
+      "alien": false
+    },
+    {
+      "id": "forgotten_grove",
+      "wood": "ivorywood",
+      "secondary": "titanwood",
+      "type": "forest",
+      "formation": "arch",
+      "temperature": 0.5,
+      "rainfall": 0.7,
+      "alien": false
+    },
+    {
+      "id": "glasswood_forest",
+      "wood": "glasswood",
+      "secondary": "crystalwood",
+      "type": "forest",
+      "formation": "spire",
+      "temperature": 0.55,
+      "rainfall": 0.75,
+      "alien": true
+    },
+    {
+      "id": "thunderpeak_mountains",
+      "wood": "stormwood",
+      "secondary": "frostwood",
+      "type": "mountain",
+      "formation": "spire",
+      "temperature": 0.1,
+      "rainfall": 0.6,
+      "alien": false
+    },
+    {
+      "id": "azure_mangroves",
+      "wood": "azurewood",
+      "secondary": "luminwood",
+      "type": "coast",
+      "formation": "arch",
+      "temperature": 0.9,
+      "rainfall": 0.95,
+      "alien": true
+    },
+    {
+      "id": "enchanted_oasis",
+      "wood": "oasiswood",
+      "secondary": "emeraldwood",
+      "type": "dry",
+      "formation": "arch",
+      "temperature": 1.4,
+      "rainfall": 0.25,
+      "alien": false
+    },
+    {
+      "id": "eternal_twilight",
+      "wood": "twilightwood",
+      "secondary": "phantomwood",
+      "type": "forest",
+      "formation": "titan",
+      "temperature": 0.4,
+      "rainfall": 0.55,
+      "alien": true
+    },
+    {
+      "id": "shimmering_savannah",
+      "wood": "sunwood",
+      "secondary": "oasiswood",
+      "type": "meadow",
+      "formation": "spire",
+      "temperature": 1.25,
+      "rainfall": 0.2,
+      "alien": false
+    },
+    {
+      "id": "ivory_highlands",
+      "wood": "ivorywood",
+      "secondary": "moonwood",
+      "type": "mountain",
+      "formation": "arch",
+      "temperature": 0.2,
+      "rainfall": 0.55,
+      "alien": false
+    },
+    {
+      "id": "arcane_wetlands",
+      "wood": "arcanewood",
+      "secondary": "mirewood",
+      "type": "wetland",
+      "formation": "fungus",
+      "temperature": 0.7,
+      "rainfall": 0.9,
+      "alien": false
+    },
+    {
+      "id": "sunfire_forest",
+      "wood": "emberwood",
+      "secondary": "sunwood",
+      "type": "forest",
+      "formation": "spire",
+      "temperature": 1.05,
+      "rainfall": 0.4,
+      "alien": false
+    },
+    {
+      "id": "cloudwood_isles",
+      "wood": "cloudwood",
+      "secondary": "glasswood",
+      "type": "mountain",
+      "formation": "island",
+      "temperature": 0.3,
+      "rainfall": 0.7,
+      "alien": true
+    },
+    {
+      "id": "abyssal_gardens",
+      "wood": "phantomwood",
+      "secondary": "luminwood",
+      "type": "ocean",
+      "formation": "spire",
+      "temperature": 0.35,
+      "rainfall": 1,
+      "alien": true
+    },
+    {
+      "id": "opal_caverns",
+      "wood": "opalwood",
+      "secondary": "crystalwood",
+      "type": "cave",
+      "formation": "cave",
+      "temperature": 0.5,
+      "rainfall": 0.6,
+      "alien": true
+    },
+    {
+      "id": "verdant_hollows",
+      "wood": "verdantwood",
+      "secondary": "emeraldwood",
+      "type": "cave",
+      "formation": "cave",
+      "temperature": 0.65,
+      "rainfall": 0.8,
+      "alien": false
+    },
+    {
+      "id": "phantom_marsh",
+      "wood": "phantomwood",
+      "secondary": "twilightwood",
+      "type": "wetland",
+      "formation": "arch",
+      "temperature": 0.35,
+      "rainfall": 0.85,
+      "alien": true
+    }
+  ],
+  "plants": [
+    {
+      "id": "luminescent_wilds_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "luminescent_wilds_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "luminescent_wilds_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "luminescent_wilds_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "celestial_highlands_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "celestial_highlands_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "celestial_highlands_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "celestial_highlands_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "spiritwood_sanctuary_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "spiritwood_sanctuary_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "spiritwood_sanctuary_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "spiritwood_sanctuary_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "primordial_expanse_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "primordial_expanse_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "primordial_expanse_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "primordial_expanse_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "luminous_reefs_bloom",
+      "kind": "aquatic",
+      "light": 6
+    },
+    {
+      "id": "luminous_reefs_frond",
+      "kind": "aquatic",
+      "light": 0
+    },
+    {
+      "id": "luminous_reefs_sporepod",
+      "kind": "aquatic",
+      "light": 6
+    },
+    {
+      "id": "luminous_reefs_spiral",
+      "kind": "aquatic",
+      "light": 0
+    },
+    {
+      "id": "amethyst_woodlands_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "amethyst_woodlands_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "amethyst_woodlands_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "amethyst_woodlands_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "ancient_titanwood_forest_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "ancient_titanwood_forest_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "ancient_titanwood_forest_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "ancient_titanwood_forest_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "moonveil_forest_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "moonveil_forest_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "moonveil_forest_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "moonveil_forest_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "shadowthorn_woods_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "shadowthorn_woods_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "shadowthorn_woods_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "shadowthorn_woods_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "golden_evergrove_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "golden_evergrove_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "golden_evergrove_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "golden_evergrove_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "crystalline_wastes_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "crystalline_wastes_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "crystalline_wastes_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "crystalline_wastes_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "emberfall_badlands_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "emberfall_badlands_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "emberfall_badlands_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "emberfall_badlands_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "frostfire_glades_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "frostfire_glades_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "frostfire_glades_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "frostfire_glades_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "mycelial_kingdom_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "mycelial_kingdom_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "mycelial_kingdom_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "mycelial_kingdom_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "subterranean_eden_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "subterranean_eden_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "subterranean_eden_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "subterranean_eden_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "dreamweaver_forest_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "dreamweaver_forest_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "dreamweaver_forest_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "dreamweaver_forest_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "astral_meadows_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "astral_meadows_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "astral_meadows_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "astral_meadows_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "violet_marshlands_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "violet_marshlands_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "violet_marshlands_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "violet_marshlands_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "obsidian_grove_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "obsidian_grove_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "obsidian_grove_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "obsidian_grove_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "emerald_basin_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "emerald_basin_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "emerald_basin_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "emerald_basin_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "sapphire_coast_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "sapphire_coast_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "sapphire_coast_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "sapphire_coast_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "whispering_fen_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "whispering_fen_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "whispering_fen_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "whispering_fen_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "bloodroot_forest_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "bloodroot_forest_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "bloodroot_forest_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "bloodroot_forest_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "rainbow_canopy_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "rainbow_canopy_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "rainbow_canopy_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "rainbow_canopy_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "celestial_plains_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "celestial_plains_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "celestial_plains_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "celestial_plains_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "forgotten_grove_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "forgotten_grove_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "forgotten_grove_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "forgotten_grove_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "glasswood_forest_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "glasswood_forest_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "glasswood_forest_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "glasswood_forest_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "thunderpeak_mountains_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "thunderpeak_mountains_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "thunderpeak_mountains_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "thunderpeak_mountains_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "azure_mangroves_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "azure_mangroves_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "azure_mangroves_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "azure_mangroves_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "enchanted_oasis_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "enchanted_oasis_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "enchanted_oasis_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "enchanted_oasis_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "eternal_twilight_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "eternal_twilight_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "eternal_twilight_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "eternal_twilight_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "shimmering_savannah_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "shimmering_savannah_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "shimmering_savannah_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "shimmering_savannah_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "ivory_highlands_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "ivory_highlands_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "ivory_highlands_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "ivory_highlands_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "arcane_wetlands_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "arcane_wetlands_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "arcane_wetlands_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "arcane_wetlands_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "sunfire_forest_bloom",
+      "kind": "flower",
+      "light": 0
+    },
+    {
+      "id": "sunfire_forest_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "sunfire_forest_sporepod",
+      "kind": "spore",
+      "light": 0
+    },
+    {
+      "id": "sunfire_forest_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "cloudwood_isles_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "cloudwood_isles_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "cloudwood_isles_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "cloudwood_isles_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "abyssal_gardens_bloom",
+      "kind": "aquatic",
+      "light": 6
+    },
+    {
+      "id": "abyssal_gardens_frond",
+      "kind": "aquatic",
+      "light": 0
+    },
+    {
+      "id": "abyssal_gardens_sporepod",
+      "kind": "aquatic",
+      "light": 6
+    },
+    {
+      "id": "abyssal_gardens_spiral",
+      "kind": "aquatic",
+      "light": 0
+    },
+    {
+      "id": "opal_caverns_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "opal_caverns_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "opal_caverns_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "opal_caverns_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "verdant_hollows_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "verdant_hollows_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "verdant_hollows_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "verdant_hollows_spiral",
+      "kind": "reactive",
+      "light": 0
+    },
+    {
+      "id": "phantom_marsh_bloom",
+      "kind": "flower",
+      "light": 6
+    },
+    {
+      "id": "phantom_marsh_frond",
+      "kind": "fern",
+      "light": 0
+    },
+    {
+      "id": "phantom_marsh_sporepod",
+      "kind": "spore",
+      "light": 6
+    },
+    {
+      "id": "phantom_marsh_spiral",
+      "kind": "reactive",
+      "light": 0
+    }
+  ],
+  "stone": [
+    {
+      "id": "luminescent_wilds_stone",
+      "light": 0
+    },
+    {
+      "id": "celestial_highlands_stone",
+      "light": 0
+    },
+    {
+      "id": "spiritwood_sanctuary_stone",
+      "light": 0
+    },
+    {
+      "id": "primordial_expanse_stone",
+      "light": 0
+    },
+    {
+      "id": "luminous_reefs_stone",
+      "light": 0
+    },
+    {
+      "id": "amethyst_woodlands_stone",
+      "light": 0
+    },
+    {
+      "id": "ancient_titanwood_forest_stone",
+      "light": 0
+    },
+    {
+      "id": "moonveil_forest_stone",
+      "light": 0
+    },
+    {
+      "id": "shadowthorn_woods_stone",
+      "light": 0
+    },
+    {
+      "id": "golden_evergrove_stone",
+      "light": 0
+    },
+    {
+      "id": "crystalline_wastes_stone",
+      "light": 0
+    },
+    {
+      "id": "emberfall_badlands_stone",
+      "light": 0
+    },
+    {
+      "id": "frostfire_glades_stone",
+      "light": 0
+    },
+    {
+      "id": "mycelial_kingdom_stone",
+      "light": 0
+    },
+    {
+      "id": "subterranean_eden_stone",
+      "light": 0
+    },
+    {
+      "id": "dreamweaver_forest_stone",
+      "light": 0
+    },
+    {
+      "id": "astral_meadows_stone",
+      "light": 0
+    },
+    {
+      "id": "violet_marshlands_stone",
+      "light": 0
+    },
+    {
+      "id": "obsidian_grove_stone",
+      "light": 0
+    },
+    {
+      "id": "emerald_basin_stone",
+      "light": 0
+    },
+    {
+      "id": "sapphire_coast_stone",
+      "light": 0
+    },
+    {
+      "id": "whispering_fen_stone",
+      "light": 0
+    },
+    {
+      "id": "bloodroot_forest_stone",
+      "light": 0
+    },
+    {
+      "id": "rainbow_canopy_stone",
+      "light": 0
+    },
+    {
+      "id": "celestial_plains_stone",
+      "light": 0
+    },
+    {
+      "id": "forgotten_grove_stone",
+      "light": 0
+    },
+    {
+      "id": "glasswood_forest_stone",
+      "light": 0
+    },
+    {
+      "id": "thunderpeak_mountains_stone",
+      "light": 0
+    },
+    {
+      "id": "azure_mangroves_stone",
+      "light": 0
+    },
+    {
+      "id": "enchanted_oasis_stone",
+      "light": 0
+    },
+    {
+      "id": "eternal_twilight_stone",
+      "light": 0
+    },
+    {
+      "id": "shimmering_savannah_stone",
+      "light": 0
+    },
+    {
+      "id": "ivory_highlands_stone",
+      "light": 0
+    },
+    {
+      "id": "arcane_wetlands_stone",
+      "light": 0
+    },
+    {
+      "id": "sunfire_forest_stone",
+      "light": 0
+    },
+    {
+      "id": "cloudwood_isles_stone",
+      "light": 0
+    },
+    {
+      "id": "abyssal_gardens_stone",
+      "light": 0
+    },
+    {
+      "id": "opal_caverns_stone",
+      "light": 0
+    },
+    {
+      "id": "verdant_hollows_stone",
+      "light": 0
+    },
+    {
+      "id": "phantom_marsh_stone",
+      "light": 0
+    },
+    {
+      "id": "starshard",
+      "light": 7
+    },
+    {
+      "id": "soulcrystal",
+      "light": 10
+    },
+    {
+      "id": "aurora_crystal",
+      "light": 9
+    },
+    {
+      "id": "ember_crystal",
+      "light": 10
+    },
+    {
+      "id": "frost_crystal",
+      "light": 5
+    },
+    {
+      "id": "opal_crystal",
+      "light": 7
+    },
+    {
+      "id": "reefstone",
+      "light": 3
+    },
+    {
+      "id": "skyshale",
+      "light": 0
+    },
+    {
+      "id": "fungal_capstone",
+      "light": 5
+    },
+    {
+      "id": "ancient_runestone",
+      "light": 4
+    }
+  ],
+  "registered_blocks": [
+    "abyssal_gardens_bloom",
+    "abyssal_gardens_frond",
+    "abyssal_gardens_spiral",
+    "abyssal_gardens_sporepod",
+    "abyssal_gardens_stone",
+    "amethyst_woodlands_bloom",
+    "amethyst_woodlands_frond",
+    "amethyst_woodlands_spiral",
+    "amethyst_woodlands_sporepod",
+    "amethyst_woodlands_stone",
+    "ancient_runestone",
+    "ancient_titanwood_forest_bloom",
+    "ancient_titanwood_forest_frond",
+    "ancient_titanwood_forest_spiral",
+    "ancient_titanwood_forest_sporepod",
+    "ancient_titanwood_forest_stone",
+    "arcane_wetlands_bloom",
+    "arcane_wetlands_frond",
+    "arcane_wetlands_spiral",
+    "arcane_wetlands_sporepod",
+    "arcane_wetlands_stone",
+    "arcanewood_branch",
+    "arcanewood_button",
+    "arcanewood_carved",
+    "arcanewood_door",
+    "arcanewood_fence",
+    "arcanewood_fence_gate",
+    "arcanewood_leaves",
+    "arcanewood_log",
+    "arcanewood_mosaic",
+    "arcanewood_planks",
+    "arcanewood_pressure_plate",
+    "arcanewood_root",
+    "arcanewood_sapling",
+    "arcanewood_slab",
+    "arcanewood_stairs",
+    "arcanewood_tendril",
+    "arcanewood_trapdoor",
+    "arcanewood_wood",
+    "astral_meadows_bloom",
+    "astral_meadows_frond",
+    "astral_meadows_spiral",
+    "astral_meadows_sporepod",
+    "astral_meadows_stone",
+    "astralwood_branch",
+    "astralwood_button",
+    "astralwood_carved",
+    "astralwood_door",
+    "astralwood_fence",
+    "astralwood_fence_gate",
+    "astralwood_leaves",
+    "astralwood_log",
+    "astralwood_mosaic",
+    "astralwood_planks",
+    "astralwood_pressure_plate",
+    "astralwood_root",
+    "astralwood_sapling",
+    "astralwood_slab",
+    "astralwood_stairs",
+    "astralwood_tendril",
+    "astralwood_trapdoor",
+    "astralwood_wood",
+    "aurora_crystal",
+    "azure_mangroves_bloom",
+    "azure_mangroves_frond",
+    "azure_mangroves_spiral",
+    "azure_mangroves_sporepod",
+    "azure_mangroves_stone",
+    "azurewood_branch",
+    "azurewood_button",
+    "azurewood_carved",
+    "azurewood_door",
+    "azurewood_fence",
+    "azurewood_fence_gate",
+    "azurewood_leaves",
+    "azurewood_log",
+    "azurewood_mosaic",
+    "azurewood_planks",
+    "azurewood_pressure_plate",
+    "azurewood_root",
+    "azurewood_sapling",
+    "azurewood_slab",
+    "azurewood_stairs",
+    "azurewood_tendril",
+    "azurewood_trapdoor",
+    "azurewood_wood",
+    "bloodroot_branch",
+    "bloodroot_button",
+    "bloodroot_carved",
+    "bloodroot_door",
+    "bloodroot_fence",
+    "bloodroot_fence_gate",
+    "bloodroot_forest_bloom",
+    "bloodroot_forest_frond",
+    "bloodroot_forest_spiral",
+    "bloodroot_forest_sporepod",
+    "bloodroot_forest_stone",
+    "bloodroot_leaves",
+    "bloodroot_log",
+    "bloodroot_mosaic",
+    "bloodroot_planks",
+    "bloodroot_pressure_plate",
+    "bloodroot_root",
+    "bloodroot_sapling",
+    "bloodroot_slab",
+    "bloodroot_stairs",
+    "bloodroot_tendril",
+    "bloodroot_trapdoor",
+    "bloodroot_wood",
+    "celestial_highlands_bloom",
+    "celestial_highlands_frond",
+    "celestial_highlands_spiral",
+    "celestial_highlands_sporepod",
+    "celestial_highlands_stone",
+    "celestial_plains_bloom",
+    "celestial_plains_frond",
+    "celestial_plains_spiral",
+    "celestial_plains_sporepod",
+    "celestial_plains_stone",
+    "cloudwood_branch",
+    "cloudwood_button",
+    "cloudwood_carved",
+    "cloudwood_door",
+    "cloudwood_fence",
+    "cloudwood_fence_gate",
+    "cloudwood_isles_bloom",
+    "cloudwood_isles_frond",
+    "cloudwood_isles_spiral",
+    "cloudwood_isles_sporepod",
+    "cloudwood_isles_stone",
+    "cloudwood_leaves",
+    "cloudwood_log",
+    "cloudwood_mosaic",
+    "cloudwood_planks",
+    "cloudwood_pressure_plate",
+    "cloudwood_root",
+    "cloudwood_sapling",
+    "cloudwood_slab",
+    "cloudwood_stairs",
+    "cloudwood_tendril",
+    "cloudwood_trapdoor",
+    "cloudwood_wood",
+    "crystalline_wastes_bloom",
+    "crystalline_wastes_frond",
+    "crystalline_wastes_spiral",
+    "crystalline_wastes_sporepod",
+    "crystalline_wastes_stone",
+    "crystalwood_branch",
+    "crystalwood_button",
+    "crystalwood_carved",
+    "crystalwood_door",
+    "crystalwood_fence",
+    "crystalwood_fence_gate",
+    "crystalwood_leaves",
+    "crystalwood_log",
+    "crystalwood_mosaic",
+    "crystalwood_planks",
+    "crystalwood_pressure_plate",
+    "crystalwood_root",
+    "crystalwood_sapling",
+    "crystalwood_slab",
+    "crystalwood_stairs",
+    "crystalwood_tendril",
+    "crystalwood_trapdoor",
+    "crystalwood_wood",
+    "dreamweaver_forest_bloom",
+    "dreamweaver_forest_frond",
+    "dreamweaver_forest_spiral",
+    "dreamweaver_forest_sporepod",
+    "dreamweaver_forest_stone",
+    "dreamwood_branch",
+    "dreamwood_button",
+    "dreamwood_carved",
+    "dreamwood_door",
+    "dreamwood_fence",
+    "dreamwood_fence_gate",
+    "dreamwood_leaves",
+    "dreamwood_log",
+    "dreamwood_mosaic",
+    "dreamwood_planks",
+    "dreamwood_pressure_plate",
+    "dreamwood_root",
+    "dreamwood_sapling",
+    "dreamwood_slab",
+    "dreamwood_stairs",
+    "dreamwood_tendril",
+    "dreamwood_trapdoor",
+    "dreamwood_wood",
+    "ember_crystal",
+    "emberfall_badlands_bloom",
+    "emberfall_badlands_frond",
+    "emberfall_badlands_spiral",
+    "emberfall_badlands_sporepod",
+    "emberfall_badlands_stone",
+    "emberwood_branch",
+    "emberwood_button",
+    "emberwood_carved",
+    "emberwood_door",
+    "emberwood_fence",
+    "emberwood_fence_gate",
+    "emberwood_leaves",
+    "emberwood_log",
+    "emberwood_mosaic",
+    "emberwood_planks",
+    "emberwood_pressure_plate",
+    "emberwood_root",
+    "emberwood_sapling",
+    "emberwood_slab",
+    "emberwood_stairs",
+    "emberwood_tendril",
+    "emberwood_trapdoor",
+    "emberwood_wood",
+    "emerald_basin_bloom",
+    "emerald_basin_frond",
+    "emerald_basin_spiral",
+    "emerald_basin_sporepod",
+    "emerald_basin_stone",
+    "emeraldwood_branch",
+    "emeraldwood_button",
+    "emeraldwood_carved",
+    "emeraldwood_door",
+    "emeraldwood_fence",
+    "emeraldwood_fence_gate",
+    "emeraldwood_leaves",
+    "emeraldwood_log",
+    "emeraldwood_mosaic",
+    "emeraldwood_planks",
+    "emeraldwood_pressure_plate",
+    "emeraldwood_root",
+    "emeraldwood_sapling",
+    "emeraldwood_slab",
+    "emeraldwood_stairs",
+    "emeraldwood_tendril",
+    "emeraldwood_trapdoor",
+    "emeraldwood_wood",
+    "enchanted_oasis_bloom",
+    "enchanted_oasis_frond",
+    "enchanted_oasis_spiral",
+    "enchanted_oasis_sporepod",
+    "enchanted_oasis_stone",
+    "eternal_twilight_bloom",
+    "eternal_twilight_frond",
+    "eternal_twilight_spiral",
+    "eternal_twilight_sporepod",
+    "eternal_twilight_stone",
+    "forgotten_grove_bloom",
+    "forgotten_grove_frond",
+    "forgotten_grove_spiral",
+    "forgotten_grove_sporepod",
+    "forgotten_grove_stone",
+    "frost_crystal",
+    "frostfire_glades_bloom",
+    "frostfire_glades_frond",
+    "frostfire_glades_spiral",
+    "frostfire_glades_sporepod",
+    "frostfire_glades_stone",
+    "frostwood_branch",
+    "frostwood_button",
+    "frostwood_carved",
+    "frostwood_door",
+    "frostwood_fence",
+    "frostwood_fence_gate",
+    "frostwood_leaves",
+    "frostwood_log",
+    "frostwood_mosaic",
+    "frostwood_planks",
+    "frostwood_pressure_plate",
+    "frostwood_root",
+    "frostwood_sapling",
+    "frostwood_slab",
+    "frostwood_stairs",
+    "frostwood_tendril",
+    "frostwood_trapdoor",
+    "frostwood_wood",
+    "fungal_capstone",
+    "fungalwood_branch",
+    "fungalwood_button",
+    "fungalwood_carved",
+    "fungalwood_door",
+    "fungalwood_fence",
+    "fungalwood_fence_gate",
+    "fungalwood_leaves",
+    "fungalwood_log",
+    "fungalwood_mosaic",
+    "fungalwood_planks",
+    "fungalwood_pressure_plate",
+    "fungalwood_root",
+    "fungalwood_sapling",
+    "fungalwood_slab",
+    "fungalwood_stairs",
+    "fungalwood_tendril",
+    "fungalwood_trapdoor",
+    "fungalwood_wood",
+    "glasswood_branch",
+    "glasswood_button",
+    "glasswood_carved",
+    "glasswood_door",
+    "glasswood_fence",
+    "glasswood_fence_gate",
+    "glasswood_forest_bloom",
+    "glasswood_forest_frond",
+    "glasswood_forest_spiral",
+    "glasswood_forest_sporepod",
+    "glasswood_forest_stone",
+    "glasswood_leaves",
+    "glasswood_log",
+    "glasswood_mosaic",
+    "glasswood_planks",
+    "glasswood_pressure_plate",
+    "glasswood_root",
+    "glasswood_sapling",
+    "glasswood_slab",
+    "glasswood_stairs",
+    "glasswood_tendril",
+    "glasswood_trapdoor",
+    "glasswood_wood",
+    "golden_evergrove_bloom",
+    "golden_evergrove_frond",
+    "golden_evergrove_spiral",
+    "golden_evergrove_sporepod",
+    "golden_evergrove_stone",
+    "ivory_highlands_bloom",
+    "ivory_highlands_frond",
+    "ivory_highlands_spiral",
+    "ivory_highlands_sporepod",
+    "ivory_highlands_stone",
+    "ivorywood_branch",
+    "ivorywood_button",
+    "ivorywood_carved",
+    "ivorywood_door",
+    "ivorywood_fence",
+    "ivorywood_fence_gate",
+    "ivorywood_leaves",
+    "ivorywood_log",
+    "ivorywood_mosaic",
+    "ivorywood_planks",
+    "ivorywood_pressure_plate",
+    "ivorywood_root",
+    "ivorywood_sapling",
+    "ivorywood_slab",
+    "ivorywood_stairs",
+    "ivorywood_tendril",
+    "ivorywood_trapdoor",
+    "ivorywood_wood",
+    "luminescent_wilds_bloom",
+    "luminescent_wilds_frond",
+    "luminescent_wilds_spiral",
+    "luminescent_wilds_sporepod",
+    "luminescent_wilds_stone",
+    "luminous_reefs_bloom",
+    "luminous_reefs_frond",
+    "luminous_reefs_spiral",
+    "luminous_reefs_sporepod",
+    "luminous_reefs_stone",
+    "luminwood_branch",
+    "luminwood_button",
+    "luminwood_carved",
+    "luminwood_door",
+    "luminwood_fence",
+    "luminwood_fence_gate",
+    "luminwood_leaves",
+    "luminwood_log",
+    "luminwood_mosaic",
+    "luminwood_planks",
+    "luminwood_pressure_plate",
+    "luminwood_root",
+    "luminwood_sapling",
+    "luminwood_slab",
+    "luminwood_stairs",
+    "luminwood_tendril",
+    "luminwood_trapdoor",
+    "luminwood_wood",
+    "mirewood_branch",
+    "mirewood_button",
+    "mirewood_carved",
+    "mirewood_door",
+    "mirewood_fence",
+    "mirewood_fence_gate",
+    "mirewood_leaves",
+    "mirewood_log",
+    "mirewood_mosaic",
+    "mirewood_planks",
+    "mirewood_pressure_plate",
+    "mirewood_root",
+    "mirewood_sapling",
+    "mirewood_slab",
+    "mirewood_stairs",
+    "mirewood_tendril",
+    "mirewood_trapdoor",
+    "mirewood_wood",
+    "moonveil_forest_bloom",
+    "moonveil_forest_frond",
+    "moonveil_forest_spiral",
+    "moonveil_forest_sporepod",
+    "moonveil_forest_stone",
+    "moonwood_branch",
+    "moonwood_button",
+    "moonwood_carved",
+    "moonwood_door",
+    "moonwood_fence",
+    "moonwood_fence_gate",
+    "moonwood_leaves",
+    "moonwood_log",
+    "moonwood_mosaic",
+    "moonwood_planks",
+    "moonwood_pressure_plate",
+    "moonwood_root",
+    "moonwood_sapling",
+    "moonwood_slab",
+    "moonwood_stairs",
+    "moonwood_tendril",
+    "moonwood_trapdoor",
+    "moonwood_wood",
+    "mycelial_kingdom_bloom",
+    "mycelial_kingdom_frond",
+    "mycelial_kingdom_spiral",
+    "mycelial_kingdom_sporepod",
+    "mycelial_kingdom_stone",
+    "oasiswood_branch",
+    "oasiswood_button",
+    "oasiswood_carved",
+    "oasiswood_door",
+    "oasiswood_fence",
+    "oasiswood_fence_gate",
+    "oasiswood_leaves",
+    "oasiswood_log",
+    "oasiswood_mosaic",
+    "oasiswood_planks",
+    "oasiswood_pressure_plate",
+    "oasiswood_root",
+    "oasiswood_sapling",
+    "oasiswood_slab",
+    "oasiswood_stairs",
+    "oasiswood_tendril",
+    "oasiswood_trapdoor",
+    "oasiswood_wood",
+    "obsidian_grove_bloom",
+    "obsidian_grove_frond",
+    "obsidian_grove_spiral",
+    "obsidian_grove_sporepod",
+    "obsidian_grove_stone",
+    "obsidianwood_branch",
+    "obsidianwood_button",
+    "obsidianwood_carved",
+    "obsidianwood_door",
+    "obsidianwood_fence",
+    "obsidianwood_fence_gate",
+    "obsidianwood_leaves",
+    "obsidianwood_log",
+    "obsidianwood_mosaic",
+    "obsidianwood_planks",
+    "obsidianwood_pressure_plate",
+    "obsidianwood_root",
+    "obsidianwood_sapling",
+    "obsidianwood_slab",
+    "obsidianwood_stairs",
+    "obsidianwood_tendril",
+    "obsidianwood_trapdoor",
+    "obsidianwood_wood",
+    "opal_caverns_bloom",
+    "opal_caverns_frond",
+    "opal_caverns_spiral",
+    "opal_caverns_sporepod",
+    "opal_caverns_stone",
+    "opal_crystal",
+    "opalwood_branch",
+    "opalwood_button",
+    "opalwood_carved",
+    "opalwood_door",
+    "opalwood_fence",
+    "opalwood_fence_gate",
+    "opalwood_leaves",
+    "opalwood_log",
+    "opalwood_mosaic",
+    "opalwood_planks",
+    "opalwood_pressure_plate",
+    "opalwood_root",
+    "opalwood_sapling",
+    "opalwood_slab",
+    "opalwood_stairs",
+    "opalwood_tendril",
+    "opalwood_trapdoor",
+    "opalwood_wood",
+    "phantom_marsh_bloom",
+    "phantom_marsh_frond",
+    "phantom_marsh_spiral",
+    "phantom_marsh_sporepod",
+    "phantom_marsh_stone",
+    "phantomwood_branch",
+    "phantomwood_button",
+    "phantomwood_carved",
+    "phantomwood_door",
+    "phantomwood_fence",
+    "phantomwood_fence_gate",
+    "phantomwood_leaves",
+    "phantomwood_log",
+    "phantomwood_mosaic",
+    "phantomwood_planks",
+    "phantomwood_pressure_plate",
+    "phantomwood_root",
+    "phantomwood_sapling",
+    "phantomwood_slab",
+    "phantomwood_stairs",
+    "phantomwood_tendril",
+    "phantomwood_trapdoor",
+    "phantomwood_wood",
+    "primordial_expanse_bloom",
+    "primordial_expanse_frond",
+    "primordial_expanse_spiral",
+    "primordial_expanse_sporepod",
+    "primordial_expanse_stone",
+    "prismwood_branch",
+    "prismwood_button",
+    "prismwood_carved",
+    "prismwood_door",
+    "prismwood_fence",
+    "prismwood_fence_gate",
+    "prismwood_leaves",
+    "prismwood_log",
+    "prismwood_mosaic",
+    "prismwood_planks",
+    "prismwood_pressure_plate",
+    "prismwood_root",
+    "prismwood_sapling",
+    "prismwood_slab",
+    "prismwood_stairs",
+    "prismwood_tendril",
+    "prismwood_trapdoor",
+    "prismwood_wood",
+    "rainbow_canopy_bloom",
+    "rainbow_canopy_frond",
+    "rainbow_canopy_spiral",
+    "rainbow_canopy_sporepod",
+    "rainbow_canopy_stone",
+    "reefstone",
+    "sapphire_coast_bloom",
+    "sapphire_coast_frond",
+    "sapphire_coast_spiral",
+    "sapphire_coast_sporepod",
+    "sapphire_coast_stone",
+    "sapphirewood_branch",
+    "sapphirewood_button",
+    "sapphirewood_carved",
+    "sapphirewood_door",
+    "sapphirewood_fence",
+    "sapphirewood_fence_gate",
+    "sapphirewood_leaves",
+    "sapphirewood_log",
+    "sapphirewood_mosaic",
+    "sapphirewood_planks",
+    "sapphirewood_pressure_plate",
+    "sapphirewood_root",
+    "sapphirewood_sapling",
+    "sapphirewood_slab",
+    "sapphirewood_stairs",
+    "sapphirewood_tendril",
+    "sapphirewood_trapdoor",
+    "sapphirewood_wood",
+    "shadowthorn_branch",
+    "shadowthorn_button",
+    "shadowthorn_carved",
+    "shadowthorn_door",
+    "shadowthorn_fence",
+    "shadowthorn_fence_gate",
+    "shadowthorn_leaves",
+    "shadowthorn_log",
+    "shadowthorn_mosaic",
+    "shadowthorn_planks",
+    "shadowthorn_pressure_plate",
+    "shadowthorn_root",
+    "shadowthorn_sapling",
+    "shadowthorn_slab",
+    "shadowthorn_stairs",
+    "shadowthorn_tendril",
+    "shadowthorn_trapdoor",
+    "shadowthorn_wood",
+    "shadowthorn_woods_bloom",
+    "shadowthorn_woods_frond",
+    "shadowthorn_woods_spiral",
+    "shadowthorn_woods_sporepod",
+    "shadowthorn_woods_stone",
+    "shimmering_savannah_bloom",
+    "shimmering_savannah_frond",
+    "shimmering_savannah_spiral",
+    "shimmering_savannah_sporepod",
+    "shimmering_savannah_stone",
+    "skyshale",
+    "soulcrystal",
+    "spiritwood_branch",
+    "spiritwood_button",
+    "spiritwood_carved",
+    "spiritwood_door",
+    "spiritwood_fence",
+    "spiritwood_fence_gate",
+    "spiritwood_leaves",
+    "spiritwood_log",
+    "spiritwood_mosaic",
+    "spiritwood_planks",
+    "spiritwood_pressure_plate",
+    "spiritwood_root",
+    "spiritwood_sanctuary_bloom",
+    "spiritwood_sanctuary_frond",
+    "spiritwood_sanctuary_spiral",
+    "spiritwood_sanctuary_sporepod",
+    "spiritwood_sanctuary_stone",
+    "spiritwood_sapling",
+    "spiritwood_slab",
+    "spiritwood_stairs",
+    "spiritwood_tendril",
+    "spiritwood_trapdoor",
+    "spiritwood_wood",
+    "starshard",
+    "stormwood_branch",
+    "stormwood_button",
+    "stormwood_carved",
+    "stormwood_door",
+    "stormwood_fence",
+    "stormwood_fence_gate",
+    "stormwood_leaves",
+    "stormwood_log",
+    "stormwood_mosaic",
+    "stormwood_planks",
+    "stormwood_pressure_plate",
+    "stormwood_root",
+    "stormwood_sapling",
+    "stormwood_slab",
+    "stormwood_stairs",
+    "stormwood_tendril",
+    "stormwood_trapdoor",
+    "stormwood_wood",
+    "stripped_arcanewood_log",
+    "stripped_arcanewood_wood",
+    "stripped_astralwood_log",
+    "stripped_astralwood_wood",
+    "stripped_azurewood_log",
+    "stripped_azurewood_wood",
+    "stripped_bloodroot_log",
+    "stripped_bloodroot_wood",
+    "stripped_cloudwood_log",
+    "stripped_cloudwood_wood",
+    "stripped_crystalwood_log",
+    "stripped_crystalwood_wood",
+    "stripped_dreamwood_log",
+    "stripped_dreamwood_wood",
+    "stripped_emberwood_log",
+    "stripped_emberwood_wood",
+    "stripped_emeraldwood_log",
+    "stripped_emeraldwood_wood",
+    "stripped_frostwood_log",
+    "stripped_frostwood_wood",
+    "stripped_fungalwood_log",
+    "stripped_fungalwood_wood",
+    "stripped_glasswood_log",
+    "stripped_glasswood_wood",
+    "stripped_ivorywood_log",
+    "stripped_ivorywood_wood",
+    "stripped_luminwood_log",
+    "stripped_luminwood_wood",
+    "stripped_mirewood_log",
+    "stripped_mirewood_wood",
+    "stripped_moonwood_log",
+    "stripped_moonwood_wood",
+    "stripped_oasiswood_log",
+    "stripped_oasiswood_wood",
+    "stripped_obsidianwood_log",
+    "stripped_obsidianwood_wood",
+    "stripped_opalwood_log",
+    "stripped_opalwood_wood",
+    "stripped_phantomwood_log",
+    "stripped_phantomwood_wood",
+    "stripped_prismwood_log",
+    "stripped_prismwood_wood",
+    "stripped_sapphirewood_log",
+    "stripped_sapphirewood_wood",
+    "stripped_shadowthorn_log",
+    "stripped_shadowthorn_wood",
+    "stripped_spiritwood_log",
+    "stripped_spiritwood_wood",
+    "stripped_stormwood_log",
+    "stripped_stormwood_wood",
+    "stripped_sunwood_log",
+    "stripped_sunwood_wood",
+    "stripped_titanwood_log",
+    "stripped_titanwood_wood",
+    "stripped_twilightwood_log",
+    "stripped_twilightwood_wood",
+    "stripped_verdantwood_log",
+    "stripped_verdantwood_wood",
+    "stripped_whisperwood_log",
+    "stripped_whisperwood_wood",
+    "subterranean_eden_bloom",
+    "subterranean_eden_frond",
+    "subterranean_eden_spiral",
+    "subterranean_eden_sporepod",
+    "subterranean_eden_stone",
+    "sunfire_forest_bloom",
+    "sunfire_forest_frond",
+    "sunfire_forest_spiral",
+    "sunfire_forest_sporepod",
+    "sunfire_forest_stone",
+    "sunwood_branch",
+    "sunwood_button",
+    "sunwood_carved",
+    "sunwood_door",
+    "sunwood_fence",
+    "sunwood_fence_gate",
+    "sunwood_leaves",
+    "sunwood_log",
+    "sunwood_mosaic",
+    "sunwood_planks",
+    "sunwood_pressure_plate",
+    "sunwood_root",
+    "sunwood_sapling",
+    "sunwood_slab",
+    "sunwood_stairs",
+    "sunwood_tendril",
+    "sunwood_trapdoor",
+    "sunwood_wood",
+    "thunderpeak_mountains_bloom",
+    "thunderpeak_mountains_frond",
+    "thunderpeak_mountains_spiral",
+    "thunderpeak_mountains_sporepod",
+    "thunderpeak_mountains_stone",
+    "titanwood_branch",
+    "titanwood_button",
+    "titanwood_carved",
+    "titanwood_door",
+    "titanwood_fence",
+    "titanwood_fence_gate",
+    "titanwood_leaves",
+    "titanwood_log",
+    "titanwood_mosaic",
+    "titanwood_planks",
+    "titanwood_pressure_plate",
+    "titanwood_root",
+    "titanwood_sapling",
+    "titanwood_slab",
+    "titanwood_stairs",
+    "titanwood_tendril",
+    "titanwood_trapdoor",
+    "titanwood_wood",
+    "twilightwood_branch",
+    "twilightwood_button",
+    "twilightwood_carved",
+    "twilightwood_door",
+    "twilightwood_fence",
+    "twilightwood_fence_gate",
+    "twilightwood_leaves",
+    "twilightwood_log",
+    "twilightwood_mosaic",
+    "twilightwood_planks",
+    "twilightwood_pressure_plate",
+    "twilightwood_root",
+    "twilightwood_sapling",
+    "twilightwood_slab",
+    "twilightwood_stairs",
+    "twilightwood_tendril",
+    "twilightwood_trapdoor",
+    "twilightwood_wood",
+    "verdant_hollows_bloom",
+    "verdant_hollows_frond",
+    "verdant_hollows_spiral",
+    "verdant_hollows_sporepod",
+    "verdant_hollows_stone",
+    "verdantwood_branch",
+    "verdantwood_button",
+    "verdantwood_carved",
+    "verdantwood_door",
+    "verdantwood_fence",
+    "verdantwood_fence_gate",
+    "verdantwood_leaves",
+    "verdantwood_log",
+    "verdantwood_mosaic",
+    "verdantwood_planks",
+    "verdantwood_pressure_plate",
+    "verdantwood_root",
+    "verdantwood_sapling",
+    "verdantwood_slab",
+    "verdantwood_stairs",
+    "verdantwood_tendril",
+    "verdantwood_trapdoor",
+    "verdantwood_wood",
+    "violet_marshlands_bloom",
+    "violet_marshlands_frond",
+    "violet_marshlands_spiral",
+    "violet_marshlands_sporepod",
+    "violet_marshlands_stone",
+    "whispering_fen_bloom",
+    "whispering_fen_frond",
+    "whispering_fen_spiral",
+    "whispering_fen_sporepod",
+    "whispering_fen_stone",
+    "whisperwood_branch",
+    "whisperwood_button",
+    "whisperwood_carved",
+    "whisperwood_door",
+    "whisperwood_fence",
+    "whisperwood_fence_gate",
+    "whisperwood_leaves",
+    "whisperwood_log",
+    "whisperwood_mosaic",
+    "whisperwood_planks",
+    "whisperwood_pressure_plate",
+    "whisperwood_root",
+    "whisperwood_sapling",
+    "whisperwood_slab",
+    "whisperwood_stairs",
+    "whisperwood_tendril",
+    "whisperwood_trapdoor",
+    "whisperwood_wood"
+  ]
+}

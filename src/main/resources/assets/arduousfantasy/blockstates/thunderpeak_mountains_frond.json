@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/thunderpeak_mountains_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/thunderpeak_mountains_frond_folded"
+    }
+  }
+}

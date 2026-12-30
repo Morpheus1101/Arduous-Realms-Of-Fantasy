@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/ivorywood_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/ivorywood_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/ivorywood_planks"
+    }
+  }
+}

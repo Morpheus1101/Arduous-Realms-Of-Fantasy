@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/emerald_basin_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/emerald_basin_sporepod_folded"
+    }
+  }
+}

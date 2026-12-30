@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "arduousfantasy:block/whisperwood_planks",
+    "top": "arduousfantasy:block/whisperwood_planks",
+    "side": "arduousfantasy:block/whisperwood_planks"
+  }
+}

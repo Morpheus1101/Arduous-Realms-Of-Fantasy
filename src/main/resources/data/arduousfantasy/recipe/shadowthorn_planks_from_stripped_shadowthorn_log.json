@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:stripped_shadowthorn_log"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:shadowthorn_planks",
+    "count": 4
+  }
+}

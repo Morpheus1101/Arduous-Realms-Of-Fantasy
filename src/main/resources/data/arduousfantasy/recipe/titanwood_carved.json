@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:titanwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:titanwood_carved",
+    "count": 4
+  }
+}

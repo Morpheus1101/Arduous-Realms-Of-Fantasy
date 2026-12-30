@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/obsidian_grove_spiral"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/obsidian_grove_spiral_folded"
+    }
+  }
+}

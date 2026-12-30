@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/phantom_marsh_spiral"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/phantom_marsh_spiral_folded"
+    }
+  }
+}

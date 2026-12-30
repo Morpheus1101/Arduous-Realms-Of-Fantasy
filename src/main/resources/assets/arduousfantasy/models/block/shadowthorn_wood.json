@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "arduousfantasy:block/shadowthorn_log",
+    "end": "arduousfantasy:block/shadowthorn_log"
+  }
+}

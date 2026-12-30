@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:emeraldwood_planks"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:emeraldwood_button",
+    "count": 1
+  }
+}

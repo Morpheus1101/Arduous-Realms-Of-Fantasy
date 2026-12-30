@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/phantom_marsh_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/phantom_marsh_frond_folded"
+    }
+  }
+}

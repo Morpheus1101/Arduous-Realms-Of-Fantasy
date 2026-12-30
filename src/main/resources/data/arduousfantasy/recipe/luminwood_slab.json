@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:luminwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:luminwood_slab",
+    "count": 6
+  }
+}

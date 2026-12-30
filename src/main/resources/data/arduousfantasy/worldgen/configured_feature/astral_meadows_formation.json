@@ -1,0 +1,13 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "spire",
+    "body": {
+      "Name": "arduousfantasy:astral_meadows_stone"
+    },
+    "accent": {
+      "Name": "arduousfantasy:reefstone"
+    },
+    "size": 12
+  }
+}

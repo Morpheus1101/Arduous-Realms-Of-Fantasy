@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:stripped_prismwood_log"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:prismwood_planks",
+    "count": 4
+  }
+}

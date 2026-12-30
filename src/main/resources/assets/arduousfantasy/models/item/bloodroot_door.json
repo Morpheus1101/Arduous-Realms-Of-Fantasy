@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arduousfantasy:block/bloodroot_door_bottom"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "arduousfantasy:moonwood_slab"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:moonwood_mosaic",
+    "count": 1
+  }
+}

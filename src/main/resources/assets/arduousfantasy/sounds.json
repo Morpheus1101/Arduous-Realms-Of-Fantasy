@@ -1,0 +1,83 @@
+{
+  "ambient.forest": {
+    "sounds": [
+      {
+        "name": "arduousfantasy:ambient/forest",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.mountain": {
+    "sounds": [
+      {
+        "name": "arduousfantasy:ambient/mountain",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.meadow": {
+    "sounds": [
+      {
+        "name": "arduousfantasy:ambient/meadow",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.wetland": {
+    "sounds": [
+      {
+        "name": "arduousfantasy:ambient/wetland",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.dry": {
+    "sounds": [
+      {
+        "name": "arduousfantasy:ambient/dry",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.cold": {
+    "sounds": [
+      {
+        "name": "arduousfantasy:ambient/cold",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.ocean": {
+    "sounds": [
+      {
+        "name": "arduousfantasy:ambient/ocean",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.cave": {
+    "sounds": [
+      {
+        "name": "arduousfantasy:ambient/cave",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.coast": {
+    "sounds": [
+      {
+        "name": "arduousfantasy:ambient/coast",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  }
+}

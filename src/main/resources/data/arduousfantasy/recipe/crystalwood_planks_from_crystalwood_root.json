@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:crystalwood_root"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:crystalwood_planks",
+    "count": 4
+  }
+}

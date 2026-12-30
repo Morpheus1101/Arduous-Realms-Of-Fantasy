@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "arduousfantasy:whisperwood_slab"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:whisperwood_mosaic",
+    "count": 1
+  }
+}

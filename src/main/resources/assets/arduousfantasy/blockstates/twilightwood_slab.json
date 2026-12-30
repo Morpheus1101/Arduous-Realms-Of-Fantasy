@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/twilightwood_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/twilightwood_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/twilightwood_planks"
+    }
+  }
+}

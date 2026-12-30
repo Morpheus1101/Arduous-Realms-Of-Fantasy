@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/luminous_reefs_spiral"
+  },
+  "render_type": "minecraft:cutout"
+}

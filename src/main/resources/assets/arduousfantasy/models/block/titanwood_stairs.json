@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "arduousfantasy:block/titanwood_planks",
+    "top": "arduousfantasy:block/titanwood_planks",
+    "side": "arduousfantasy:block/titanwood_planks"
+  }
+}

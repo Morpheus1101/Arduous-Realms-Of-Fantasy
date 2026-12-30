@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/celestial_plains_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/celestial_plains_frond_folded"
+    }
+  }
+}

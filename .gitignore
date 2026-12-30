@@ -1,0 +1,25 @@
+.gradle/
+build/
+run/
+runs/
+run-*/
+.idea/
+*.iml
+__pycache__/
+
+# Development machine and editor settings
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.class
+/out/
+/dist/
+local.properties
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.jks
+*.keystore

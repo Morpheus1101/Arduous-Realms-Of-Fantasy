@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/forgotten_grove_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/forgotten_grove_frond_folded"
+    }
+  }
+}

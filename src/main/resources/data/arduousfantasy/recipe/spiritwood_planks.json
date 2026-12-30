@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:spiritwood_log"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:spiritwood_planks",
+    "count": 4
+  }
+}

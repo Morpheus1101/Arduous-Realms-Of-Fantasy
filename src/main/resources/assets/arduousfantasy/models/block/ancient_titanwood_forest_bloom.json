@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/ancient_titanwood_forest_bloom"
+  },
+  "render_type": "minecraft:cutout"
+}

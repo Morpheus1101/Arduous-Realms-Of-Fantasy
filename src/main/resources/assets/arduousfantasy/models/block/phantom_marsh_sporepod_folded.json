@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/phantom_marsh_sporepod_folded"
+  },
+  "render_type": "minecraft:cutout"
+}

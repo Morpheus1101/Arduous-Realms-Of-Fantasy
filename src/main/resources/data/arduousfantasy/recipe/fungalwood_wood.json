@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "arduousfantasy:fungalwood_log"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:fungalwood_wood",
+    "count": 3
+  }
+}

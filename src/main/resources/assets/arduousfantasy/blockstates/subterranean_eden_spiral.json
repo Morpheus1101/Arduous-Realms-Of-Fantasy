@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/subterranean_eden_spiral"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/subterranean_eden_spiral_folded"
+    }
+  }
+}

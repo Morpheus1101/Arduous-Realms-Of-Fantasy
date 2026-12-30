@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/opal_caverns_bloom_folded"
+  },
+  "render_type": "minecraft:cutout"
+}

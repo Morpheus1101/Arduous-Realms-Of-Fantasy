@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/mycelial_kingdom_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/mycelial_kingdom_frond_folded"
+    }
+  }
+}

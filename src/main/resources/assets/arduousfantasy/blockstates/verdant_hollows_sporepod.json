@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/verdant_hollows_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/verdant_hollows_sporepod_folded"
+    }
+  }
+}

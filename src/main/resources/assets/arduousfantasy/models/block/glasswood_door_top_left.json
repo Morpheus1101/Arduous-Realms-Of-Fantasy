@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "textures": {
+    "bottom": "arduousfantasy:block/glasswood_door_bottom",
+    "top": "arduousfantasy:block/glasswood_door_top"
+  },
+  "render_type": "minecraft:cutout"
+}

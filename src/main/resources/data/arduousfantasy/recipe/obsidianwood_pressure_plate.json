@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:obsidianwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:obsidianwood_pressure_plate",
+    "count": 1
+  }
+}

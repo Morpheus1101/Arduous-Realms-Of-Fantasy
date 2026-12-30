@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "arduousfantasy:block/stormwood_leaves"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

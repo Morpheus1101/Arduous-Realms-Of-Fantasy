@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:obsidianwood_log"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:obsidianwood_branch",
+    "count": 2
+  }
+}

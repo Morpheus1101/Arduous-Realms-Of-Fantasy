@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "arduousfantasy:block/fungalwood_planks",
+    "top": "arduousfantasy:block/fungalwood_planks",
+    "side": "arduousfantasy:block/fungalwood_planks"
+  }
+}

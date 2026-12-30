@@ -1,0 +1,13 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "spire",
+    "body": {
+      "Name": "arduousfantasy:sunfire_forest_stone"
+    },
+    "accent": {
+      "Name": "arduousfantasy:frost_crystal"
+    },
+    "size": 12
+  }
+}

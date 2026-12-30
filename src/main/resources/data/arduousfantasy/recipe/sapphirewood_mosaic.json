@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "arduousfantasy:sapphirewood_slab"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:sapphirewood_mosaic",
+    "count": 1
+  }
+}

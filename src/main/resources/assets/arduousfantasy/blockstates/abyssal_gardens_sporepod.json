@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=true": {
+      "model": "arduousfantasy:block/abyssal_gardens_sporepod"
+    },
+    "waterlogged=false": {
+      "model": "arduousfantasy:block/abyssal_gardens_sporepod"
+    }
+  }
+}

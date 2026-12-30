@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/cloudwood_isles_bloom_folded"
+  },
+  "render_type": "minecraft:cutout"
+}

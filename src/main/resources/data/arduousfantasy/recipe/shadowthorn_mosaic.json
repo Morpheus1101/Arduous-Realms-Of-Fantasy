@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "arduousfantasy:shadowthorn_slab"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:shadowthorn_mosaic",
+    "count": 1
+  }
+}

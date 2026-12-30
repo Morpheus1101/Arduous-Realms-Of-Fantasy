@@ -1,0 +1,13 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "island",
+    "body": {
+      "Name": "arduousfantasy:skyshale"
+    },
+    "accent": {
+      "Name": "arduousfantasy:cloudwood_isles_stone"
+    },
+    "size": 7
+  }
+}

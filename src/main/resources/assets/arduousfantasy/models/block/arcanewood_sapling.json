@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/arcanewood_sapling"
+  },
+  "render_type": "minecraft:cutout"
+}

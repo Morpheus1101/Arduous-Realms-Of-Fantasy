@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/sunfire_forest_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/sunfire_forest_frond_folded"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "arduousfantasy:verdantwood_slab"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:verdantwood_mosaic",
+    "count": 1
+  }
+}

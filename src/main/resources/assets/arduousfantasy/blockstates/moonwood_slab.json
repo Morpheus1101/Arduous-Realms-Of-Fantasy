@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/moonwood_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/moonwood_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/moonwood_planks"
+    }
+  }
+}

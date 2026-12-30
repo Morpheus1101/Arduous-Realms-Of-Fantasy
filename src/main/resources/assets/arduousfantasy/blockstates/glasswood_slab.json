@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/glasswood_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/glasswood_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/glasswood_planks"
+    }
+  }
+}

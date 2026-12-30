@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/shimmering_savannah_bloom"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/verdant_hollows_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/verdant_hollows_frond_folded"
+    }
+  }
+}

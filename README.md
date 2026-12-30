@@ -1,0 +1,77 @@
+# Arduous: Realms of Fantasy
+**v0.15.0-beta | Minecraft 1.21.1 | NeoForge 21.1.268 | Java 21**
+
+An original world-generation expansion for Minecraft. Explore magical, alien, aquatic, subterranean and extreme fantasy biomes. This is a standalone mod, not a redistribution or fork of Biomes O' Plenty. No Avatar assets, names, or models are included.
+
+## Install the beta
+1. Create a Minecraft **1.21.1** instance with **NeoForge 21.1.268** (Java 21).
+2. Place the compiled `arduousfantasy-0.15.0-beta.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
+3. Install the same JAR on every multiplayer client and the server.
+4. Create a **new** world. In the world creation screen choose a world type starting with **Arduous**.
+   - **Mixed World:** fantasy ecosystems plus selected vanilla biomes.
+   - **Complete Fantasy:** exactly the 40 mod biomes in the Overworld.
+   - **Alien World:** 19 original, alien-inspired biomes in the Overworld.
+5. The default vanilla world type stays unchanged. Existing chunks never regenerate automatically. Back up saves.
+
+### Dedicated server
+Use a clean NeoForge 1.21.1 server and Java 21. Set the requested world type in `server.properties` **before first startup**:
+```properties
+level-type=arduousfantasy:fantasy
+level-name=arduous-world
+```
+Alternatives: `arduousfantasy:mixed`, `arduousfantasy:alien`. The Nether and End stay vanilla. To change presets after generation, make a backup and create a fresh world directory instead of editing the live world.
+
+### Build from source
+Install a full **JDK** 21 (not just a JRE) and allow Gradle to download NeoForge and Minecraft build dependencies. From this project:
+```sh
+./gradlew build
+```
+Windows:
+```bat
+gradlew.bat build
+```
+Output: `build/libs/arduousfantasy-0.15.0-beta.jar`.
+For development use `./gradlew runClient` or `./gradlew runServer`. A first server launch requires acceptance of Minecraft's EULA in the server working directory.
+
+## What is included
+- 40 biome definitions, each with distinct palette, foliage, four native plants and natural formation.
+- 30 wood families, each with log, bark, stripped forms, planks, stairs, slabs, fences, gates, doors, trapdoors, buttons, pressure plates, leaves, saplings, roots, branches, mosaics, carved blocks and hanging/climbable tendrils.
+- 160 biome-specific plants (including aquatic plants, spores, responsive spirals and day/night flowers), 30 additional tendrils, 50 stone/crystal blocks, 810 total block/item pairs.
+- 50 custom formation configurations (40 primary and 10 secondary) using spires, arches, giant trees with hollow trunks and hanging vegetation, mushroom towers, reefs, cavern spires and floating islands.
+- Custom biome surface layers, sky/fog/grass/foliage/water colours, glow particles and nine original non-musical environmental sound loops.
+- Native Minecraft datapack registries, recipes, loot, tags and world presets. No third-party mod is required.
+- Survival-compatible vanilla ore generation, saplings, tagged wooden blocks, and crafting recipes. A single creative tab contains the mod blocks.
+
+See `docs/catalog.json` for every ID, `docs/TESTING.md` for testing, and `docs/ROADMAP.md` for the development checkpoint.
+
+## Pack-maker world options (new worlds)
+Use the bundled Python 3 generator. It creates a **datapack ZIP** overriding the selected world preset and placed features, without modifying the source or JAR:
+```sh
+python tools/world_options.py --output custom-fantasy.zip --preset fantasy --disable phantom_marsh --tree-density 0.5 --plant-density 0.75 --formation-density 0.5 --formation-height 1.15
+```
+Put the output in the new world's datapack selection before world creation (singleplayer) or the new server world's `datapacks/` folder before starting the server. Density ranges 0–3, height 0.25–3 (hard maximum 110 for formation config; some shapes have smaller internal caps). Zero density disables the associated placed features. The `--dry-world` flag is experimental: it replaces the preset's ocean cells with land biomes, disables the default water sea and aquifers. Vanilla spring features and rivers may still contain water; this is not a guarantee of an entirely water-free map.
+
+Biome distribution is defined by explicit climate parameters in the three world preset files. Edit via datapack for additional control. `--replace-biome old:id=new:id` supports installed biome IDs from other mods, but registry IDs and feature-order compatibility must be tested independently. Native automatic TerraBlender injection and biome-size control are not part of v0.15.
+
+## Asset regeneration
+All generated resources are checked in, so building needs no Python. The generator uses Python 3 and Pillow; ambience generation additionally uses NumPy and ffmpeg:
+```sh
+python tools/generate.py
+python tools/ambience.py
+python tools/validate.py
+```
+Original texture art is deterministic from palette and per-block seed. The worldgen templates use vanilla schema/config values to preserve baseline terrain and feature behavior; no original game's artwork is bundled. The art preview is a texture atlas, not an in-game screenshot.
+
+## Beta limitations
+- Custom signs, hanging signs, boats/chest boats, large continuous floating-mountain terrain, waterfalls, custom weather, new wildlife, and full individual third-party integrations remain outside this checkpoint. Floating islands are bounded local formations; normal terrain follows the standard overworld noise router with custom surface rules.
+- Very large trees are bounded to avoid uncontrolled worldgen writes; the largest rare titan formations target roughly 90–101 blocks when terrain/build height allows (not 150).
+- Reef and cave ecosystems use existing Minecraft terrain topology; no dedicated ocean/cave terrain generator.
+- The Alien preset is an **original** landscape, not a recreation of a particular film world.
+- Mod compatibility is based on standard tags and data; no claim of verified compatibility with Productive Trees, Bees, Create, Mekanism, etc. until tested in the pack.
+- A beta is not a stable release. Keep backups and use a throwaway testing world.
+
+## Optional realistic ambience add-on
+Install the separately supplied optional add-on bundle by following its README. It contains a data pack and a client resource pack; both are required for the forty biome-specific sound mixes. The base mod's nine environmental loops remain available when the add-on is not enabled. The add-on does not change world-generation behavior beyond replacing biome ambient sound IDs.
+
+## Repository
+This repository is the v0.15.0-beta source checkpoint. It includes the Gradle wrapper and generated resources. The optional add-on's unpacked, ready-to-zip data and resource packs are in `addons/realistic-ambience/`; keep each pack's `pack.mcmeta` at the root when zipping. Generated core assets are tracked so Java builds do not depend on Python/audio-generation tooling. World saves, Gradle caches, test-server files, credentials and compiled outputs are excluded.

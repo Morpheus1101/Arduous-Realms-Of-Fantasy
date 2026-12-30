@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "arduousfantasy:block/stripped_twilightwood_log",
+    "end": "arduousfantasy:block/stripped_twilightwood_log"
+  }
+}

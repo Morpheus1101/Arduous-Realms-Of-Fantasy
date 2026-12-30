@@ -1,0 +1,13 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "spire",
+    "body": {
+      "Name": "arduousfantasy:thunderpeak_mountains_stone"
+    },
+    "accent": {
+      "Name": "arduousfantasy:skyshale"
+    },
+    "size": 11
+  }
+}

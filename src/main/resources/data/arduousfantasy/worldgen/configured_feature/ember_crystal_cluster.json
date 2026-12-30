@@ -1,0 +1,13 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "spire",
+    "body": {
+      "Name": "arduousfantasy:emberfall_badlands_stone"
+    },
+    "accent": {
+      "Name": "arduousfantasy:ember_crystal"
+    },
+    "size": 4
+  }
+}

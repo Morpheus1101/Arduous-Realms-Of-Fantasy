@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:stripped_sunwood_wood"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:sunwood_planks",
+    "count": 4
+  }
+}

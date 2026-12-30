@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/emerald_basin_frond"
+  },
+  "render_type": "minecraft:cutout"
+}

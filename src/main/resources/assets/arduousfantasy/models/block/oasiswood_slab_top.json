@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "arduousfantasy:block/oasiswood_planks",
+    "top": "arduousfantasy:block/oasiswood_planks",
+    "side": "arduousfantasy:block/oasiswood_planks"
+  }
+}

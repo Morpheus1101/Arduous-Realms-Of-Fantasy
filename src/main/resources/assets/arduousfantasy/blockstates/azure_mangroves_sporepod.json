@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/azure_mangroves_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/azure_mangroves_sporepod_folded"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/luminescent_wilds_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/luminescent_wilds_sporepod_folded"
+    }
+  }
+}

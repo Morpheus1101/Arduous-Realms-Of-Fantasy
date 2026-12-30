@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "arduousfantasy:mirewood_slab"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:mirewood_mosaic",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "spire",
+    "body": {
+      "Name": "arduousfantasy:luminescent_wilds_stone"
+    },
+    "accent": {
+      "Name": "arduousfantasy:starshard"
+    },
+    "size": 4
+  }
+}

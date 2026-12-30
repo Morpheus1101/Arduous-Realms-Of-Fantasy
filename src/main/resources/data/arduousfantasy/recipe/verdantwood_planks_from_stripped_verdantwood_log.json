@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:stripped_verdantwood_log"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:verdantwood_planks",
+    "count": 4
+  }
+}

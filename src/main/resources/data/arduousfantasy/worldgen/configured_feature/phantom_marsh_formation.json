@@ -1,0 +1,13 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "arch",
+    "body": {
+      "Name": "arduousfantasy:phantom_marsh_stone"
+    },
+    "accent": {
+      "Name": "arduousfantasy:ancient_runestone"
+    },
+    "size": 6
+  }
+}

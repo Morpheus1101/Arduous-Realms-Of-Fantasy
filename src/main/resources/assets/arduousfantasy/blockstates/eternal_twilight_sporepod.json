@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/eternal_twilight_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/eternal_twilight_sporepod_folded"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/subterranean_eden_frond_folded"
+  },
+  "render_type": "minecraft:cutout"
+}

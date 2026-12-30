@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/golden_evergrove_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/golden_evergrove_frond_folded"
+    }
+  }
+}

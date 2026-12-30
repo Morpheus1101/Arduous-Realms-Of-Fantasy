@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/frostfire_glades_spiral"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/frostfire_glades_spiral_folded"
+    }
+  }
+}

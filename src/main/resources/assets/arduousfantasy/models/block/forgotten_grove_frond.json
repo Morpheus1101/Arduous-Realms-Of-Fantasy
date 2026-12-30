@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/forgotten_grove_frond"
+  },
+  "render_type": "minecraft:cutout"
+}

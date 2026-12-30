@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "arduousfantasy:block/astralwood_planks",
+    "top": "arduousfantasy:block/astralwood_planks",
+    "side": "arduousfantasy:block/astralwood_planks"
+  }
+}

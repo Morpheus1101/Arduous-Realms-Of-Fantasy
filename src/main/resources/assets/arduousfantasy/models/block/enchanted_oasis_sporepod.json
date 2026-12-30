@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/enchanted_oasis_sporepod"
+  },
+  "render_type": "minecraft:cutout"
+}

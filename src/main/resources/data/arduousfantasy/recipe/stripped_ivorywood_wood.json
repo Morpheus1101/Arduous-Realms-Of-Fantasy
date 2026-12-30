@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "arduousfantasy:stripped_ivorywood_log"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:stripped_ivorywood_wood",
+    "count": 3
+  }
+}

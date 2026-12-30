@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Offline integrity checks; not a replacement for a Minecraft registry boot."""
+from pathlib import Path
+from collections import defaultdict
+import json,re,sys
+from PIL import Image
+ROOT=Path(__file__).resolve().parents[1];R=ROOT/'src/main/resources';A=R/'assets/arduousfantasy';D=R/'data/arduousfantasy'
+catalog=json.loads((ROOT/'docs/catalog.json').read_text());blocks=set(catalog['registered_blocks']);errors=[];checks=0
+def require(cond,msg):
+ global checks
+ checks+=1
+ if not cond:errors.append(msg)
+docs={}
+for p in R.rglob('*.json'):
+ try:docs[p]=json.loads(p.read_text())
+ except Exception as e:errors.append(str(p)+': '+str(e))
+def has(p):return p in docs
+def walk(x):
+ if isinstance(x,dict):
+  for k,v in x.items():
+   yield k,v;yield from walk(v)
+ elif isinstance(x,list):
+  for v in x:yield from walk(v)
+def modname(x):return isinstance(x,str) and x.startswith('arduousfantasy:')
+def suffix(x):return x.split(':',1)[1]
+lang=docs[A/'lang/en_us.json']
+for b in sorted(blocks):
+ for p in [A/'blockstates'/f'{b}.json',A/'models/item'/f'{b}.json',D/'loot_table/blocks'/f'{b}.json']:
+  require(has(p),'Missing '+str(p.relative_to(R)))
+ require('block.arduousfantasy.'+b in lang,'Missing lang '+b)
+for p,v in docs.items():
+ for k,x in walk(v):
+  if not modname(x):continue
+  n=suffix(x)
+  if k=='model' or k=='parent':require(has(A/'models'/(n+'.json')),f'{p.name}: missing model {n}')
+  if k=='Name' or k in ('item','id','block') and ('recipe' in p.parts or 'loot_table' in p.parts):require(n in blocks,f'{p.name}: missing block/item {n}')
+  if n.startswith('block/') and k not in ('model','parent'):require((A/'textures'/(n+'.png')).exists(),f'{p.name}: missing texture {n}')
+for p in (A/'textures/block').glob('*.png'):
+ try:
+  with Image.open(p) as im:require(im.size==(16,16),'Wrong image dimensions '+p.name);im.verify()
+ except Exception as e:errors.append(str(e))
+for p,v in docs.items():
+ if p.parent.name=='placed_feature':
+  require(has(D/'worldgen/configured_feature'/(suffix(v['feature'])+'.json')),f'{p.name}: missing feature')
+ if p.parent.name=='biome' and 'tags' not in p.parts:
+  require(len(v['features'])==11 if 'features' in v else False,f'{p.name}: incorrect feature stages')
+  for step in v.get('features',[]):
+   for feat in step:
+    if modname(feat):require(has(D/'worldgen/placed_feature'/(suffix(feat)+'.json')),f'{p.name}: missing placement {feat}')
+  if 'effects' in v:
+   name=suffix(v['effects']['ambient_sound']).split('.')[1];require((A/'sounds/ambient'/(name+'.ogg')).exists(),f'Missing sound {name}')
+for mode in ('mixed','fantasy','alien'):
+ p=D/'worldgen/world_preset'/f'{mode}.json';rows=docs[p]['dimensions']['minecraft:overworld']['generator']['biome_source']['biomes'];found={r['biome'] for r in rows}
+ expected={'arduousfantasy:'+b['id'] for b in catalog['biomes'] if mode!='alien' or b['alien']}
+ require(expected<=found,f'{mode}: missing biomes {expected-found}')
+ if mode!='mixed':require(found==expected,f'{mode}: unexpected biome')
+ for r in rows:
+  if modname(r['biome']):require(has(D/'worldgen/biome'/(suffix(r['biome'])+'.json')),f'{mode}: missing biome definition')
+# Feature ordering across the custom biome collection: topological cycle detection.
+for stage in range(11):
+ edges=defaultdict(set)
+ for b in catalog['biomes']:
+  fs=docs[D/'worldgen/biome'/f'{b["id"]}.json']['features'][stage]
+  for x,y in zip(fs,fs[1:]):edges[x].add(y);edges.setdefault(y,set())
+ seen=set();active=set()
+ def dfs(n):
+  if n in active:return False
+  if n in seen:return True
+  active.add(n)
+  if not all(dfs(k) for k in edges[n]):return False
+  active.remove(n);seen.add(n);return True
+ require(all(dfs(n) for n in list(edges)),f'Feature ordering cycle at stage {stage}')
+require(len(blocks)==810,'Unexpected registered block total')
+print(f'{len(docs):,} JSON resources; {checks:,} integrity assertions; {len(errors)} errors.')
+if errors:print('\n'.join(errors[:100]));sys.exit(1)
+print('PASS: asset references, block loot, biome features, world presets, textures, custom feature graph.')

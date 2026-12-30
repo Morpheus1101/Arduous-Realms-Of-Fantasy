@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/verdantwood_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/verdantwood_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/verdantwood_planks"
+    }
+  }
+}

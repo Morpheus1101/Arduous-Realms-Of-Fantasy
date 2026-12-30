@@ -1,0 +1,18 @@
+{
+  "type": "arduousfantasy:formation",
+  "config": {
+    "shape": "titan",
+    "body": {
+      "Name": "arduousfantasy:titanwood_log"
+    },
+    "accent": {
+      "Name": "arduousfantasy:titanwood_leaves",
+      "Properties": {
+        "persistent": "true",
+        "distance": "1",
+        "waterlogged": "false"
+      }
+    },
+    "size": 90
+  }
+}

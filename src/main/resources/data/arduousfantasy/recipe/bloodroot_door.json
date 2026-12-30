@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PP",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:bloodroot_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:bloodroot_door",
+    "count": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "arduousfantasy:obsidianwood_log"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:obsidianwood_wood",
+    "count": 3
+  }
+}

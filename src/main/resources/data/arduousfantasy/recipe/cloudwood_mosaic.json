@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "arduousfantasy:cloudwood_slab"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:cloudwood_mosaic",
+    "count": 1
+  }
+}

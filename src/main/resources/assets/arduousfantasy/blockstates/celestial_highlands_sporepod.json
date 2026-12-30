@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/celestial_highlands_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/celestial_highlands_sporepod_folded"
+    }
+  }
+}

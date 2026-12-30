@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:fungalwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:fungalwood_trapdoor",
+    "count": 2
+  }
+}

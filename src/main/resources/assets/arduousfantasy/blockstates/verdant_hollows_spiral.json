@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/verdant_hollows_spiral"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/verdant_hollows_spiral_folded"
+    }
+  }
+}

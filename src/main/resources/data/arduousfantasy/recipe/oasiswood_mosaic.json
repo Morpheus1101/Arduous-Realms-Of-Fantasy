@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "arduousfantasy:oasiswood_slab"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:oasiswood_mosaic",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:dreamwood_root"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:dreamwood_planks",
+    "count": 4
+  }
+}

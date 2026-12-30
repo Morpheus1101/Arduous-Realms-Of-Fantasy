@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/ivory_highlands_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/ivory_highlands_frond_folded"
+    }
+  }
+}

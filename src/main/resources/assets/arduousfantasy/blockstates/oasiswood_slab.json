@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/oasiswood_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/oasiswood_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/oasiswood_planks"
+    }
+  }
+}

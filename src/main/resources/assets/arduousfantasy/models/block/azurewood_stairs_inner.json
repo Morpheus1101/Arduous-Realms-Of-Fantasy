@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "arduousfantasy:block/azurewood_planks",
+    "top": "arduousfantasy:block/azurewood_planks",
+    "side": "arduousfantasy:block/azurewood_planks"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/obsidian_grove_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/obsidian_grove_sporepod_folded"
+    }
+  }
+}

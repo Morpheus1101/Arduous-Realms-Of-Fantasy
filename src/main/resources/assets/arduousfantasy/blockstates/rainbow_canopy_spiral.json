@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/rainbow_canopy_spiral"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/rainbow_canopy_spiral_folded"
+    }
+  }
+}

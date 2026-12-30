@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:opalwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:opalwood_slab",
+    "count": 6
+  }
+}

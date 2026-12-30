@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/enchanted_oasis_sporepod"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/enchanted_oasis_sporepod_folded"
+    }
+  }
+}

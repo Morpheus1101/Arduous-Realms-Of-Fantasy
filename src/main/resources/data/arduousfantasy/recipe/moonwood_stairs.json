@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:moonwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:moonwood_stairs",
+    "count": 4
+  }
+}

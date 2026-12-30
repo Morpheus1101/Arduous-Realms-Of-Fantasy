@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/crystalline_wastes_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/crystalline_wastes_frond_folded"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:whisperwood_branch"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:whisperwood_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "biome": "luminescent_wilds",
+    "primary": "existing forest environmental bed",
+    "secondary": "existing wetland environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.28121,
+    "rms": 0.043
+  },
+  {
+    "biome": "celestial_highlands",
+    "primary": "existing mountain environmental bed",
+    "secondary": "existing forest environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.23494,
+    "rms": 0.043
+  },
+  {
+    "biome": "spiritwood_sanctuary",
+    "primary": "existing forest environmental bed",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.25468,
+    "rms": 0.043
+  },
+  {
+    "biome": "primordial_expanse",
+    "primary": "existing forest environmental bed",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.27159,
+    "rms": 0.043
+  },
+  {
+    "biome": "luminous_reefs",
+    "primary": "underwater current",
+    "secondary": "existing forest environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.29842,
+    "rms": 0.043
+  },
+  {
+    "biome": "amethyst_woodlands",
+    "primary": "existing meadow environmental bed",
+    "secondary": "cavern drips",
+    "duration_s": 14.0,
+    "peak": 0.27547,
+    "rms": 0.043
+  },
+  {
+    "biome": "ancient_titanwood_forest",
+    "primary": "existing meadow environmental bed",
+    "secondary": "existing forest environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.26828,
+    "rms": 0.043
+  },
+  {
+    "biome": "moonveil_forest",
+    "primary": "existing meadow environmental bed",
+    "secondary": "existing wetland environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.26058,
+    "rms": 0.043
+  },
+  {
+    "biome": "shadowthorn_woods",
+    "primary": "existing wetland environmental bed",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.28647,
+    "rms": 0.043
+  },
+  {
+    "biome": "golden_evergrove",
+    "primary": "existing meadow environmental bed",
+    "secondary": "existing mountain environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.26927,
+    "rms": 0.043
+  },
+  {
+    "biome": "crystalline_wastes",
+    "primary": "dry wind / volcanic grit",
+    "secondary": "snow / ice",
+    "duration_s": 14.0,
+    "peak": 0.15923,
+    "rms": 0.043
+  },
+  {
+    "biome": "emberfall_badlands",
+    "primary": "dry wind / volcanic grit",
+    "secondary": "cavern drips",
+    "duration_s": 14.0,
+    "peak": 0.15605,
+    "rms": 0.043
+  },
+  {
+    "biome": "frostfire_glades",
+    "primary": "snow / ice",
+    "secondary": "existing mountain environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.23687,
+    "rms": 0.043
+  },
+  {
+    "biome": "mycelial_kingdom",
+    "primary": "existing wetland environmental bed",
+    "secondary": "existing forest environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.24976,
+    "rms": 0.043
+  },
+  {
+    "biome": "subterranean_eden",
+    "primary": "cavern drips",
+    "secondary": "existing forest environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.23327,
+    "rms": 0.043
+  },
+  {
+    "biome": "dreamweaver_forest",
+    "primary": "existing meadow environmental bed",
+    "secondary": "existing forest environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.25122,
+    "rms": 0.043
+  },
+  {
+    "biome": "astral_meadows",
+    "primary": "existing mountain environmental bed",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.25113,
+    "rms": 0.043
+  },
+  {
+    "biome": "violet_marshlands",
+    "primary": "existing wetland environmental bed",
+    "secondary": "existing forest environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.27293,
+    "rms": 0.043
+  },
+  {
+    "biome": "obsidian_grove",
+    "primary": "existing wetland environmental bed",
+    "secondary": "dry wind / volcanic grit",
+    "duration_s": 14.0,
+    "peak": 0.26157,
+    "rms": 0.043
+  },
+  {
+    "biome": "emerald_basin",
+    "primary": "existing meadow environmental bed",
+    "secondary": "existing forest environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.26078,
+    "rms": 0.043
+  },
+  {
+    "biome": "sapphire_coast",
+    "primary": "existing mountain environmental bed",
+    "secondary": "underwater current",
+    "duration_s": 14.0,
+    "peak": 0.23671,
+    "rms": 0.043
+  },
+  {
+    "biome": "whispering_fen",
+    "primary": "existing wetland environmental bed",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.28817,
+    "rms": 0.043
+  },
+  {
+    "biome": "bloodroot_forest",
+    "primary": "existing wetland environmental bed",
+    "secondary": "existing forest environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.28094,
+    "rms": 0.043
+  },
+  {
+    "biome": "rainbow_canopy",
+    "primary": "existing forest environmental bed",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.25149,
+    "rms": 0.043
+  },
+  {
+    "biome": "celestial_plains",
+    "primary": "existing meadow environmental bed",
+    "secondary": "existing mountain environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.24928,
+    "rms": 0.043
+  },
+  {
+    "biome": "forgotten_grove",
+    "primary": "existing meadow environmental bed",
+    "secondary": "existing wetland environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.2789,
+    "rms": 0.043
+  },
+  {
+    "biome": "glasswood_forest",
+    "primary": "existing meadow environmental bed",
+    "secondary": "snow / ice",
+    "duration_s": 14.0,
+    "peak": 0.27204,
+    "rms": 0.043
+  },
+  {
+    "biome": "thunderpeak_mountains",
+    "primary": "existing mountain environmental bed",
+    "secondary": "snow / ice",
+    "duration_s": 14.0,
+    "peak": 0.22905,
+    "rms": 0.043
+  },
+  {
+    "biome": "azure_mangroves",
+    "primary": "existing forest environmental bed",
+    "secondary": "existing wetland environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.26037,
+    "rms": 0.043
+  },
+  {
+    "biome": "enchanted_oasis",
+    "primary": "dry wind / volcanic grit",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.23416,
+    "rms": 0.043
+  },
+  {
+    "biome": "eternal_twilight",
+    "primary": "existing wetland environmental bed",
+    "secondary": "cavern drips",
+    "duration_s": 14.0,
+    "peak": 0.27519,
+    "rms": 0.043
+  },
+  {
+    "biome": "shimmering_savannah",
+    "primary": "dry wind / volcanic grit",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.16778,
+    "rms": 0.043
+  },
+  {
+    "biome": "ivory_highlands",
+    "primary": "existing mountain environmental bed",
+    "secondary": "snow / ice",
+    "duration_s": 14.0,
+    "peak": 0.22422,
+    "rms": 0.043
+  },
+  {
+    "biome": "arcane_wetlands",
+    "primary": "existing wetland environmental bed",
+    "secondary": "cavern drips",
+    "duration_s": 14.0,
+    "peak": 0.28407,
+    "rms": 0.043
+  },
+  {
+    "biome": "sunfire_forest",
+    "primary": "existing meadow environmental bed",
+    "secondary": "dry wind / volcanic grit",
+    "duration_s": 14.0,
+    "peak": 0.28307,
+    "rms": 0.043
+  },
+  {
+    "biome": "cloudwood_isles",
+    "primary": "existing mountain environmental bed",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.2331,
+    "rms": 0.043
+  },
+  {
+    "biome": "abyssal_gardens",
+    "primary": "underwater current",
+    "secondary": "cavern drips",
+    "duration_s": 14.0,
+    "peak": 0.29334,
+    "rms": 0.043
+  },
+  {
+    "biome": "opal_caverns",
+    "primary": "cavern drips",
+    "secondary": "snow / ice",
+    "duration_s": 14.0,
+    "peak": 0.23375,
+    "rms": 0.043
+  },
+  {
+    "biome": "verdant_hollows",
+    "primary": "cavern drips",
+    "secondary": "existing meadow environmental bed",
+    "duration_s": 14.0,
+    "peak": 0.31523,
+    "rms": 0.043
+  },
+  {
+    "biome": "phantom_marsh",
+    "primary": "existing wetland environmental bed",
+    "secondary": "cavern drips",
+    "duration_s": 14.0,
+    "peak": 0.27506,
+    "rms": 0.043
+  }
+]

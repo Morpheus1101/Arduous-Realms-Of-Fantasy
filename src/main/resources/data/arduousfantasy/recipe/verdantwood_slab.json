@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:verdantwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:verdantwood_slab",
+    "count": 6
+  }
+}

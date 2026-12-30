@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "L",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "item": "arduousfantasy:frostwood_log"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:frostwood_root",
+    "count": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "arduousfantasy:block/prismwood_root"
+    },
+    "axis=x": {
+      "model": "arduousfantasy:block/prismwood_root_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "arduousfantasy:block/prismwood_root_horizontal",
+      "x": 90
+    }
+  }
+}

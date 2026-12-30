@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/azure_mangroves_frond"
+  },
+  "render_type": "minecraft:cutout"
+}

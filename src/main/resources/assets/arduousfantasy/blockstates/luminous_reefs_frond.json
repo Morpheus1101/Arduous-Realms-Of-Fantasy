@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=true": {
+      "model": "arduousfantasy:block/luminous_reefs_frond"
+    },
+    "waterlogged=false": {
+      "model": "arduousfantasy:block/luminous_reefs_frond"
+    }
+  }
+}

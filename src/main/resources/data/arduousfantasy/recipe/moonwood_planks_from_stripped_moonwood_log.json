@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:stripped_moonwood_log"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:moonwood_planks",
+    "count": 4
+  }
+}

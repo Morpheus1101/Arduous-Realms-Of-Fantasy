@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/amethyst_woodlands_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/amethyst_woodlands_frond_folded"
+    }
+  }
+}

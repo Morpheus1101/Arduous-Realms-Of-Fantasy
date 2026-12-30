@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "arduousfantasy:block/bloodroot_log",
+    "end": "arduousfantasy:block/bloodroot_log_top"
+  }
+}

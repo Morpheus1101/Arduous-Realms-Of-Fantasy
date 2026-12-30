@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "arduousfantasy:stripped_twilightwood_log"
+    }
+  ],
+  "result": {
+    "id": "arduousfantasy:twilightwood_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "arduousfantasy:block/ivory_highlands_sporepod"
+  },
+  "render_type": "minecraft:cutout"
+}

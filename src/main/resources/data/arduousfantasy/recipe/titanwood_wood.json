@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "arduousfantasy:titanwood_log"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:titanwood_wood",
+    "count": 3
+  }
+}

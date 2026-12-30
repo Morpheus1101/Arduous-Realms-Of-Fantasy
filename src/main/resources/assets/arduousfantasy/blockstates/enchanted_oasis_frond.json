@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/enchanted_oasis_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/enchanted_oasis_frond_folded"
+    }
+  }
+}

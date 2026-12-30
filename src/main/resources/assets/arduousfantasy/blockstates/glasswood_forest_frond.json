@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "arduousfantasy:block/glasswood_forest_frond"
+    },
+    "active=true": {
+      "model": "arduousfantasy:block/glasswood_forest_frond_folded"
+    }
+  }
+}
