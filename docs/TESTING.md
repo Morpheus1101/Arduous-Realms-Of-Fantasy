@@ -34,3 +34,14 @@ Use a clean 1.21.1 NeoForge 21.1.268 instance with Java 21 and no other mods exc
 - [ ] Check backups and save/reload behavior; do not upgrade production worlds until tested.
 
 Report a reproducible issue with mod version, seed, preset, dimension, coordinates, mod list, and latest.log or crash-report.
+
+
+## JEI and REI — independent client passes (Minecraft 1.21.1 / NeoForge)
+- [ ] No-viewer baseline: launch a matching client and dedicated server with Arduous only; the game must not require either viewer.
+- [ ] WolfPack JEI pass: retain the existing mod list and test its pinned JEI version. Start with shaders off and the same heap, seed and settings as the baseline. Search `@arduous` (or `@arduousfantasy`) and check all 810 registered block items remain discoverable subject to the pack's intentional visibility overrides.
+- [ ] Inspect and transfer a luminwood planks, stairs, door and fence recipe; check usage lookup for a luminwood log. Native recipe transfer should obey actual ingredients, crafting-grid rules and server authoritative recipe changes. Do not add a second set of viewer recipes.
+- [ ] Hover luminwood log/sapling, luminescent wilds bloom and starshard; verify the default biome hints match actual built-in sources and the sapling hint describes a chance from leaves. Ordinary craftable planks should not show a false natural-source hint.
+- [ ] Check tagged ingredient searches and scripted recipe overrides in WolfPack; reload data and verify displayed recipes update through each viewer's native reload handling.
+- [ ] REI pass: use a separate test client with a compatible NeoForge REI release and its required dependencies; do not leave JEI active in the REI pass. Repeat search, hover, recipe, usage and transfer checks.
+- [ ] For each viewer record startup/indexing duration, peak heap and repeated search responsiveness (same JVM, allocations and mod list per comparison). Compare identical profiles with/without the Arduous JAR and note the cost of the 810 items and 630 recipes. No measured performance gains are claimed until these tests are run.
+- [ ] Run `python tools/generate_recipe_viewer_hints.py --check` after changing generated assets/recipes. This verifies the recipe format, duplicates, item references, model/name coverage and the checked-in generated hints; it does not replace runtime client testing.

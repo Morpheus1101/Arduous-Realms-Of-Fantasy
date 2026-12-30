@@ -44,6 +44,13 @@ For development use `./gradlew runClient` or `./gradlew runServer`. A first serv
 
 See `docs/catalog.json` for every ID, `docs/TESTING.md` for testing, and `docs/ROADMAP.md` for the development checkpoint.
 
+## JEI and REI compatibility
+Either recipe viewer is optional. All 630 recipes use native Minecraft crafting serializers, and all 810 block items have standard item models and translated names. This keeps recipe discovery, usage lookup and crafting-table transfer on each viewer's existing path; no custom recipe categories, duplicate recipe registrations, viewer API dependency or server-side viewer plugin are added.
+
+Natural resources also have concise translated biome-source tooltips in the inventory and viewers' normal item hover displays. The hints are generated from the built-in biome/feature definitions and leaf loot tables (including the giant-tree tendrils). They are cached in immutable lists once at item registration and do not scan registries, allocate recipe displays, or read world data on hover. They describe **default** biome sources, not a promise of availability in a particular preset or custom datapack.
+
+Run `python tools/generate_recipe_viewer_hints.py --check` to verify that the hints, native recipes and item models/names are in sync. Asset regeneration through `tools/generate.py` updates the hints automatically. See the independent viewer compatibility checks in `docs/TESTING.md`. Actual JEI and REI client behavior and performance still require live testing; the viewers need not be installed together.
+
 ## Pack-maker world options (new worlds)
 Use the bundled Python 3 generator. It creates a **datapack ZIP** overriding the selected world preset and placed features, without modifying the source or JAR:
 ```sh

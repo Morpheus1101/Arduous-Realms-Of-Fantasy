@@ -85,7 +85,7 @@ for b in biomes:
  stones.append((n+'_stone',0,bg,fg,'stone'))
 # 10 extra blocks, including terrain, crystals and reef material
 for n,h,fg,light in [('starshard','444f81','9acaff',7),('soulcrystal','684785','f2a9ff',10),('aurora_crystal','355f83','72ebdf',9),('ember_crystal','6d3932','ffb064',10),('frost_crystal','6593b5','e0fcff',5),('opal_crystal','8a6eaa','edd2f9',7),('reefstone','236875','6ddec5',3),('skyshale','829eac','d9ebf0',0),('fungal_capstone','a86b97','ff9cc9',5),('ancient_runestone','626576','c2c6e5',4)]:stones.append((n,light,h,fg,'crystal'))
-lang={'itemGroup.arduousfantasy':'Arduous: Realms of Fantasy'}
+lang={'itemGroup.arduousfantasy':'Arduous: Realms of Fantasy', 'tooltip.arduousfantasy.default_sources':'Default biome sources:', 'tooltip.arduousfantasy.leaf_sources':'Default biome sources (chance from leaves):'}
 blocks=set(); items=set()
 def png(n,kind,base,accent=None):
  p=A/'textures/block'/f'{n}.png';p.parent.mkdir(parents=True,exist_ok=True)
@@ -361,3 +361,7 @@ p=ROOT/'src/main/java/com/arduous/fantasy/Catalog.java'
 p.write_text('package com.arduous.fantasy;\npublic final class Catalog {\n public record Wood(String id,int glow){}\n public record Plant(String id,String kind,int glow){}\n public record Stone(String id,int glow){}\n public static final Wood[] WOODS={\n'+',\n'.join(f'new Wood("{w[0]}",{w[4]})' for w in woods)+'};\n public static final Plant[] PLANTS={\n'+',\n'.join(f'new Plant("{p[0]}","{p[1]}",{p[4]})' for p in plants)+'};\n public static final Stone[] STONES={\n'+',\n'.join(f'new Stone("{s[0]}",{s[1]})' for s in stones)+'};\n}\n')
 dump(ROOT/'docs/catalog.json',{'woods':[dict(id=w[0],tree=w[5],leaf_light=w[4]) for w in woods],'biomes':[dict(id=b[0],wood=b[1],secondary=b[2],type=b[3],formation=b[4],temperature=b[7],rainfall=b[8],alien=bool(b[9])) for b in biomes],'plants':[dict(id=p[0],kind=p[1],light=p[4]) for p in plants],'stone':[dict(id=s[0],light=s[1]) for s in stones],'registered_blocks':sorted(blocks)})
 print(f'{len(biomes)} biomes, {len(woods)} woods, {len(plants)} plants, {len(stones)} stones, {len(blocks)} blocks')
+
+# Keep shared vanilla/JEI/REI tooltips in sync with generated default worldgen.
+from generate_recipe_viewer_hints import generate as generate_recipe_viewer_hints
+generate_recipe_viewer_hints()

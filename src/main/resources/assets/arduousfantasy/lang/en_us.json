@@ -1,5 +1,7 @@
 {
   "itemGroup.arduousfantasy": "Arduous: Realms of Fantasy",
+  "tooltip.arduousfantasy.default_sources": "Default biome sources:",
+  "tooltip.arduousfantasy.leaf_sources": "Default biome sources (chance from leaves):",
   "block.arduousfantasy.luminwood_log": "Luminwood Log",
   "block.arduousfantasy.luminwood_wood": "Luminwood Wood",
   "block.arduousfantasy.stripped_luminwood_log": "Stripped Luminwood Log",

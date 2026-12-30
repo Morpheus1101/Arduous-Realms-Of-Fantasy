@@ -59,7 +59,7 @@ public final class ArduousFantasy {
     private static DeferredBlock<Block> block(String id, Supplier<? extends Block> supplier) {
         DeferredBlock<Block> b = BLOCKS.register(id, () -> supplier.get());
         CATALOG.put(id, b);
-        ITEM_CATALOG.put(id, ITEMS.register(id, () -> new BlockItem(b.get(), new Item.Properties())));
+        ITEM_CATALOG.put(id, ITEMS.register(id, () -> FantasyBlockItem.create(id, b.get(), new Item.Properties())));
         return b;
     }
     private static BlockBehaviour.Properties timber() {
