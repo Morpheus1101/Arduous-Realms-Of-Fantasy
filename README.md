@@ -75,3 +75,9 @@ Install the separately supplied optional add-on bundle by following its README. 
 
 ## Repository
 This repository is the v0.15.0-beta source checkpoint. It includes the Gradle wrapper and generated resources. The optional add-on's unpacked, ready-to-zip data and resource packs are in `addons/realistic-ambience/`; keep each pack's `pack.mcmeta` at the root when zipping. Generated core assets are tracked so Java builds do not depend on Python/audio-generation tooling. World saves, Gradle caches, test-server files, credentials and compiled outputs are excluded.
+
+## License
+Arduous: Realms of Fantasy is proprietary software — **All Rights Reserved**.
+See the [LICENSE](LICENSE) for allowed gameplay, configuration and modpack
+dependency use, redistribution restrictions, and third-party license
+exceptions. Availability of source code does not make the Mod open source.
