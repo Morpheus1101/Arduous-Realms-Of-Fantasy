@@ -1,21 +1,21 @@
 modLoader="javafml"
-loaderVersion="[4,)"
+loaderVersion="${loader_version_range}"
 license="All Rights Reserved"
 [[mods]]
 modId="arduousfantasy"
-version="0.15.0-beta"
+version="${mod_version}"
 displayName="Arduous: Realms of Fantasy"
 authors="Arduous"
 description='''Explore entirely original magical and alien ecosystems, living forests, glowing seas and fantastical terrain.'''
 [[dependencies.arduousfantasy]]
 modId="neoforge"
 type="required"
-versionRange="[21.1.268,21.2)"
+versionRange="${neoforge_version_range}"
 ordering="NONE"
 side="BOTH"
 [[dependencies.arduousfantasy]]
 modId="minecraft"
 type="required"
-versionRange="[1.21.1,1.21.2)"
+versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"

@@ -1,0 +1,108 @@
+name: Build, validate and test
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Install resource-validation dependency
+        run: python -m pip install Pillow==13.0.0
+      - name: Resource and regression tests
+        run: |
+          python tools/validate.py
+          python tools/generate_recipe_viewer_hints.py --check
+          python tools/test_canopy_support.py
+          python tools/test_verify_release.py
+      - name: Build the production mod
+        run: |
+          chmod +x ./gradlew
+          ./gradlew clean check build --no-daemon
+      - name: Verify JAR and tag
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          if [[ "$REF_TYPE" == "tag" ]]; then
+            python tools/verify_release.py --tag "$REF_NAME"
+          else
+            python tools/verify_release.py
+          fi
+      - name: Run native Minecraft integration tests
+        run: |
+          ./gradlew -PgameTests=true runGameTestServer --no-daemon
+          # A successful exit without actually running the tests is not a pass.
+          grep -F 'All 5 required tests passed :)' run-gametest/logs/latest.log
+          (cd build/libs && sha256sum -c arduousfantasy-*.jar.sha256)
+      - name: Upload verified mod and checksum
+        uses: actions/upload-artifact@v7
+        with:
+          name: arduousfantasy-${{ github.sha }}
+          path: |
+            build/libs/arduousfantasy-*.jar
+            build/libs/arduousfantasy-*.jar.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - name: Integration test logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gametest-logs-${{ github.sha }}
+          path: |
+            run-gametest/logs/latest.log
+            run-gametest/crash-reports/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  draft-release:
+    # Only actual version tag pushes may create a draft. No PR has write access.
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: arduousfantasy-${{ github.sha }}
+          path: release
+      - name: Prepare GitHub draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          jar="arduousfantasy-${version}.jar"
+          (cd release && sha256sum -c "${jar}.sha256")
+          extra=()
+          if [[ "$version" == *-* ]]; then extra+=(--prerelease); fi
+          # Do not overwrite an existing release or publish without review.
+          gh release create "$TAG" "release/$jar" "release/${jar}.sha256" \
+            --repo "$GH_REPO" --verify-tag --draft --title "Arduous Realms of Fantasy $TAG" \
+            --generate-notes "${extra[@]}"
