@@ -2,6 +2,7 @@
   "itemGroup.arduousfantasy": "Arduous: Realms of Fantasy",
   "tooltip.arduousfantasy.default_sources": "Default biome sources:",
   "tooltip.arduousfantasy.leaf_sources": "Default biome sources (chance from leaves):",
+  "tooltip.arduousfantasy.mega_sapling": "Plant 4 matching saplings in a 2x2 for a broad giant tree (%s-%s block trunk).",
   "block.arduousfantasy.luminwood_log": "Luminwood Log",
   "block.arduousfantasy.luminwood_wood": "Luminwood Wood",
   "block.arduousfantasy.stripped_luminwood_log": "Stripped Luminwood Log",

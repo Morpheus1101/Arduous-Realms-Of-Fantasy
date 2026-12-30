@@ -70,6 +70,34 @@ for stage in range(11):
   if not all(dfs(k) for k in edges[n]):return False
   active.remove(n);seen.add(n);return True
  require(all(dfs(n) for n in list(edges)),f'Feature ordering cycle at stage {stage}')
+# Sapling-only configured features must resolve to the matching existing wood,
+# preserve trunk height, and never be accidentally inserted into world generation.
+expected_mega={'titanwood','luminwood','spiritwood','emeraldwood','verdantwood','azurewood'}
+giant_placers={'minecraft:giant_trunk_placer','minecraft:mega_jungle_trunk_placer','minecraft:dark_oak_trunk_placer'}
+placed_refs={v['feature'] for p,v in docs.items() if p.parent.name=='placed_feature'}
+def feature_config(feature_id):
+ return docs[D/'worldgen/configured_feature'/f'{feature_id}.json']['config']
+def heights(config):
+ t=config['trunk_placer']
+ return [t['base_height'],t['base_height']+t['height_rand_a']+t['height_rand_b']]
+require(len(catalog['woods'])==30,'Unexpected wood family total')
+require({w['id'] for w in catalog['woods'] if 'mega_tree' in w}==expected_mega,'Wrong giant sapling eligibility')
+require('tooltip.arduousfantasy.mega_sapling' in lang,'Missing giant sapling tooltip')
+for w in catalog['woods']:
+ name=w['id'];wild=feature_config(name+'_tree');normal=feature_config(w['sapling_tree'])
+ require(normal['trunk_placer']['type'] not in giant_placers,f'{name}: normal sapling cannot use a 2x2 trunk')
+ require(heights(normal)==heights(wild),f'{name}: normal trunk height changed')
+ require(normal['trunk_provider']['state']['Name']=='arduousfantasy:'+name+'_log',f'{name}: wrong normal log')
+ require(normal['foliage_provider']['state']['Name']=='arduousfantasy:'+name+'_leaves',f'{name}: wrong normal leaves')
+ if 'mega_tree' in w:
+  giant=feature_config(w['mega_tree'])
+  require(giant['trunk_placer']['type'] in giant_placers,f'{name}: giant sapling needs a 2x2 trunk placer')
+  require(heights(giant)==heights(wild)==w['mega_trunk_height'],f'{name}: giant trunk height changed')
+  require(giant['trunk_provider']['state']['Name']=='arduousfantasy:'+name+'_log',f'{name}: wrong giant log')
+  require(giant['foliage_provider']['state']['Name']=='arduousfantasy:'+name+'_leaves',f'{name}: wrong giant leaves')
+  require(giant['foliage_placer']['radius']>=2,f'{name}: giant canopy not widened')
+  require('arduousfantasy:'+w['mega_tree'] not in placed_refs,f'{name}: giant sapling feature added to natural placement')
+require('arduousfantasy:titanwood_sapling_tree' not in placed_refs,'Narrow Titanwood replaced original natural placement')
 require(len(blocks)==810,'Unexpected registered block total')
 print(f'{len(docs):,} JSON resources; {checks:,} integrity assertions; {len(errors)} errors.')
 if errors:print('\n'.join(errors[:100]));sys.exit(1)

@@ -34,6 +34,18 @@ woods=[
 ('opalwood','7c8494','c9bedc','e89ac8',6,'oak'),('verdantwood','455e39','8dbe67','7bc34b',0,'jungle_tree'),
 ('phantomwood','555575','b3a5c7','c3bde2',4,'cherry'),('fungalwood','7c4b71','d591b7','df88c3',5,'oak')]
 W={w[0]:w for w in woods}
+# Six species opt into Minecraft's native four-matching-sapling mechanic.
+# Width changes only: preserve the configured trunk-height ranges for all trees.
+mega_woods={
+ 'titanwood':('pine',2), 'luminwood':('jungle',4),
+ 'spiritwood':('cherry',6), 'emeraldwood':('jungle',4),
+ 'verdantwood':('jungle',4), 'azurewood':('jungle',4),
+}
+wood_growth={}
+def sapling_feature_ids(w):
+ return (w+'_sapling_tree' if w=='titanwood' else w+'_tree',
+         w+'_mega_tree' if w in mega_woods else None)
+
 # biome id, trees (primary, secondary), type, formation, ambient palette, temperature, rainfall, alien eligible
 biomes=[
 ('luminescent_wilds','luminwood','prismwood','forest','titan','28abae','0ce8cb',.9,.95,1),
@@ -85,7 +97,7 @@ for b in biomes:
  stones.append((n+'_stone',0,bg,fg,'stone'))
 # 10 extra blocks, including terrain, crystals and reef material
 for n,h,fg,light in [('starshard','444f81','9acaff',7),('soulcrystal','684785','f2a9ff',10),('aurora_crystal','355f83','72ebdf',9),('ember_crystal','6d3932','ffb064',10),('frost_crystal','6593b5','e0fcff',5),('opal_crystal','8a6eaa','edd2f9',7),('reefstone','236875','6ddec5',3),('skyshale','829eac','d9ebf0',0),('fungal_capstone','a86b97','ff9cc9',5),('ancient_runestone','626576','c2c6e5',4)]:stones.append((n,light,h,fg,'crystal'))
-lang={'itemGroup.arduousfantasy':'Arduous: Realms of Fantasy', 'tooltip.arduousfantasy.default_sources':'Default biome sources:', 'tooltip.arduousfantasy.leaf_sources':'Default biome sources (chance from leaves):'}
+lang={'itemGroup.arduousfantasy':'Arduous: Realms of Fantasy', 'tooltip.arduousfantasy.default_sources':'Default biome sources:', 'tooltip.arduousfantasy.leaf_sources':'Default biome sources (chance from leaves):', 'tooltip.arduousfantasy.mega_sapling':'Plant 4 matching saplings in a 2x2 for a broad giant tree (%s-%s block trunk).'}
 blocks=set(); items=set()
 def png(n,kind,base,accent=None):
  p=A/'textures/block'/f'{n}.png';p.parent.mkdir(parents=True,exist_ok=True)
@@ -231,6 +243,36 @@ for w,bark,board,leaf,glow,tree in woods:
  cfg=ref(tree);c=cfg['config'];c['decorators']=[];c['trunk_provider']['state']=state(log,{'axis':'y'});c['foliage_provider']['state']=state(lf,{'distance':'7','persistent':'false','waterlogged':'false'})
  c['trunk_placer']['base_height']=min(20,c['trunk_placer']['base_height']+3)
  data('worldgen/configured_feature/'+w+'_tree',cfg)
+ normal_id,mega_id=sapling_feature_ids(w)
+ trunk=c['trunk_placer']
+ height_min=trunk['base_height']
+ height_max=height_min+trunk['height_rand_a']+trunk['height_rand_b']
+ wood_growth[w]={'sapling_tree':normal_id}
+ if w=='titanwood':
+  # Preserve the existing tall wild Titanwood; a lone sapling uses a narrow
+  # spruce-like canopy and a single-column trunk with the same height range.
+  normal=ref('spruce')
+  nc=normal['config']
+  nc['decorators']=[]
+  nc['trunk_provider']=copy.deepcopy(c['trunk_provider'])
+  nc['foliage_provider']=copy.deepcopy(c['foliage_provider'])
+  nc['trunk_placer']={**trunk,'type':'minecraft:straight_trunk_placer'}
+  data('worldgen/configured_feature/'+normal_id,normal)
+ if mega_id:
+  # This is a configured feature for sapling growth only. Existing placed
+  # features and natural tree heights/densities stay byte-for-byte unchanged.
+  mega=copy.deepcopy(cfg);mc=mega['config'];shape,radius=mega_woods[w]
+  mc['minimum_size']={'type':'minecraft:two_layers_feature_size','limit':1,'lower_size':1,'upper_size':3}
+  if shape=='pine':
+   mc['foliage_placer']['radius']=radius
+  elif shape=='cherry':
+   mc['trunk_placer']['type']='minecraft:giant_trunk_placer'
+   mc['foliage_placer']['radius']=radius
+  else:
+   mc['trunk_placer']['type']='minecraft:mega_jungle_trunk_placer'
+   mc['foliage_placer']={'type':'minecraft:jungle_foliage_placer','height':3,'offset':0,'radius':radius}
+  data('worldgen/configured_feature/'+mega_id,mega)
+  wood_growth[w].update(mega_tree=mega_id,mega_trunk_height=[height_min,height_max])
  data('worldgen/placed_feature/'+w+'_trees',{'feature':ID+w+'_tree','placement':[{'type':'minecraft:count','count':2},{'type':'minecraft:in_square'},{'type':'minecraft:surface_water_depth_filter','max_water_depth':0},{'type':'minecraft:heightmap','heightmap':'OCEAN_FLOOR'},{'type':'minecraft:block_predicate_filter','predicate':{'type':'minecraft:would_survive','state':state(sap,{'stage':'0'})}},{'type':'minecraft:biome'}]})
 for n,kind,fg,bg,glow in plants:
  register(n);png(n,'aquatic' if kind=='aquatic' else 'plant',bg,fg);model(n,'cross',{'cross':n})
@@ -360,9 +402,15 @@ tag('worldgen/world_preset','normal',[ID+m for m in ['mixed','fantasy','alien']]
 asset('lang/en_us',lang)
 asset('sounds',{f'ambient.{k}':{'sounds':[{'name':ID+'ambient/'+k,'stream':True,'volume':0.55}]} for k in ['forest','mountain','meadow','wetland','dry','cold','ocean','cave','coast']})
 # Java catalog generated from same source as assets.
+def wood_java(w):
+ growth=wood_growth[w[0]]
+ if 'mega_tree' not in growth:
+  return f'new Wood("{w[0]}",{w[4]})'
+ low,high=growth['mega_trunk_height']
+ return f'new Wood("{w[0]}",{w[4]},"{growth["sapling_tree"]}","{growth["mega_tree"]}",{low},{high})'
 p=ROOT/'src/main/java/com/arduous/fantasy/Catalog.java'
-p.write_text('package com.arduous.fantasy;\npublic final class Catalog {\n public record Wood(String id,int glow){}\n public record Plant(String id,String kind,int glow){}\n public record Stone(String id,int glow){}\n public static final Wood[] WOODS={\n'+',\n'.join(f'new Wood("{w[0]}",{w[4]})' for w in woods)+'};\n public static final Plant[] PLANTS={\n'+',\n'.join(f'new Plant("{p[0]}","{p[1]}",{p[4]})' for p in plants)+'};\n public static final Stone[] STONES={\n'+',\n'.join(f'new Stone("{s[0]}",{s[1]})' for s in stones)+'};\n}\n')
-dump(ROOT/'docs/catalog.json',{'woods':[dict(id=w[0],tree=w[5],leaf_light=w[4]) for w in woods],'biomes':[dict(id=b[0],wood=b[1],secondary=b[2],type=b[3],formation=b[4],temperature=b[7],rainfall=b[8],alien=bool(b[9])) for b in biomes],'plants':[dict(id=p[0],kind=p[1],light=p[4]) for p in plants],'stone':[dict(id=s[0],light=s[1]) for s in stones],'registered_blocks':sorted(blocks)})
+p.write_text('package com.arduous.fantasy;\npublic final class Catalog {\n public record Wood(String id,int glow,String saplingTree,String megaTree,int megaMinHeight,int megaMaxHeight){\n  public Wood(String id,int glow){this(id,glow,id+"_tree",null,0,0);}\n }\n public record Plant(String id,String kind,int glow){}\n public record Stone(String id,int glow){}\n public static final Wood[] WOODS={\n'+',\n'.join(wood_java(w) for w in woods)+'};\n public static Wood megaSapling(String itemId){\n  if(!itemId.endsWith("_sapling")) return null;\n  for(Wood wood: WOODS) if(wood.megaTree()!=null && itemId.equals(wood.id()+"_sapling")) return wood;\n  return null;\n }\n public static final Plant[] PLANTS={\n'+',\n'.join(f'new Plant("{p[0]}","{p[1]}",{p[4]})' for p in plants)+'};\n public static final Stone[] STONES={\n'+',\n'.join(f'new Stone("{s[0]}",{s[1]})' for s in stones)+'};\n}\n')
+dump(ROOT/'docs/catalog.json',{'woods':[dict(id=w[0],tree=w[5],leaf_light=w[4],**wood_growth[w[0]]) for w in woods],'biomes':[dict(id=b[0],wood=b[1],secondary=b[2],type=b[3],formation=b[4],temperature=b[7],rainfall=b[8],alien=bool(b[9])) for b in biomes],'plants':[dict(id=p[0],kind=p[1],light=p[4]) for p in plants],'stone':[dict(id=s[0],light=s[1]) for s in stones],'registered_blocks':sorted(blocks)})
 print(f'{len(biomes)} biomes, {len(woods)} woods, {len(plants)} plants, {len(stones)} stones, {len(blocks)} blocks')
 
 # Keep shared vanilla/JEI/REI tooltips in sync with generated default worldgen.

@@ -1,12 +1,14 @@
 package com.arduous.fantasy;
 public final class Catalog {
- public record Wood(String id,int glow){}
+ public record Wood(String id,int glow,String saplingTree,String megaTree,int megaMinHeight,int megaMaxHeight){
+  public Wood(String id,int glow){this(id,glow,id+"_tree",null,0,0);}
+ }
  public record Plant(String id,String kind,int glow){}
  public record Stone(String id,int glow){}
  public static final Wood[] WOODS={
-new Wood("luminwood",8),
-new Wood("spiritwood",7),
-new Wood("titanwood",0),
+new Wood("luminwood",8,"luminwood_tree","luminwood_mega_tree",7,15),
+new Wood("spiritwood",7,"spiritwood_tree","spiritwood_mega_tree",10,11),
+new Wood("titanwood",0,"titanwood_sapling_tree","titanwood_mega_tree",16,32),
 new Wood("crystalwood",4),
 new Wood("shadowthorn",2),
 new Wood("frostwood",4),
@@ -17,13 +19,13 @@ new Wood("dreamwood",4),
 new Wood("astralwood",5),
 new Wood("mirewood",1),
 new Wood("obsidianwood",3),
-new Wood("emeraldwood",0),
+new Wood("emeraldwood",0,"emeraldwood_tree","emeraldwood_mega_tree",7,15),
 new Wood("sapphirewood",2),
 new Wood("whisperwood",0),
 new Wood("bloodroot",2),
 new Wood("glasswood",5),
 new Wood("stormwood",2),
-new Wood("azurewood",4),
+new Wood("azurewood",4,"azurewood_tree","azurewood_mega_tree",7,15),
 new Wood("oasiswood",0),
 new Wood("twilightwood",4),
 new Wood("sunwood",1),
@@ -31,9 +33,14 @@ new Wood("ivorywood",0),
 new Wood("arcanewood",5),
 new Wood("cloudwood",3),
 new Wood("opalwood",6),
-new Wood("verdantwood",0),
+new Wood("verdantwood",0,"verdantwood_tree","verdantwood_mega_tree",7,15),
 new Wood("phantomwood",4),
 new Wood("fungalwood",5)};
+ public static Wood megaSapling(String itemId){
+  if(!itemId.endsWith("_sapling")) return null;
+  for(Wood wood: WOODS) if(wood.megaTree()!=null && itemId.equals(wood.id()+"_sapling")) return wood;
+  return null;
+ }
  public static final Plant[] PLANTS={
 new Plant("luminescent_wilds_bloom","flower",6),
 new Plant("luminescent_wilds_frond","fern",0),

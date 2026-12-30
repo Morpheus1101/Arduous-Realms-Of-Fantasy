@@ -42,6 +42,19 @@ For development use `./gradlew runClient` or `./gradlew runServer`. A first serv
 - Native Minecraft datapack registries, recipes, loot, tags and world presets. No third-party mod is required.
 - Survival-compatible vanilla ore generation, saplings, tagged wooden blocks, and crafting recipes. A single creative tab contains the mod blocks.
 
+### Giant sapling growth
+All 30 woods support one-sapling growth. Titanwood, Luminwood, Spiritwood,
+Emeraldwood, Verdantwood and Azurewood also support four matching saplings in
+a 2×2 square, using the same normal Minecraft bone meal and random-tick
+growth mechanism. Their giant forms have a 2×2 trunk and wider canopies
+(and branching jungle-style crowns where appropriate), while keeping the
+existing configured trunk-height ranges. Titanwood retains its tall wild
+form and grows a narrower single-sapling tree. Existing biome placements,
+natural tree height/density, rare formations and all wood recipes are
+unchanged. Giant saplings show their planting pattern and trunk-height
+range in native inventory/JEI/REI tooltips; no separate recipe-viewer plugin
+is required. Leave ample lateral clearance and headroom for growth.
+
 See `docs/catalog.json` for every ID, `docs/TESTING.md` for testing, and `docs/ROADMAP.md` for the development checkpoint.
 
 ## JEI and REI compatibility

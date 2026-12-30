@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.*;
@@ -66,6 +67,10 @@ public final class ArduousFantasy {
         return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).ignitedByLava();
     }
     private static BlockBehaviour.Properties detail() { return timber().noOcclusion(); }
+    private static ResourceKey<ConfiguredFeature<?, ?>> treeFeature(String name) {
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(ID, name));
+    }
+
     private static void wood(Catalog.Wood w) {
         String n = w.id();
         var log = block(n+"_log", () -> new RotatedPillarBlock(timber()));
@@ -84,8 +89,11 @@ public final class ArduousFantasy {
         block(n+"_pressure_plate", () -> new PressurePlateBlock(BlockSetType.OAK, detail().noCollission().strength(0.5f)));
         block(n+"_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
                 .strength(0.2f).sound(SoundType.GRASS).randomTicks().noOcclusion().ignitedByLava().lightLevel(s -> w.glow())));
-        block(n+"_sapling", () -> new SaplingBlock(new TreeGrower(ID+":"+n, Optional.empty(),
-                Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(ID, n+"_tree"))),
+        // The native grower checks four matching saplings (and restores them if
+        // placement fails); the normal feature remains available for one sapling.
+        block(n+"_sapling", () -> new SaplingBlock(new TreeGrower(ID+":"+n,
+                Optional.ofNullable(w.megaTree()).map(ArduousFantasy::treeFeature),
+                Optional.of(treeFeature(w.saplingTree())),
                 Optional.empty()), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS)));
         block(n+"_root", () -> new RotatedPillarBlock(timber()));
         block(n+"_branch", () -> new RotatedPillarBlock(timber()));

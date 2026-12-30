@@ -3,152 +3,212 @@
     {
       "id": "luminwood",
       "tree": "jungle_tree",
-      "leaf_light": 8
+      "leaf_light": 8,
+      "sapling_tree": "luminwood_tree",
+      "mega_tree": "luminwood_mega_tree",
+      "mega_trunk_height": [
+        7,
+        15
+      ]
     },
     {
       "id": "spiritwood",
       "tree": "cherry",
-      "leaf_light": 7
+      "leaf_light": 7,
+      "sapling_tree": "spiritwood_tree",
+      "mega_tree": "spiritwood_mega_tree",
+      "mega_trunk_height": [
+        10,
+        11
+      ]
     },
     {
       "id": "titanwood",
       "tree": "mega_spruce",
-      "leaf_light": 0
+      "leaf_light": 0,
+      "sapling_tree": "titanwood_sapling_tree",
+      "mega_tree": "titanwood_mega_tree",
+      "mega_trunk_height": [
+        16,
+        32
+      ]
     },
     {
       "id": "crystalwood",
       "tree": "spruce",
-      "leaf_light": 4
+      "leaf_light": 4,
+      "sapling_tree": "crystalwood_tree"
     },
     {
       "id": "shadowthorn",
       "tree": "acacia",
-      "leaf_light": 2
+      "leaf_light": 2,
+      "sapling_tree": "shadowthorn_tree"
     },
     {
       "id": "frostwood",
       "tree": "pine",
-      "leaf_light": 4
+      "leaf_light": 4,
+      "sapling_tree": "frostwood_tree"
     },
     {
       "id": "emberwood",
       "tree": "acacia",
-      "leaf_light": 7
+      "leaf_light": 7,
+      "sapling_tree": "emberwood_tree"
     },
     {
       "id": "moonwood",
       "tree": "cherry",
-      "leaf_light": 3
+      "leaf_light": 3,
+      "sapling_tree": "moonwood_tree"
     },
     {
       "id": "prismwood",
       "tree": "fancy_oak",
-      "leaf_light": 5
+      "leaf_light": 5,
+      "sapling_tree": "prismwood_tree"
     },
     {
       "id": "dreamwood",
       "tree": "cherry",
-      "leaf_light": 4
+      "leaf_light": 4,
+      "sapling_tree": "dreamwood_tree"
     },
     {
       "id": "astralwood",
       "tree": "fancy_oak",
-      "leaf_light": 5
+      "leaf_light": 5,
+      "sapling_tree": "astralwood_tree"
     },
     {
       "id": "mirewood",
       "tree": "oak",
-      "leaf_light": 1
+      "leaf_light": 1,
+      "sapling_tree": "mirewood_tree"
     },
     {
       "id": "obsidianwood",
       "tree": "spruce",
-      "leaf_light": 3
+      "leaf_light": 3,
+      "sapling_tree": "obsidianwood_tree"
     },
     {
       "id": "emeraldwood",
       "tree": "jungle_tree",
-      "leaf_light": 0
+      "leaf_light": 0,
+      "sapling_tree": "emeraldwood_tree",
+      "mega_tree": "emeraldwood_mega_tree",
+      "mega_trunk_height": [
+        7,
+        15
+      ]
     },
     {
       "id": "sapphirewood",
       "tree": "acacia",
-      "leaf_light": 2
+      "leaf_light": 2,
+      "sapling_tree": "sapphirewood_tree"
     },
     {
       "id": "whisperwood",
       "tree": "cherry",
-      "leaf_light": 0
+      "leaf_light": 0,
+      "sapling_tree": "whisperwood_tree"
     },
     {
       "id": "bloodroot",
       "tree": "fancy_oak",
-      "leaf_light": 2
+      "leaf_light": 2,
+      "sapling_tree": "bloodroot_tree"
     },
     {
       "id": "glasswood",
       "tree": "spruce",
-      "leaf_light": 5
+      "leaf_light": 5,
+      "sapling_tree": "glasswood_tree"
     },
     {
       "id": "stormwood",
       "tree": "pine",
-      "leaf_light": 2
+      "leaf_light": 2,
+      "sapling_tree": "stormwood_tree"
     },
     {
       "id": "azurewood",
       "tree": "jungle_tree",
-      "leaf_light": 4
+      "leaf_light": 4,
+      "sapling_tree": "azurewood_tree",
+      "mega_tree": "azurewood_mega_tree",
+      "mega_trunk_height": [
+        7,
+        15
+      ]
     },
     {
       "id": "oasiswood",
       "tree": "acacia",
-      "leaf_light": 0
+      "leaf_light": 0,
+      "sapling_tree": "oasiswood_tree"
     },
     {
       "id": "twilightwood",
       "tree": "fancy_oak",
-      "leaf_light": 4
+      "leaf_light": 4,
+      "sapling_tree": "twilightwood_tree"
     },
     {
       "id": "sunwood",
       "tree": "acacia",
-      "leaf_light": 1
+      "leaf_light": 1,
+      "sapling_tree": "sunwood_tree"
     },
     {
       "id": "ivorywood",
       "tree": "oak",
-      "leaf_light": 0
+      "leaf_light": 0,
+      "sapling_tree": "ivorywood_tree"
     },
     {
       "id": "arcanewood",
       "tree": "cherry",
-      "leaf_light": 5
+      "leaf_light": 5,
+      "sapling_tree": "arcanewood_tree"
     },
     {
       "id": "cloudwood",
       "tree": "fancy_oak",
-      "leaf_light": 3
+      "leaf_light": 3,
+      "sapling_tree": "cloudwood_tree"
     },
     {
       "id": "opalwood",
       "tree": "oak",
-      "leaf_light": 6
+      "leaf_light": 6,
+      "sapling_tree": "opalwood_tree"
     },
     {
       "id": "verdantwood",
       "tree": "jungle_tree",
-      "leaf_light": 0
+      "leaf_light": 0,
+      "sapling_tree": "verdantwood_tree",
+      "mega_tree": "verdantwood_mega_tree",
+      "mega_trunk_height": [
+        7,
+        15
+      ]
     },
     {
       "id": "phantomwood",
       "tree": "cherry",
-      "leaf_light": 4
+      "leaf_light": 4,
+      "sapling_tree": "phantomwood_tree"
     },
     {
       "id": "fungalwood",
       "tree": "oak",
-      "leaf_light": 5
+      "leaf_light": 5,
+      "sapling_tree": "fungalwood_tree"
     }
   ],
   "biomes": [
