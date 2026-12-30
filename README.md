@@ -54,6 +54,12 @@ natural tree height/density, rare formations and all wood recipes are
 unchanged. Giant saplings show their planting pattern and trunk-height
 range in native inventory/JEI/REI tooltips; no separate recipe-viewer plugin
 is required. Leave ample lateral clearance and headroom for growth.
+All 37 ordinary/giant configured trees reinforce wide crowns with connected
+matching logs only where foliage would otherwise exceed vanilla's six-block
+support distance. This runs once during generation or sapling growth, not
+as a tick or ongoing scan. Leaves still decay when supporting wood is
+removed. Existing trees are not regenerated and rare titan formations
+retain their pre-existing custom generation behavior.
 
 See `docs/catalog.json` for every ID, `docs/TESTING.md` for testing, and `docs/ROADMAP.md` for the development checkpoint.
 

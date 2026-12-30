@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.*;
@@ -31,6 +32,10 @@ public final class ArduousFantasy {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ID);
+    public static final DeferredRegister<TreeDecoratorType<?>> TREE_DECORATORS =
+            DeferredRegister.create(Registries.TREE_DECORATOR_TYPE, ID);
+    public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<CanopySupportDecorator>> CANOPY_SUPPORT =
+            TREE_DECORATORS.register("canopy_support", () -> new TreeDecoratorType<>(CanopySupportDecorator.CODEC));
     public static final Map<String, DeferredBlock<Block>> CATALOG = new LinkedHashMap<>();
     public static final Map<String, DeferredItem<BlockItem>> ITEM_CATALOG = new LinkedHashMap<>();
     private static final Map<DeferredBlock<Block>, DeferredBlock<Block>> STRIP = new LinkedHashMap<>();
@@ -52,6 +57,7 @@ public final class ArduousFantasy {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         FEATURES.register(bus);
+        TREE_DECORATORS.register(bus);
         SOUNDS.register(bus);
         TABS.register(bus);
         NeoForge.EVENT_BUS.addListener(ArduousFantasy::strip);

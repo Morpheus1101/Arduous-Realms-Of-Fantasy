@@ -240,7 +240,7 @@ for w,bark,board,leaf,glow,tree in woods:
    addtag(kind,'wooden_'+{'stairs':'stairs','slab':'slabs','fence':'fences','fence_gate':'fence_gates','door':'doors','trapdoor':'trapdoors','button':'buttons','pressure_plate':'pressure_plates'}[suffix],n)
    if suffix in ['stairs','slab','fence','fence_gate','door','trapdoor','button','pressure_plate']:addtag(kind,{'stairs':'stairs','slab':'slabs','fence':'fences','fence_gate':'fence_gates','door':'doors','trapdoor':'trapdoors','button':'buttons','pressure_plate':'pressure_plates'}[suffix],n)
  # Tree placers based on vanilla feature types; geometry and all blocks are mod-specific.
- cfg=ref(tree);c=cfg['config'];c['decorators']=[];c['trunk_provider']['state']=state(log,{'axis':'y'});c['foliage_provider']['state']=state(lf,{'distance':'7','persistent':'false','waterlogged':'false'})
+ cfg=ref(tree);c=cfg['config'];c['decorators']=[{'type':ID+'canopy_support','log':state(log,{'axis':'y'})}];c['trunk_provider']['state']=state(log,{'axis':'y'});c['foliage_provider']['state']=state(lf,{'distance':'7','persistent':'false','waterlogged':'false'})
  c['trunk_placer']['base_height']=min(20,c['trunk_placer']['base_height']+3)
  data('worldgen/configured_feature/'+w+'_tree',cfg)
  normal_id,mega_id=sapling_feature_ids(w)
@@ -253,14 +253,14 @@ for w,bark,board,leaf,glow,tree in woods:
   # spruce-like canopy and a single-column trunk with the same height range.
   normal=ref('spruce')
   nc=normal['config']
-  nc['decorators']=[]
+  nc['decorators']=copy.deepcopy(c['decorators'])
   nc['trunk_provider']=copy.deepcopy(c['trunk_provider'])
   nc['foliage_provider']=copy.deepcopy(c['foliage_provider'])
   nc['trunk_placer']={**trunk,'type':'minecraft:straight_trunk_placer'}
   data('worldgen/configured_feature/'+normal_id,normal)
  if mega_id:
   # This is a configured feature for sapling growth only. Existing placed
-  # features and natural tree heights/densities stay byte-for-byte unchanged.
+  # features and natural tree heights/densities stay unchanged.
   mega=copy.deepcopy(cfg);mc=mega['config'];shape,radius=mega_woods[w]
   mc['minimum_size']={'type':'minecraft:two_layers_feature_size','limit':1,'lower_size':1,'upper_size':3}
   if shape=='pine':

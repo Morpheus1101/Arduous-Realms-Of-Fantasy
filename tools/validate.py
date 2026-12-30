@@ -98,6 +98,20 @@ for w in catalog['woods']:
   require(giant['foliage_placer']['radius']>=2,f'{name}: giant canopy not widened')
   require('arduousfantasy:'+w['mega_tree'] not in placed_refs,f'{name}: giant sapling feature added to natural placement')
 require('arduousfantasy:titanwood_sapling_tree' not in placed_refs,'Narrow Titanwood replaced original natural placement')
+# Every ordinary/giant sapling tree has support logs of its own wood species,
+# with vanilla leaf decay still enabled.
+tree_configs=[v['config'] for p,v in docs.items() if p.parent.name=='configured_feature'
+              and v.get('type')=='minecraft:tree']
+require(len(tree_configs)==37,'Wrong configured tree total')
+for c in tree_configs:
+ log=c['trunk_provider']['state']
+ require(c['decorators']==[{'type':'arduousfantasy:canopy_support','log':log}],
+         'Tree missing matching canopy support decorator: '+log['Name'])
+ require(log['Name'] in docs[R/'data/minecraft/tags/block/logs.json']['values'],
+         'Canopy support block is not a log: '+log['Name'])
+ leaf=c['foliage_provider']['state']['Properties']
+ require(leaf['persistent']=='false' and leaf['distance']=='7',
+         'Tree should use ordinary decay, not persistent leaves: '+log['Name'])
 require(len(blocks)==810,'Unexpected registered block total')
 print(f'{len(docs):,} JSON resources; {checks:,} integrity assertions; {len(errors)} errors.')
 if errors:print('\n'.join(errors[:100]));sys.exit(1)

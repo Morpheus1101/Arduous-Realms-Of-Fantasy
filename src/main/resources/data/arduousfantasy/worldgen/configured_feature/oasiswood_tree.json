@@ -1,7 +1,17 @@
 {
   "type": "minecraft:tree",
   "config": {
-    "decorators": [],
+    "decorators": [
+      {
+        "type": "arduousfantasy:canopy_support",
+        "log": {
+          "Name": "arduousfantasy:oasiswood_log",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      }
+    ],
     "dirt_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {

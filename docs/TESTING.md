@@ -25,7 +25,10 @@ Use a clean 1.21.1 NeoForge 21.1.268 instance with Java 21 and no other mods exc
 - [ ] Nonmatching or incomplete 2×2 groups must not activate giant growth. Test a non-giant species in a 2×2; verify no giant variant is selected.
 - [ ] Test blocked growth on a 2×2 (solid obstruction in the trunk path); confirm all saplings survive failed placement. Repeat with sufficient clearance and confirm success.
 - [ ] Hover each of the six eligible saplings in the inventory and JEI/REI; confirm the planting pattern and height hint is displayed, and single-only species do not show it.
-- [ ] Verify the giant saplings do not change generation in existing or new fantasy biomes; wild Titanwood retains its original giant configured feature and all wood crafting recipes remain unchanged.
+- [ ] Verify biome placements/density and all tree trunk heights remain unchanged; wild Titanwood retains its original giant trunk shape and all wood crafting recipes remain unchanged.
+- [ ] Grow all six giant variants (and wide ordinary trees such as Spiritwood). Inspect the outer canopy after several minutes of normal random ticks; leaves should remain if attached to supporting logs. Branches should match the species, connect back to the trunk and not replace nearby solid builds.
+- [ ] Harvest all trunk and branch logs from a grown tree, then verify ordinary leaf decay and sapling drops resume. Player-placed persistent leaves must not be affected.
+- [ ] Run the dependency-free canopy graph regression tests using `python tools/test_canopy_support.py`; this exercises the exact Java planner without a world or mod dependencies.
 - [ ] Connect fences and stairs, test gates, buttons/plates and door redstone.
 - [ ] Interact with spirals/sporepods, verify folded state and recovery. Observe luminous blooms at dawn and dusk.
 - [ ] Test hanging tendril climbing and support removal.
