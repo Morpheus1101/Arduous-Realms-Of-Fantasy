@@ -1,11 +1,14 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "building",
-  "ingredients": [
-    {
+  "pattern": [
+    "LL"
+  ],
+  "key": {
+    "L": {
       "item": "arduousfantasy:stormwood_log"
     }
-  ],
+  },
   "result": {
     "id": "arduousfantasy:stormwood_branch",
     "count": 2

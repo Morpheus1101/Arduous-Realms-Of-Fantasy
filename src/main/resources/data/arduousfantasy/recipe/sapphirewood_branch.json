@@ -1,11 +1,14 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "building",
-  "ingredients": [
-    {
+  "pattern": [
+    "LL"
+  ],
+  "key": {
+    "L": {
       "item": "arduousfantasy:sapphirewood_log"
     }
-  ],
+  },
   "result": {
     "id": "arduousfantasy:sapphirewood_branch",
     "count": 2

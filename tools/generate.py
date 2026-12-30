@@ -176,7 +176,10 @@ for w,bark,board,leaf,glow,tree in woods:
  recipe('stripped_'+w+'_wood',['LL','LL'],{'L':ID+stripped},'stripped_'+w+'_wood',3)
  recipe(w+'_mosaic',['S','S'],{'S':ID+w+'_slab'},w+'_mosaic',1)
  recipe(w+'_carved',['PP','PP'],{'P':ID+pl},w+'_carved',4)
- recipe(w+'_root',['L','L'],{'L':ID+log},w+'_root',2);shapeless(w+'_branch',[ID+log],w+'_branch',2)
+ # Keep one-log crafting exclusive to planks. Two horizontal logs make two
+ # branches; two vertical logs still make two roots, with no extra plank yield.
+ recipe(w+'_root',['L','L'],{'L':ID+log},w+'_root',2)
+ recipe(w+'_branch',['LL'],{'L':ID+log},w+'_branch',2)
  register(lf);png(lf,'leaves',leaf,board);model(lf,'leaves',{'all':lf});var(lf);item(lf)
  data('loot_table/blocks/'+lf,{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:alternatives','children':[{'type':'minecraft:item','name':ID+lf,'conditions':[{'condition':'minecraft:any_of','terms':[{'condition':'minecraft:match_tool','predicate':{'items':'minecraft:shears'}},{'condition':'minecraft:match_tool','predicate':{'predicates':{'minecraft:enchantments':[{'enchantments':'minecraft:silk_touch','levels':{'min':1}}]}}}]}]},{'type':'minecraft:item','name':ID+sap,'conditions':[{'condition':'minecraft:random_chance','chance':.08}]}]}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
  for kind in ['block','item']:addtag(kind,'leaves',lf);addtag(kind,'saplings',sap)

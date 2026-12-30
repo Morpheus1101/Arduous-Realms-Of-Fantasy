@@ -100,6 +100,7 @@ def render():
 def audit_native_recipes(registered):
     """Keep the shared auto-indexing path intact and detect accidental duplicates."""
     signatures = set()
+    single_item_recipes = {}
     recipes = sorted((DATA / "recipe").glob("*.json"))
     for path in recipes:
         recipe = read(path)
@@ -118,9 +119,35 @@ def audit_native_recipes(registered):
             assert 1 <= len(recipe["ingredients"]) <= 9, path
         for item in values_for_key(recipe, "item"):
             assert not item.startswith(NS) or item[len(NS):] in registered, (path, item)
+        # A shaped one-slot recipe and a shapeless one-item recipe can match
+        # exactly the same grid. Comparing the full JSON (including output)
+        # cannot detect such ambiguity; track exact single-item inputs instead.
+        ingredients = (recipe["ingredients"] if kind == "minecraft:crafting_shapeless"
+                       else [recipe["key"][c] for row in recipe["pattern"] for c in row if c != " "])
+        if len(ingredients) == 1 and isinstance(ingredients[0], dict) and set(ingredients[0]) == {"item"}:
+            item = ingredients[0]["item"]
+            assert item not in single_item_recipes, (
+                f"Ambiguous one-item input {item}: {single_item_recipes.get(item)} and {path.name}")
+            single_item_recipes[item] = path.name
         signature = json.dumps(recipe, sort_keys=True)
         assert signature not in signatures, f"Duplicate recipe definition: {path}"
         signatures.add(signature)
+    # Every wood family's ordinary log must have exactly its intended four-plank
+    # recipe as a one-item recipe. Keep branch and root layouts distinct, and
+    # ensure processing branches cannot create extra planks from crafting logs.
+    for log in sorted(item for item in registered if item.endswith("_log") and not item.startswith("stripped_")):
+        wood = log.removesuffix("_log")
+        planks = wood + "_planks"
+        assert single_item_recipes.get(NS + log) == planks + ".json", log
+        assert read(DATA / "recipe" / (planks + ".json"))["result"] == {"id": NS + planks, "count": 4}, log
+        branch = read(DATA / "recipe" / (wood + "_branch.json"))
+        assert branch["type"] == "minecraft:crafting_shaped", log
+        assert branch["pattern"] == ["LL"] and branch["key"] == {"L": {"item": NS + log}}, log
+        assert branch["result"] == {"id": NS + wood + "_branch", "count": 2}, log
+        root_recipe = read(DATA / "recipe" / (wood + "_root.json"))
+        assert root_recipe["pattern"] == ["L", "L"], log
+        branch_planks = read(DATA / "recipe" / (planks + "_from_" + wood + "_branch.json"))
+        assert branch_planks["result"] == {"id": NS + planks, "count": 4}, log
     lang = read(RES / "assets/arduousfantasy/lang/en_us.json")
     for item in registered:
         assert "block.arduousfantasy." + item in lang, item

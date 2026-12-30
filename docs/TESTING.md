@@ -16,7 +16,9 @@ Use a clean 1.21.1 NeoForge 21.1.268 instance with Java 21 and no other mods exc
 
 ## Survival and construction
 - [ ] Chop each of the 30 log types; use axe for both bark and log stripping.
-- [ ] Craft 4 planks from each log, wood variants, stairs, slabs, fences/gates, doors, trapdoors, pressure plates, buttons, decorative mosaics and tendrils.
+- [ ] For all 30 wood families, place one log in either a 2×2 or 3×3 crafting grid: exactly 4 matching planks, never branches. Repeat with stripped logs and wood variants.
+- [ ] Two matching logs horizontally craft 2 branches; vertically craft 2 roots. Each branch or root converts to 4 matching planks, so both paths conserve the normal plank yield.
+- [ ] Craft stairs, slabs, fences/gates, doors, trapdoors, pressure plates, buttons, decorative mosaics and tendrils.
 - [ ] Verify doors drop once, double slabs drop twice, leaves drop saplings and shears/silk touch collect leaves.
 - [ ] Plant a sapling on grass and native terrain; bonemeal it; for large tree types give ample room.
 - [ ] Connect fences and stairs, test gates, buttons/plates and door redstone.
