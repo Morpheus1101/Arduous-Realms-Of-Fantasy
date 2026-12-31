@@ -21,8 +21,8 @@
       "predicate": {
         "type": "minecraft:would_survive",
         "state": {
-          "Name": "arduousfantasy:titanwood_sapling",
-          "Properties": {
+          "id": "arduousfantasy:titanwood_sapling",
+          "properties": {
             "stage": "0"
           }
         }

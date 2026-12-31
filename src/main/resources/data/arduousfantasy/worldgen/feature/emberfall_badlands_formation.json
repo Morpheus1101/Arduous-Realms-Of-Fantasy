@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:emberfall_badlands_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:soulcrystal"
+  },
+  "size": 13
+}

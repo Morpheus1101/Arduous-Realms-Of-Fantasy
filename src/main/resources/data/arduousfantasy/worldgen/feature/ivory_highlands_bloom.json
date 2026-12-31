@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:ivory_highlands_bloom",
+    "properties": {
+      "active": "false"
+    }
+  }
+}

@@ -9,11 +9,9 @@
           "name": "arduousfantasy:shadowthorn_woods_frond"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

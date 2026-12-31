@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "reef",
+  "body": {
+    "id": "arduousfantasy:luminous_reefs_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:reefstone"
+  },
+  "size": 4
+}

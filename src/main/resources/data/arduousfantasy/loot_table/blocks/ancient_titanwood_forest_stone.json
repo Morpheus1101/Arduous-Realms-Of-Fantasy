@@ -9,11 +9,9 @@
           "name": "arduousfantasy:ancient_titanwood_forest_stone"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

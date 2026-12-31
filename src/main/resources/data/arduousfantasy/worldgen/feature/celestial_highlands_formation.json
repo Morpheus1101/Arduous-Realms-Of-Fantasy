@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "island",
+  "body": {
+    "id": "arduousfantasy:skyshale"
+  },
+  "accent": {
+    "id": "arduousfantasy:celestial_highlands_stone"
+  },
+  "size": 7
+}

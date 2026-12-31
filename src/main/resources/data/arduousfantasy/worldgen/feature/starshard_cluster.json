@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:luminescent_wilds_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:starshard"
+  },
+  "size": 4
+}

@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:abyssal_gardens_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:reefstone"
+  },
+  "size": 8
+}

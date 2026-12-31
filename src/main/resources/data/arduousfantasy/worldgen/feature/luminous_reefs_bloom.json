@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:luminous_reefs_bloom",
+    "properties": {
+      "waterlogged": "true"
+    }
+  }
+}

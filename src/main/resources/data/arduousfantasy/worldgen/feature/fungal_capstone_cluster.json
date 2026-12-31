@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:mycelial_kingdom_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:fungal_capstone"
+  },
+  "size": 6
+}

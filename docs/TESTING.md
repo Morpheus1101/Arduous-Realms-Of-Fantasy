@@ -1,5 +1,5 @@
-# Minecraft 26.2 port testing checklist
-Use a clean 26.2 NeoForge 26.2.0.95 instance with Java 25 and no other mods except Arduous for the initial pass. Test each with fresh world and fixed seed, then repeat with a second seed.
+# Minecraft 26.3 port testing checklist
+Use a clean 26.3 NeoForge 26.3.0.119 instance with Java 25 and no other mods except Arduous for the initial pass. Test each with fresh world and fixed seed, then repeat with a second seed.
 
 ## Registry / generation
 - [ ] All 810 inventory items render correctly (including the existing item definitions).
@@ -47,9 +47,9 @@ Use a clean 26.2 NeoForge 26.2.0.95 instance with Java 25 and no other mods exce
 Report a reproducible issue with mod version, seed, preset, dimension, coordinates, mod list, and latest.log or crash-report.
 
 
-## JEI and REI — independent client passes (Minecraft 26.2 / NeoForge; use matching viewer releases if available)
+## JEI and REI — independent client passes (Minecraft 26.3 / NeoForge; use matching viewer releases if available)
 - [ ] No-viewer baseline: launch a matching client and dedicated server with Arduous only; the game must not require either viewer.
-- [ ] WolfPack JEI pass: use a separate 26.2-compatible mod list and matching JEI version; do not reuse an earlier Minecraft instance. Start with shaders off and the same heap, seed and settings as the baseline. Search `@arduous` (or `@arduousfantasy`) and check all 810 registered block items remain discoverable subject to the pack's intentional visibility overrides.
+- [ ] WolfPack JEI pass: use a separate 26.3-compatible mod list and matching JEI version; do not reuse an earlier Minecraft instance. Start with shaders off and the same heap, seed and settings as the baseline. Search `@arduous` (or `@arduousfantasy`) and check all 810 registered block items remain discoverable subject to the pack's intentional visibility overrides.
 - [ ] Inspect and transfer a luminwood planks, stairs, door and fence recipe; check usage lookup for a luminwood log. Native recipe transfer should obey actual ingredients, crafting-grid rules and server authoritative recipe changes. Do not add a second set of viewer recipes.
 - [ ] Hover luminwood log/sapling, luminescent wilds bloom and starshard; verify the default biome hints match actual built-in sources and the sapling hint describes a chance from leaves. Ordinary craftable planks should not show a false natural-source hint.
 - [ ] Check tagged ingredient searches and scripted recipe overrides in WolfPack; reload data and verify displayed recipes update through each viewer's native reload handling.

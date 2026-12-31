@@ -1,0 +1,16 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "titan",
+  "body": {
+    "id": "arduousfantasy:bloodroot_log"
+  },
+  "accent": {
+    "id": "arduousfantasy:bloodroot_leaves",
+    "properties": {
+      "persistent": "true",
+      "distance": "1",
+      "waterlogged": "false"
+    }
+  },
+  "size": 62
+}

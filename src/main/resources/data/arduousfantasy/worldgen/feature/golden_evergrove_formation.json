@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:golden_evergrove_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:ancient_runestone"
+  },
+  "size": 11
+}

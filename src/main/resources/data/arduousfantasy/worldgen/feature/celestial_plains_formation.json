@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "arch",
+  "body": {
+    "id": "arduousfantasy:celestial_plains_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:frost_crystal"
+  },
+  "size": 6
+}

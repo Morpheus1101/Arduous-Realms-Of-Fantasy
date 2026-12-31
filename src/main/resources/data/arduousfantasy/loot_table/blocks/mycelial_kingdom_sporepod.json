@@ -9,11 +9,9 @@
           "name": "arduousfantasy:mycelial_kingdom_sporepod"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

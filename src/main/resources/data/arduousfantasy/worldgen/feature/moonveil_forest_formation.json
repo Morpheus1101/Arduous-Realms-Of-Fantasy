@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "arch",
+  "body": {
+    "id": "arduousfantasy:moonveil_forest_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:skyshale"
+  },
+  "size": 6
+}

@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:spiritwood_sanctuary_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:soulcrystal"
+  },
+  "size": 5
+}

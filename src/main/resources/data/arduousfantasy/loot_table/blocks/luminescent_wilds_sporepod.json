@@ -9,11 +9,9 @@
           "name": "arduousfantasy:luminescent_wilds_sporepod"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

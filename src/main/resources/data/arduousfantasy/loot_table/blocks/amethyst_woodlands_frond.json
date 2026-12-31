@@ -9,11 +9,9 @@
           "name": "arduousfantasy:amethyst_woodlands_frond"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

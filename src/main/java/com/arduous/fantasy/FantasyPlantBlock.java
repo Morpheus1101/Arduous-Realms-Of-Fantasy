@@ -1,6 +1,5 @@
 package com.arduous.fantasy;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -27,8 +26,6 @@ public class FantasyPlantBlock extends VegetationBlock {
         this.kind=kind;
         registerDefaultState(stateDefinition.any().setValue(ACTIVE, false));
     }
-    public static final MapCodec<FantasyPlantBlock> CODEC = simpleCodec(p -> new FantasyPlantBlock(p,"flower"));
-    @Override public MapCodec<FantasyPlantBlock> codec(){ return CODEC; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block,BlockState> builder){builder.add(ACTIVE);}
     @Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return state.isFaceSturdy(level,pos,net.minecraft.core.Direction.UP);

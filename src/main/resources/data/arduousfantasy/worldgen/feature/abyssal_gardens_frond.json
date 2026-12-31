@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:abyssal_gardens_frond",
+    "properties": {
+      "waterlogged": "true"
+    }
+  }
+}

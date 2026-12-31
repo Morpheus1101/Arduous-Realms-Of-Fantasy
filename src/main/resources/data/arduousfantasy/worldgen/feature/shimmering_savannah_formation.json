@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:shimmering_savannah_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:soulcrystal"
+  },
+  "size": 9
+}

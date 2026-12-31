@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "arch",
+  "body": {
+    "id": "arduousfantasy:forgotten_grove_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:opal_crystal"
+  },
+  "size": 6
+}

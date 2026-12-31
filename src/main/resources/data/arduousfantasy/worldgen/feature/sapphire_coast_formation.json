@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:sapphire_coast_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:starshard"
+  },
+  "size": 10
+}

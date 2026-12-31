@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:verdant_hollows_spiral",
+    "properties": {
+      "active": "false"
+    }
+  }
+}

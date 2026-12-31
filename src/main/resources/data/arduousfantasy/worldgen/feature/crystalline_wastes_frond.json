@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:crystalline_wastes_frond",
+    "properties": {
+      "active": "false"
+    }
+  }
+}

@@ -8,19 +8,19 @@ from verify_release import verify
 
 META = """
 modLoader="javafml"
-loaderVersion="[11,)"
+loaderVersion="[12,)"
 license="All Rights Reserved"
 [[mods]]
 modId="arduousfantasy"
 version="1.0.0"
 [[dependencies.arduousfantasy]]
 modId="neoforge"
-versionRange="[26.2.0.95,26.2.1)"
+versionRange="[26.3.0.119,26.3.1)"
 type="required"
 side="BOTH"
 [[dependencies.arduousfantasy]]
 modId="minecraft"
-versionRange="[26.2]"
+versionRange="[26.3]"
 type="required"
 side="BOTH"
 """
@@ -37,9 +37,9 @@ class VerifyReleaseTests(unittest.TestCase):
         (self.root / "LICENSE").write_bytes(b"All Rights Reserved")
         (self.root / "gradle.properties").write_text(
             "mod_version=1.0.0\n"
-            "loader_version_range=[11,)\n"
-            "neoforge_version_range=[26.2.0.95,26.2.1)\n"
-            "minecraft_version_range=[26.2]\n", encoding="utf-8")
+            "loader_version_range=[12,)\n"
+            "neoforge_version_range=[26.3.0.119,26.3.1)\n"
+            "minecraft_version_range=[26.3]\n", encoding="utf-8")
         self.jar = self.root / "build/libs/arduousfantasy-1.0.0.jar"
         self.entries = {
             "LICENSE": b"All Rights Reserved",

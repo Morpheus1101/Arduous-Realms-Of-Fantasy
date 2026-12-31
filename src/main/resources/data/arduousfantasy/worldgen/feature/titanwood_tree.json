@@ -1,0 +1,68 @@
+{
+  "type": "minecraft:tree",
+  "decorators": [
+    {
+      "type": "arduousfantasy:canopy_support",
+      "log": {
+        "id": "arduousfantasy:titanwood_log",
+        "properties": {
+          "axis": "y"
+        }
+      }
+    }
+  ],
+  "foliage_placer": {
+    "type": "minecraft:mega_pine_foliage_placer",
+    "crown_height": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 17,
+      "min_inclusive": 13
+    },
+    "offset": 0,
+    "radius": 0
+  },
+  "foliage_provider": {
+    "id": "arduousfantasy:titanwood_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  },
+  "ignore_vines": false,
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 1,
+    "lower_size": 1,
+    "upper_size": 2
+  },
+  "trunk_placer": {
+    "type": "minecraft:giant_trunk_placer",
+    "base_height": 16,
+    "height_rand_a": 2,
+    "height_rand_b": 14
+  },
+  "trunk_provider": {
+    "id": "arduousfantasy:titanwood_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "below_trunk_provider": {
+    "rules": [
+      {
+        "if_true": {
+          "type": "minecraft:not",
+          "predicate": {
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:cannot_replace_below_tree_trunk"
+          }
+        },
+        "then": {
+          "id": "minecraft:dirt"
+        }
+      }
+    ],
+    "type": "minecraft:rule_based"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:emerald_basin_bloom",
+    "properties": {
+      "active": "false"
+    }
+  }
+}

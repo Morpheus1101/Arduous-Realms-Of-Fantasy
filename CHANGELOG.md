@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.0.0-mc26.3-beta.1 — Minecraft 26.3
+
+- Native target: NeoForge 26.3.0.119, FML 12.0.17, NeoForm 26.3-1, Java 25; retained verified ModDevGradle 2.0.152 / Gradle 9.3.1.
+- Migrated all 247 configured features to the 26.3 feature registry; updated state providers, placement offsets, normal and giant sapling growers, and formation codecs.
+- Preserved 40 biomes and their original mob species, weights, spawn group ranges, effects, particles, and feature placement lists using the new spawn environment attribute.
+- Migrated terrain material rules to the current vanilla noise settings and retained the original custom surface overlay. The three world preset climate grids and structure tags are unchanged.
+- Replaced legacy loot predicates/modifiers and axe stripping with native 26.3 loot codecs and NeoForge block transform data maps. Restored tag-equivalent wooden cooking fuel through the new item components.
+- Updated optional ambience/world-options packs to data format 121.0 and resource format 97.1; audio, textures, models and recipes unchanged.
+- All 810 block/item IDs, 630 recipes, 37 tree definitions and 50 formations retained.
+- Offline and both eight-test native GameTest suites passed, including new regression coverage for log stripping, fuel, loot and spawns. Manual client rendering, gameplay and upgrades of existing saves are still pending.
+
+Earlier version-specific history is retained in `docs/PORT_26.2.md`, `docs/PORT_26.1.2.md` and other port reports.

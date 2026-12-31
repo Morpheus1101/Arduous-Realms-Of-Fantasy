@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "arch",
+  "body": {
+    "id": "arduousfantasy:enchanted_oasis_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:ancient_runestone"
+  },
+  "size": 6
+}

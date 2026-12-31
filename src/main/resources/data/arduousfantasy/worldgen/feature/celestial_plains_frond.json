@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:celestial_plains_frond",
+    "properties": {
+      "active": "false"
+    }
+  }
+}

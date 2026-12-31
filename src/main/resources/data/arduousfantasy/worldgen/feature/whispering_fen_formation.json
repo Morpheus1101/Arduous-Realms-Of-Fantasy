@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "arch",
+  "body": {
+    "id": "arduousfantasy:whispering_fen_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:soulcrystal"
+  },
+  "size": 6
+}

@@ -45,7 +45,7 @@ for i,r in enumerate(rows):
 def payload(z,path,data):z.writestr(path,json.dumps(data,indent=2)+'\n')
 a.output.parent.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(a.output,'w',zipfile.ZIP_DEFLATED) as z:
- payload(z,'pack.mcmeta',{'pack':{'min_format':[107,1],'max_format':[107,1],'description':'Arduous MC 26.2 custom world options'}})
+ payload(z,'pack.mcmeta',{'pack':{'min_format':[121,0],'max_format':[121,0],'description':'Arduous MC 26.3 custom world options'}})
  payload(z,'data/arduousfantasy/worldgen/world_preset/'+a.preset+'.json',preset)
  for p in (D/'worldgen/placed_feature').glob('*.json'):
   obj=json.loads(p.read_text());mult=a.tree_density if p.stem.endswith('_trees') else a.formation_density if p.stem.endswith(('_formation','_cluster')) else a.plant_density
@@ -59,9 +59,9 @@ with zipfile.ZipFile(a.output,'w',zipfile.ZIP_DEFLATED) as z:
     if mod['type']=='minecraft:rarity_filter':mod['chance']=max(1,round(mod['chance']/mult))
   payload(z,'data/arduousfantasy/worldgen/placed_feature/'+p.name,obj)
  if a.formation_height!=1:
-  for p in (p for p in (D/'worldgen/configured_feature').glob('*.json') if p.stem.endswith(('_formation','_cluster'))):
-   obj=json.loads(p.read_text());obj['config']['size']=max(1,min(110,round(obj['config']['size']*a.formation_height)));payload(z,'data/arduousfantasy/worldgen/configured_feature/'+p.name,obj)
+  for p in (p for p in (D/'worldgen/feature').glob('*.json') if p.stem.endswith(('_formation','_cluster'))):
+   obj=json.loads(p.read_text());obj['size']=max(1,min(110,round(obj['size']*a.formation_height)));payload(z,'data/arduousfantasy/worldgen/feature/'+p.name,obj)
  if a.dry_world:
-  obj=read('worldgen/noise_settings/fantasy');obj['sea_level']=-64;obj['default_fluid']={'Name':'minecraft:air'};obj['aquifers_enabled']=False
+  obj=read('worldgen/noise_settings/fantasy');obj['sea_level']=-64;obj['default_fluid']='minecraft:air';obj.pop('aquifers',None)
   payload(z,'data/arduousfantasy/worldgen/noise_settings/fantasy.json',obj)
 print(a.output)

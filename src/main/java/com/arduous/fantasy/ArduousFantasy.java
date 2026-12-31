@@ -15,14 +15,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.*;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.event.level.BlockEvent;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 @Mod(ArduousFantasy.ID)
 public final class ArduousFantasy {
@@ -31,14 +31,13 @@ public final class ArduousFantasy {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ID);
+    public static final DeferredRegister<MapCodec<? extends Feature>> FEATURES = DeferredRegister.create(Registries.FEATURE_TYPE, ID);
     public static final DeferredRegister<TreeDecoratorType<?>> TREE_DECORATORS =
             DeferredRegister.create(Registries.TREE_DECORATOR_TYPE, ID);
     public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<CanopySupportDecorator>> CANOPY_SUPPORT =
             TREE_DECORATORS.register("canopy_support", () -> new TreeDecoratorType<>(CanopySupportDecorator.CODEC));
     public static final Map<String, DeferredBlock<Block>> CATALOG = new LinkedHashMap<>();
     public static final Map<String, DeferredItem<BlockItem>> ITEM_CATALOG = new LinkedHashMap<>();
-    private static final Map<DeferredBlock<Block>, DeferredBlock<Block>> STRIP = new LinkedHashMap<>();
 
     public ArduousFantasy(IEventBus bus) {
         for (Catalog.Wood w : Catalog.WOODS) wood(w);
@@ -48,7 +47,7 @@ public final class ArduousFantasy {
             String name = "ambient."+kind;
             SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(ID,name)));
         }
-        FEATURES.register("formation", () -> new FormationFeature(FormationFeature.Config.CODEC));
+        FEATURES.register("formation", () -> FormationFeature.CODEC);
         TABS.register("fantasy", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.arduousfantasy"))
                 .icon(() -> ITEM_CATALOG.get("luminwood_sapling").get().getDefaultInstance())
@@ -60,7 +59,6 @@ public final class ArduousFantasy {
         TREE_DECORATORS.register(bus);
         SOUNDS.register(bus);
         TABS.register(bus);
-        NeoForge.EVENT_BUS.addListener(ArduousFantasy::strip);
         NeoForge.EVENT_BUS.addListener(FantasyBlockItem::appendTooltip);
     }
 
@@ -69,15 +67,29 @@ public final class ArduousFantasy {
         // NeoForge attaches each registry key to its properties before construction.
         DeferredBlock<Block> b = BLOCKS.registerBlock(id, factory, () -> properties);
         CATALOG.put(id, b);
-        ITEM_CATALOG.put(id, ITEMS.registerItem(id, propertiesForItem -> FantasyBlockItem.create(id, b.get(), propertiesForItem.useBlockDescriptionPrefix())));
+        ITEM_CATALOG.put(id, ITEMS.registerItem(id, propertiesForItem -> FantasyBlockItem.create(id, b.get(), itemProperties(id, propertiesForItem.useBlockDescriptionPrefix()))));
         return b;
+    }
+    private static Item.Properties itemProperties(String id, Item.Properties p) {
+        for (Catalog.Wood w : Catalog.WOODS) {
+            String n=w.id();
+            if (id.equals(n+"_sapling")) return p.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS);
+            if (id.equals(n+"_slab")) return p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS);
+            if (id.equals(n+"_button")) return p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL);
+            if (id.equals(n+"_door")) return p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE);
+            if (id.equals("stripped_"+n+"_log") || id.equals("stripped_"+n+"_wood"))
+                return p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
+            for (String suffix : List.of("_log","_wood","_root","_branch","_planks","_stairs","_fence","_fence_gate","_trapdoor","_pressure_plate"))
+                if (id.equals(n+suffix)) return p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
+        }
+        return p;
     }
     private static BlockBehaviour.Properties timber() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).ignitedByLava();
     }
     private static BlockBehaviour.Properties detail() { return timber().noOcclusion(); }
-    private static ResourceKey<ConfiguredFeature<?, ?>> treeFeature(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(ID, name));
+    private static ResourceKey<Feature> treeFeature(String name) {
+        return ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(ID, name));
     }
 
     private static void wood(Catalog.Wood w) {
@@ -86,7 +98,6 @@ public final class ArduousFantasy {
         var bark = block(n+"_wood", RotatedPillarBlock::new, timber());
         var stripped = block("stripped_"+n+"_log", RotatedPillarBlock::new, timber());
         var strippedBark = block("stripped_"+n+"_wood", RotatedPillarBlock::new, timber());
-        STRIP.put(log, stripped); STRIP.put(bark, strippedBark);
         var plank = block(n+"_planks", Block::new, timber());
         block(n+"_stairs", p -> new StairBlock(plank.get().defaultBlockState(), p), timber());
         block(n+"_slab", SlabBlock::new, timber());
@@ -101,9 +112,9 @@ public final class ArduousFantasy {
         // The native grower checks four matching saplings (and restores them if
         // placement fails); the normal feature remains available for one sapling.
         block(n+"_sapling", p -> new SaplingBlock(new TreeGrower(ID+":"+n,
-                Optional.ofNullable(w.megaTree()).map(ArduousFantasy::treeFeature),
-                Optional.of(treeFeature(w.saplingTree())),
-                Optional.empty()), p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
+                WeightedList.of(treeFeature(w.saplingTree())),
+                w.megaTree()==null ? WeightedList.of() : WeightedList.of(treeFeature(w.megaTree())),
+                WeightedList.of(), treeFeature(w.saplingTree())), p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
         block(n+"_root", RotatedPillarBlock::new, timber());
         block(n+"_branch", RotatedPillarBlock::new, timber());
         block(n+"_mosaic", Block::new, timber());
@@ -122,13 +133,5 @@ public final class ArduousFantasy {
         block(s.id(), Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
                 .requiresCorrectToolForDrops().strength(2.0f, 6.0f).sound(SoundType.AMETHYST)
                 .lightLevel(b -> s.glow()));
-    }
-    private static void strip(BlockEvent.BlockToolModificationEvent e) {
-        if(e.getItemAbility()!=ItemAbilities.AXE_STRIP) return;
-        for(var entry : STRIP.entrySet()) if(e.getState().is(entry.getKey().get())) {
-            BlockState next = entry.getValue().get().defaultBlockState();
-            e.setFinalState(next.setValue(RotatedPillarBlock.AXIS, e.getState().getValue(RotatedPillarBlock.AXIS)));
-            return;
-        }
     }
 }

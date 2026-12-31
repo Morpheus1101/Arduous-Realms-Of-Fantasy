@@ -44,14 +44,14 @@ def collect_sources():
                 configured_id = placed["feature"]
                 if not configured_id.startswith(NS):
                     continue
-                configured = read(DATA / "worldgen/configured_feature" / (configured_id[len(NS):] + ".json"))
-                config = configured["config"]
-                for name in values_for_key(config, "Name"):
+                configured = read(DATA / "worldgen/feature" / (configured_id[len(NS):] + ".json"))
+                config = configured
+                for name in values_for_key(config, "id"):
                     if name.startswith(NS) and name[len(NS):] in registered:
                         sources[name[len(NS):]].add(path.stem)
                 # Giant titan formations also generate hanging tendrils in Java.
                 if configured["type"] == NS + "formation" and config.get("shape") == "titan":
-                    accent = config["accent"]["Name"]
+                    accent = config["accent"]["id"]
                     if accent.startswith(NS) and accent.endswith("_leaves"):
                         tendril = accent[len(NS):].removesuffix("_leaves") + "_tendril"
                         if tendril in registered:
@@ -123,7 +123,7 @@ def audit_native_recipes(registered):
         ingredients = (recipe["ingredients"] if kind == "minecraft:crafting_shapeless"
                        else [recipe["key"][c] for row in recipe["pattern"] for c in row if c != " "])
         for entry in ingredients:
-            assert isinstance(entry, str), (path, "26.2 expects a direct item/tag ID", entry)
+            assert isinstance(entry, str), (path, "26.3 expects a direct item/tag ID", entry)
             assert not entry.startswith(NS) or entry[len(NS):] in registered, (path, entry)
         if len(ingredients) == 1 and not ingredients[0].startswith("#"):
             item = ingredients[0]

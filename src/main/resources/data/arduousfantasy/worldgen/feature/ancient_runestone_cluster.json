@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:celestial_plains_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:ancient_runestone"
+  },
+  "size": 4
+}

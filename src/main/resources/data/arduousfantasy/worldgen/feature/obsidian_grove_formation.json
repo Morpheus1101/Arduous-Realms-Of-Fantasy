@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:obsidian_grove_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:fungal_capstone"
+  },
+  "size": 8
+}

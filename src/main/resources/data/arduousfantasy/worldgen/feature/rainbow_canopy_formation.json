@@ -1,0 +1,16 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "titan",
+  "body": {
+    "id": "arduousfantasy:prismwood_log"
+  },
+  "accent": {
+    "id": "arduousfantasy:prismwood_leaves",
+    "properties": {
+      "persistent": "true",
+      "distance": "1",
+      "waterlogged": "false"
+    }
+  },
+  "size": 62
+}

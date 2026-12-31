@@ -7,6 +7,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.item.component.BlockTransformers;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.chat.Component;
@@ -33,7 +42,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -109,6 +118,37 @@ public final class ArduousGameTests {
     public static void woodRecipes(GameTestHelper helper) {
         for (Catalog.Wood wood : Catalog.WOODS) {
             String w = wood.id();
+            // 26.3 replaces tag-driven furnace fuels and the axe-strip ability.
+            for (String suffix : List.of("_log", "_wood", "_root", "_branch", "_planks", "_stairs",
+                    "_slab", "_fence", "_fence_gate", "_door", "_trapdoor", "_button", "_pressure_plate", "_sapling"))
+                check(helper, item(w+suffix).getDefaultInstance().has(DataComponents.COOKING_FUEL),
+                        "Missing cooking fuel for " + w+suffix);
+            for (String suffix : List.of("_log", "_wood")) {
+                Block source = block(w+suffix);
+                var transforms = source.builtInRegistryHolder().getData(NeoForgeDataMaps.TRANSFORMABLES);
+                check(helper, transforms != null && transforms.transformers().containsKey(BlockTransformers.AXE),
+                        "Missing axe transformer for " + w+suffix);
+                BlockPos pos = new BlockPos(2, 2, 2);
+                helper.setBlock(pos, source.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
+                var transform = transforms.transformers().get(BlockTransformers.AXE);
+                var stripped = transform.blockStateProvider().value().getOptionalState(helper.getLevel(), RandomSource.create(17), helper.absolutePos(pos));
+                check(helper, stripped != null && stripped.is(block("stripped_"+w+suffix)) &&
+                        stripped.getValue(RotatedPillarBlock.AXIS)==Direction.Axis.X, "Incorrect strip transformation "+w+suffix);
+                helper.setBlock(pos, Blocks.AIR);
+            }
+            // Native loot tables retain exact slab/door counts after the codec migration.
+            var level=helper.getLevel();
+            BlockPos pos=helper.absolutePos(new BlockPos(2,2,2));
+            var slab=block(w+"_slab").defaultBlockState().setValue(BlockStateProperties.SLAB_TYPE, SlabType.DOUBLE);
+            var slabDrops=Block.getDrops(slab,level,pos,null);
+            check(helper, slabDrops.stream().mapToInt(ItemStack::getCount).sum()==2 &&
+                    slabDrops.stream().allMatch(drop -> drop.is(item(w+"_slab"))),"Wrong double slab loot "+w);
+            var door=block(w+"_door").defaultBlockState();
+            var lower=Block.getDrops(door.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,DoubleBlockHalf.LOWER),level,pos,null);
+            var upper=Block.getDrops(door.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,DoubleBlockHalf.UPPER),level,pos,null);
+            check(helper, lower.size()==1 && lower.getFirst().is(item(w+"_door")) && upper.isEmpty(),"Wrong door loot "+w);
+            var leafDrops=Block.getDrops(block(w+"_leaves").defaultBlockState(),level,pos,null,null,new ItemStack(Items.SHEARS));
+            check(helper, leafDrops.size()==1 && leafDrops.getFirst().is(item(w+"_leaves")),"Wrong sheared leaf loot "+w);
             for (String log : List.of(w + "_log", w + "_wood", "stripped_" + w + "_log",
                     "stripped_" + w + "_wood", w + "_root", w + "_branch")) {
                 checkCraft(helper, CraftingInput.of(1, 1, List.of(new ItemStack(item(log)))), w + "_planks", 4);
@@ -174,23 +214,23 @@ public final class ArduousGameTests {
     }
 
     public static void treeRegistry(GameTestHelper helper) {
-        var registry = helper.getLevel().registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
+        var registry = helper.getLevel().registryAccess().lookupOrThrow(Registries.FEATURE);
         Set<String> names = new HashSet<>();
         for (Catalog.Wood wood : Catalog.WOODS) {
             Set<String> forms = new HashSet<>(List.of(wood.id() + "_tree", wood.saplingTree()));
             if (wood.megaTree() != null) forms.add(wood.megaTree());
             for (String name : forms) {
                 names.add(name);
-                var configured = registry.get(ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(ArduousFantasy.ID, name)));
+                var configured = registry.get(ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(ArduousFantasy.ID, name)));
                 check(helper, configured.isPresent(), "Missing configured tree " + name);
-                check(helper, configured.orElseThrow().value().config() instanceof TreeConfiguration,
+                check(helper, configured.orElseThrow().value() instanceof TreeFeature,
                         "Invalid tree configuration " + name);
-                TreeConfiguration tree = (TreeConfiguration) configured.orElseThrow().value().config();
-                check(helper, tree.trunkProvider.getState(helper.getLevel(), RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_log")),
+                TreeFeature tree = (TreeFeature) configured.orElseThrow().value();
+                check(helper, tree.trunkProvider().value().getState(helper.getLevel(), RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_log")),
                         "Wrong trunk species in " + name);
-                check(helper, tree.foliageProvider.getState(helper.getLevel(), RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_leaves")),
+                check(helper, tree.foliageProvider().value().getState(helper.getLevel(), RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_leaves")),
                         "Wrong leaf species in " + name);
-                check(helper, tree.decorators.size() == 1 && tree.decorators.getFirst() instanceof CanopySupportDecorator,
+                check(helper, tree.decorators().size() == 1 && tree.decorators().getFirst() instanceof CanopySupportDecorator,
                         "Missing canopy support in " + name);
             }
         }
@@ -209,6 +249,11 @@ public final class ArduousGameTests {
             if (!biome.key().identifier().getNamespace().equals(ArduousFantasy.ID)) continue;
             registered.add(biome.key());
             var attributes = biome.value().getAttributes();
+            check(helper, attributes.contains(EnvironmentAttributes.NATURAL_MOB_SPAWNS),
+                    "Missing native spawn settings for " + biome.key().identifier());
+            var spawnSettings=attributes.applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY);
+            check(helper, !spawnSettings.getMobsToSpawn(MobCategory.MONSTER).isEmpty(),
+                    "Missing natural monsters for " + biome.key().identifier());
             check(helper, attributes.contains(EnvironmentAttributes.FOG_COLOR)
                             && attributes.contains(EnvironmentAttributes.SKY_COLOR)
                             && attributes.contains(EnvironmentAttributes.WATER_FOG_COLOR),

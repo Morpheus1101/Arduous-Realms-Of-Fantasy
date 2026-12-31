@@ -1,6 +1,7 @@
 package com.arduous.fantasy;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,21 +12,23 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.*;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 
-public final class FormationFeature extends Feature<FormationFeature.Config> {
-    public record Config(String shape,BlockState body,BlockState accent,int size) implements FeatureConfiguration {
-        public static final Codec<Config> CODEC=RecordCodecBuilder.create(i -> i.group(
+public final class FormationFeature implements Feature {
+    public record Config(String shape,BlockState body,BlockState accent,int size) {
+        public static final MapCodec<Config> CODEC=RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.STRING.fieldOf("shape").forGetter(Config::shape),
             BlockState.CODEC.fieldOf("body").forGetter(Config::body),
             BlockState.CODEC.fieldOf("accent").forGetter(Config::accent),
             Codec.intRange(1,110).fieldOf("size").forGetter(Config::size)
         ).apply(i,Config::new));
     }
-    public FormationFeature(Codec<Config> codec){super(codec);}
-    @Override public boolean place(FeaturePlaceContext<Config> ctx) {
-        WorldGenLevel world=ctx.level(); RandomSource random=ctx.random(); Config c=ctx.config();
-        BlockPos p=ctx.origin();
+    public static final MapCodec<FormationFeature> CODEC=Config.CODEC.xmap(FormationFeature::new, f -> f.config);
+    private final Config config;
+    public FormationFeature(Config config){this.config=config;}
+    @Override public MapCodec<FormationFeature> codec(){return CODEC;}
+    @Override public boolean place(WorldGenLevel world, ChunkGenerator generator, RandomSource random, BlockPos p) {
+        Config c=config;
         if(c.shape.equals("cave")) {
             for(int i=0;i<16 && p.getY()>world.getMinY()+2;i++,p=p.below()) {
                 if(world.isEmptyBlock(p)&&world.getBlockState(p.below()).isFaceSturdy(world,p.below(),Direction.UP)) {

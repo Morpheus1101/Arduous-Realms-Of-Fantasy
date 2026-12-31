@@ -1,13 +1,13 @@
 {
   "pack": {
     "min_format": [
-      88,
-      0
+      97,
+      1
     ],
     "max_format": [
-      88,
-      0
+      97,
+      1
     ],
-    "description": "Arduous MC 26.2 | 40 realistic biome soundscapes"
+    "description": "Arduous MC 26.3 | 40 realistic biome soundscapes"
   }
 }

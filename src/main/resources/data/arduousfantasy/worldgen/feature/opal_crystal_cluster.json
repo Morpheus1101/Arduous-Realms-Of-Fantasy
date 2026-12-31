@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "cave",
+  "body": {
+    "id": "arduousfantasy:opal_caverns_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:opal_crystal"
+  },
+  "size": 6
+}

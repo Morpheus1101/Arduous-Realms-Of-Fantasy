@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:frostfire_glades_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:frost_crystal"
+  },
+  "size": 5
+}

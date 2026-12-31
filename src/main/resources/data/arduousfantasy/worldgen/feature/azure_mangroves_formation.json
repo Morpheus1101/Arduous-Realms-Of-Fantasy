@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "arch",
+  "body": {
+    "id": "arduousfantasy:azure_mangroves_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:fungal_capstone"
+  },
+  "size": 6
+}

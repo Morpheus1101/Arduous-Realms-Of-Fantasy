@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:celestial_highlands_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:aurora_crystal"
+  },
+  "size": 6
+}

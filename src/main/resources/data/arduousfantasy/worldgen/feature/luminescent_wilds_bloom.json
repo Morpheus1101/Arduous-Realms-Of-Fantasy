@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:luminescent_wilds_bloom",
+    "properties": {
+      "active": "false"
+    }
+  }
+}

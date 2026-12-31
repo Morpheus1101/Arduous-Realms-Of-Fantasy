@@ -9,11 +9,9 @@
           "name": "arduousfantasy:moonveil_forest_spiral"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

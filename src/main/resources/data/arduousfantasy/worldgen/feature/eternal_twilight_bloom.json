@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:eternal_twilight_bloom",
+    "properties": {
+      "active": "false"
+    }
+  }
+}

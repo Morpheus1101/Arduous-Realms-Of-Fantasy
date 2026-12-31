@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:tree",
+  "decorators": [
+    {
+      "type": "arduousfantasy:canopy_support",
+      "log": {
+        "id": "arduousfantasy:shadowthorn_log",
+        "properties": {
+          "axis": "y"
+        }
+      }
+    }
+  ],
+  "foliage_placer": {
+    "type": "minecraft:acacia_foliage_placer",
+    "offset": 0,
+    "radius": 2
+  },
+  "foliage_provider": {
+    "id": "arduousfantasy:shadowthorn_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  },
+  "ignore_vines": true,
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 1,
+    "lower_size": 0,
+    "upper_size": 2
+  },
+  "trunk_placer": {
+    "type": "minecraft:forking_trunk_placer",
+    "base_height": 8,
+    "height_rand_a": 2,
+    "height_rand_b": 2
+  },
+  "trunk_provider": {
+    "id": "arduousfantasy:shadowthorn_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "below_trunk_provider": {
+    "rules": [
+      {
+        "if_true": {
+          "type": "minecraft:not",
+          "predicate": {
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:cannot_replace_below_tree_trunk"
+          }
+        },
+        "then": {
+          "id": "minecraft:dirt"
+        }
+      }
+    ],
+    "type": "minecraft:rule_based"
+  }
+}

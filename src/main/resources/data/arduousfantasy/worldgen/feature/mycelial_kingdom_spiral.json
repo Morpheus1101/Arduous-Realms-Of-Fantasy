@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "arduousfantasy:mycelial_kingdom_spiral",
+    "properties": {
+      "active": "false"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "fungus",
+  "body": {
+    "id": "arduousfantasy:fungalwood_log"
+  },
+  "accent": {
+    "id": "arduousfantasy:fungal_capstone"
+  },
+  "size": 12
+}

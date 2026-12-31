@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks for generated 26.2 world-options datapacks (no Minecraft)."""
+"""Regression checks for generated 26.3 world-options datapacks (no Minecraft)."""
 import json
 from pathlib import Path
 import subprocess
@@ -26,8 +26,8 @@ class WorldOptionsTests(unittest.TestCase):
                 with self.subTest(preset=preset):
                     payload = self.generate(Path(directory) / f'{preset}.zip', '--preset', preset)
                     pack = payload['pack.mcmeta']['pack']
-                    self.assertEqual(pack['min_format'], [107, 1])
-                    self.assertEqual(pack['max_format'], [107, 1])
+                    self.assertEqual(pack['min_format'], [121, 0])
+                    self.assertEqual(pack['max_format'], [121, 0])
                     self.assertNotIn('pack_format', pack)
                     path = f'worldgen/world_preset/{preset}.json'
                     self.assertEqual(payload['data/arduousfantasy/' + path],
@@ -47,7 +47,8 @@ class WorldOptionsTests(unittest.TestCase):
             self.assertTrue(rows)
             self.assertFalse({row['biome'] for row in rows} & forbidden)
             original = json.loads((DATA / 'worldgen/noise_settings/fantasy.json').read_text())
-            original.update(sea_level=-64, default_fluid={'Name': 'minecraft:air'}, aquifers_enabled=False)
+            original.update(sea_level=-64, default_fluid='minecraft:air')
+            original.pop('aquifers',None)
             self.assertEqual(payload[prefix + 'noise_settings/fantasy.json'], original)
 
     def test_density_preserves_plant_scatter(self):
@@ -62,6 +63,15 @@ class WorldOptionsTests(unittest.TestCase):
             disabled = payload['data/arduousfantasy/' + path]
             self.assertEqual(disabled['placement'][0], {'type': 'minecraft:count', 'count': 0})
             self.assertEqual(disabled['placement'][1:], json.loads((DATA / path).read_text())['placement'])
+
+    def test_formation_height_uses_flat_feature_registry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            payload=self.generate(Path(directory)/'tall.zip','--formation-height','2')
+            path='worldgen/feature/luminescent_wilds_formation.json'
+            original=json.loads((DATA/path).read_text())
+            original['size']=min(110,original['size']*2)
+            self.assertEqual(payload['data/arduousfantasy/'+path],original)
+            self.assertFalse(any('/configured_feature/' in p for p in payload))
 
 if __name__ == '__main__':
     unittest.main()

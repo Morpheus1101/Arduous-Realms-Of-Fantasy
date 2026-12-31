@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:crystalline_wastes_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:starshard"
+  },
+  "size": 12
+}

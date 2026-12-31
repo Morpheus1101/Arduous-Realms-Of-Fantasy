@@ -9,11 +9,9 @@
           "name": "arduousfantasy:bloodroot_forest_sporepod"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

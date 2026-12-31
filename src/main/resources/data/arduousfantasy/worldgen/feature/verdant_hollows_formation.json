@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "cave",
+  "body": {
+    "id": "arduousfantasy:verdant_hollows_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:fungal_capstone"
+  },
+  "size": 5
+}

@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:luminous_reefs_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:frost_crystal"
+  },
+  "size": 12
+}

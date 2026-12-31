@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "cave",
+  "body": {
+    "id": "arduousfantasy:subterranean_eden_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:frost_crystal"
+  },
+  "size": 5
+}

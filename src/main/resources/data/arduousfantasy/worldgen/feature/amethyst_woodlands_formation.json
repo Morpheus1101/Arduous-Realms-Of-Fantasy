@@ -1,0 +1,11 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "spire",
+  "body": {
+    "id": "arduousfantasy:amethyst_woodlands_stone"
+  },
+  "accent": {
+    "id": "arduousfantasy:opal_crystal"
+  },
+  "size": 13
+}

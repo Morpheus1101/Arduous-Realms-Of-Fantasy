@@ -9,11 +9,9 @@
           "name": "arduousfantasy:celestial_highlands_sporepod"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

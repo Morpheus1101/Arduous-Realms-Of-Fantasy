@@ -8,7 +8,21 @@ R=ROOT/'src/main/resources'
 A=R/'assets/arduousfantasy'; D=R/'data/arduousfantasy'; ID='arduousfantasy:'
 def dump(path,obj):
  path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(obj,indent=2)+'\n',encoding='utf8')
-def data(path,obj):dump(D/(path+'.json'),obj)
+def loot_schema(v):
+ if isinstance(v,list):return [loot_schema(x) for x in v]
+ if not isinstance(v,dict):return v
+ if v.get('condition')=='minecraft:block_state_property':
+  return {'type':'minecraft:match_block','blocks':v['block'],'state':v['properties']}
+ out={}
+ for k,x in v.items():
+  if k=='conditions':
+   terms=loot_schema(x)
+   if terms:out['condition']=terms[0] if len(terms)==1 else {'type':'minecraft:all_of','terms':terms}
+  elif k=='functions':out['modifier']=loot_schema(x)
+  elif k in ('condition','function'):out['type']=x
+  else:out[k]=loot_schema(x)
+ return out
+def data(path,obj):dump(D/(path+'.json'),loot_schema(obj) if path.startswith('loot_table/') else obj)
 def asset(path,obj):dump(A/(path+'.json'),obj)
 def ref(n):return json.loads((ROOT/'tools/templates'/f'{n}.json').read_text())
 def cap(n):return n.replace('_',' ').title()
@@ -156,7 +170,7 @@ def item(n,m=None,flat=False):
  asset('models/item/'+n,{'parent':'minecraft:item/generated','textures':{'layer0':ID+'block/'+(m or n)}} if flat else {'parent':ID+'block/'+(m or n)})
  asset('items/'+n,{'model':{'type':'minecraft:model','model':ID+'item/'+n}})
 def state(n,props=None):
- return dict(Name=n if ':' in n else ID+n,**({'Properties':props} if props else {}))
+ return dict(id=n if ':' in n else ID+n,**({'properties':props} if props else {}))
 def loot(n,itemid=None,conditions=None):
  data('loot_table/blocks/'+n,{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':ID+(itemid or n)}],'conditions':conditions or [{'condition':'minecraft:survives_explosion'}]}]})
 def register(n):
@@ -241,9 +255,9 @@ for w,bark,board,leaf,glow,tree in woods:
    addtag(kind,'wooden_'+{'stairs':'stairs','slab':'slabs','fence':'fences','fence_gate':'fence_gates','door':'doors','trapdoor':'trapdoors','button':'buttons','pressure_plate':'pressure_plates'}[suffix],n)
    if suffix in ['stairs','slab','fence','fence_gate','door','trapdoor','button','pressure_plate']:addtag(kind,{'stairs':'stairs','slab':'slabs','fence':'fences','fence_gate':'fence_gates','door':'doors','trapdoor':'trapdoors','button':'buttons','pressure_plate':'pressure_plates'}[suffix],n)
  # Tree placers based on vanilla feature types; geometry and all blocks are mod-specific.
- cfg=ref(tree);c=cfg['config'];c['decorators']=[{'type':ID+'canopy_support','log':state(log,{'axis':'y'})}];c['trunk_provider']['state']=state(log,{'axis':'y'});c['foliage_provider']['state']=state(lf,{'distance':'7','persistent':'false','waterlogged':'false'})
+ cfg=ref(tree);c=cfg;c['decorators']=[{'type':ID+'canopy_support','log':state(log,{'axis':'y'})}];c['trunk_provider']=state(log,{'axis':'y'});c['foliage_provider']=state(lf,{'distance':'7','persistent':'false','waterlogged':'false'})
  c['trunk_placer']['base_height']=min(20,c['trunk_placer']['base_height']+3)
- data('worldgen/configured_feature/'+w+'_tree',cfg)
+ data('worldgen/feature/'+w+'_tree',cfg)
  normal_id,mega_id=sapling_feature_ids(w)
  trunk=c['trunk_placer']
  height_min=trunk['base_height']
@@ -253,16 +267,16 @@ for w,bark,board,leaf,glow,tree in woods:
   # Preserve the existing tall wild Titanwood; a lone sapling uses a narrow
   # spruce-like canopy and a single-column trunk with the same height range.
   normal=ref('spruce')
-  nc=normal['config']
+  nc=normal
   nc['decorators']=copy.deepcopy(c['decorators'])
   nc['trunk_provider']=copy.deepcopy(c['trunk_provider'])
   nc['foliage_provider']=copy.deepcopy(c['foliage_provider'])
   nc['trunk_placer']={**trunk,'type':'minecraft:straight_trunk_placer'}
-  data('worldgen/configured_feature/'+normal_id,normal)
+  data('worldgen/feature/'+normal_id,normal)
  if mega_id:
   # This is a configured feature for sapling growth only. Existing placed
   # features and natural tree heights/densities stay unchanged.
-  mega=copy.deepcopy(cfg);mc=mega['config'];shape,radius=mega_woods[w]
+  mega=copy.deepcopy(cfg);mc=mega;shape,radius=mega_woods[w]
   mc['minimum_size']={'type':'minecraft:two_layers_feature_size','limit':1,'lower_size':1,'upper_size':3}
   if shape=='pine':
    mc['foliage_placer']['radius']=radius
@@ -272,14 +286,14 @@ for w,bark,board,leaf,glow,tree in woods:
   else:
    mc['trunk_placer']['type']='minecraft:mega_jungle_trunk_placer'
    mc['foliage_placer']={'type':'minecraft:jungle_foliage_placer','height':3,'offset':0,'radius':radius}
-  data('worldgen/configured_feature/'+mega_id,mega)
+  data('worldgen/feature/'+mega_id,mega)
   wood_growth[w].update(mega_tree=mega_id,mega_trunk_height=[height_min,height_max])
  data('worldgen/placed_feature/'+w+'_trees',{'feature':ID+w+'_tree','placement':[{'type':'minecraft:count','count':2},{'type':'minecraft:in_square'},{'type':'minecraft:surface_water_depth_filter','max_water_depth':0},{'type':'minecraft:heightmap','heightmap':'OCEAN_FLOOR'},{'type':'minecraft:block_predicate_filter','predicate':{'type':'minecraft:would_survive','state':state(sap,{'stage':'0'})}},{'type':'minecraft:biome'}]})
 # Vanilla 26.1 moved random-patch scattering to placement modifiers.
 def plant_patch_placement(pred):
  def triangle(n):return {'type':'minecraft:trapezoid','min':-n,'max':n,'plateau':0}
  return [{'type':'minecraft:count','count':15},
-         {'type':'minecraft:random_offset','xz_spread':triangle(4),'y_spread':triangle(2)},
+         {'type':'minecraft:offset','x':triangle(4),'y':triangle(2),'z':triangle(4)},
          {'type':'minecraft:block_predicate_filter','predicate':pred}]
 for n,kind,fg,bg,glow in plants:
  register(n);png(n,'aquatic' if kind=='aquatic' else 'plant',bg,fg);model(n,'cross',{'cross':n})
@@ -292,11 +306,21 @@ for n,kind,fg,bg,glow in plants:
  # Each species naturally generates in its home biome.
  props={'waterlogged':'true'} if kind=='aquatic' else {'active':'false'}
  pred={'type':'minecraft:matching_blocks','blocks':'minecraft:water' if kind=='aquatic' else 'minecraft:air'}
- cfg={'type':'minecraft:simple_block','config':{'to_place':{'type':'minecraft:simple_state_provider','state':state(n,props)}}}
- data('worldgen/configured_feature/'+n,cfg)
+ cfg={'type':'minecraft:simple_block','to_place':state(n,props)}
+ data('worldgen/feature/'+n,cfg)
  data('worldgen/placed_feature/'+n,{'feature':ID+n,'placement':[{'type':'minecraft:count','count':2},{'type':'minecraft:in_square'},{'type':'minecraft:heightmap','heightmap':'OCEAN_FLOOR'},{'type':'minecraft:biome'}]+plant_patch_placement(pred)})
 for n,glow,h,fg,kind in stones:
  cube(n,kind,h,fg);addtag('block','mineable/pickaxe',n);addtag('block','needs_stone_tool',n)
+transforms={}
+for w,*_ in woods:
+ for suffix in ('_log','_wood'):
+  n=ID+w+suffix
+  transforms[n]={'transformer':'minecraft:axe','transform_data':{
+      'block_state_provider':{'type':'minecraft:rule_based','rules':[{
+          'if_true':{'type':'minecraft:matching_blocks','blocks':n},
+          'then':{'type':'minecraft:copy_properties','source':state('stripped_'+w+suffix,{'axis':'y'})}
+      }]},'item_damage_per_use':1,'sound':'minecraft:item.axe.strip'}}
+dump(R/'data/neoforge/data_maps/block/transformables.json',{'values':transforms})
 for (kind,n),v in tags.items():tag(kind,n,sorted(set(v)))
 tag('block','dirt',[ID+b[0]+'_stone' for b in biomes if b[3]!='ocean' and b[3]!='cave'])
 # Standard common ore, spawn and carver patterns preserve vanilla materials and mod compatibility.
@@ -310,7 +334,7 @@ for i,b in enumerate(biomes):
  lang['biome.arduousfantasy.'+n]=cap(n)
  biome=copy.deepcopy(base if k not in ('cave','ocean') else cave if k=='cave' else ocean)
  biome['temperature']=temp;biome['downfall']=rain;biome['has_precipitation']=rain>0
- # 26.2: environment attributes hold atmospheric colours, particles and audio.
+ # 26.3: environment attributes hold atmospheric colours, particles and audio.
  biome['effects']={'water_color':'#'+fg,'grass_color':'#'+fg,'foliage_color':'#'+fg}
  attrs={'minecraft:visual/fog_color':'#'+bg,
         'minecraft:visual/sky_color':'#'+('9fc6e8' if k not in ['cave','ocean'] else bg),
@@ -318,7 +342,7 @@ for i,b in enumerate(biomes):
         'minecraft:audio/ambient_sounds':{'loop':ID+'ambient.'+k,'mood':{'block_search_extent':8,'offset':2.0,'sound':'minecraft:ambient.cave','tick_delay':6000}}}
  if k in ['cave','forest','wetland','ocean']:
   attrs['minecraft:visual/ambient_particles']=[{'particle':{'type':'minecraft:glow'},'probability':0.0025 if alien else .0007}]
- biome['attributes']=attrs
+ biome['attributes']={**{k:v for k,v in biome['attributes'].items() if k.startswith('minecraft:gameplay/')},**attrs}
  f=copy.deepcopy(base['features'])
  f[9]=['minecraft:glow_lichen']
  if k not in ('ocean','cave'):
@@ -330,7 +354,7 @@ for i,b in enumerate(biomes):
   plant=n+'_'+suffix
   if k=='cave':
    pp=D/'worldgen/placed_feature'/f'{plant}.json';v=json.loads(pp.read_text());patch=v['placement'][-3:]
-   v['placement']=[{'type':'minecraft:count','count':4},{'type':'minecraft:in_square'},{'type':'minecraft:height_range','height':{'type':'minecraft:uniform','min_inclusive':{'absolute':-48},'max_inclusive':{'absolute':45}}},{'type':'minecraft:environment_scan','direction_of_search':'down','max_steps':12,'target_condition':{'type':'minecraft:solid'},'allowed_search_condition':{'type':'minecraft:matching_blocks','blocks':'minecraft:air'}},{'type':'minecraft:random_offset','xz_spread':0,'y_spread':1},{'type':'minecraft:biome'}]+patch
+   v['placement']=[{'type':'minecraft:count','count':4},{'type':'minecraft:in_square'},{'type':'minecraft:height_range','height':{'type':'minecraft:uniform','min_inclusive':{'absolute':-48},'max_inclusive':{'absolute':45}}},{'type':'minecraft:environment_scan','direction_of_search':'down','max_steps':12,'target_condition':{'type':'minecraft:solid'},'allowed_search_condition':{'type':'minecraft:matching_blocks','blocks':'minecraft:air'}},{'type':'minecraft:offset','x':0,'y':1,'z':0},{'type':'minecraft:biome'}]+patch
    dump(pp,v)
   f[9].append(ID+plant)
  # formations in local modification step, rare and bounded
@@ -341,7 +365,7 @@ for i,b in enumerate(biomes):
  if shape=='arch':size=6
  if shape=='cave':size=5
  conf={'shape':shape,'body':state(body),'accent':state(accent,{'persistent':'true','distance':'1','waterlogged':'false'}) if accent.endswith('_leaves') else state(accent),'size':size}
- data('worldgen/configured_feature/'+formation,{'type':ID+'formation','config':conf})
+ data('worldgen/feature/'+formation,{'type':ID+'formation',**conf})
  placement=[{'type':'minecraft:rarity_filter','chance':11 if shape in ('titan','island') else 5},{'type':'minecraft:in_square'}]
  if k=='cave':placement += [{'type':'minecraft:height_range','height':{'type':'minecraft:uniform','min_inclusive':{'absolute':-48},'max_inclusive':{'absolute':45}}}]
  else:placement += [{'type':'minecraft:heightmap','heightmap':'OCEAN_FLOOR'}]
@@ -354,7 +378,7 @@ for i,b in enumerate(biomes):
 for j,accent in enumerate(extras):
     home=[0,2,1,11,12,37,4,35,13,24][j]
     b=biomes[home];n=accent+'_cluster';shape='reef' if b[3]=='ocean' else 'cave' if b[3]=='cave' else 'spire'
-    data('worldgen/configured_feature/'+n,{'type':ID+'formation','config':{'shape':shape,'body':state(b[0]+'_stone'),'accent':state(accent),'size':4+j%3}})
+    data('worldgen/feature/'+n,{'type':ID+'formation','shape':shape,'body':state(b[0]+'_stone'),'accent':state(accent),'size':4+j%3})
     pl=[{'type':'minecraft:rarity_filter','chance':8},{'type':'minecraft:in_square'}]
     if shape=='cave':pl.append({'type':'minecraft:height_range','height':{'type':'minecraft:uniform','min_inclusive':{'absolute':-48},'max_inclusive':{'absolute':45}}})
     else:pl.append({'type':'minecraft:heightmap','heightmap':'OCEAN_FLOOR'})
@@ -376,7 +400,10 @@ for b in biomes:
  if k=='cave':continue
  top=condition({'type':'minecraft:stone_depth','surface_type':'floor','offset':0,'add_surface_depth':False,'secondary_depth_range':0},rock(n+'_stone'))
  rules.append(condition({'type':'minecraft:biome','biome_is':[ID+n]},top))
-noise['surface_rule']['sequence'].insert(1,condition({'type':'minecraft:above_preliminary_surface'},{'type':'minecraft:sequence','sequence':rules}))
+material_rule=ref('overworld_material_rule')
+material_rule['sequence'].insert(3,condition({'type':'minecraft:above_preliminary_surface'},{'type':'minecraft:sequence','sequence':rules}))
+data('worldgen/material_rule/fantasy',material_rule)
+noise['material_rule']=ID+'fantasy'
 data('worldgen/noise_settings/fantasy',noise)
 # Explicit climate grid covers surface, coast, ocean and caves. Mixed adds vanilla biomes without overwriting normal preset.
 def climate(t,h,c,e,d,w):return {'temperature':t,'humidity':h,'continentalness':c,'erosion':e,'depth':d,'weirdness':w,'offset':0.0}

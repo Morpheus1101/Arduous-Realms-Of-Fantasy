@@ -1,0 +1,16 @@
+{
+  "type": "arduousfantasy:formation",
+  "shape": "titan",
+  "body": {
+    "id": "arduousfantasy:luminwood_log"
+  },
+  "accent": {
+    "id": "arduousfantasy:luminwood_leaves",
+    "properties": {
+      "persistent": "true",
+      "distance": "1",
+      "waterlogged": "false"
+    }
+  },
+  "size": 62
+}
