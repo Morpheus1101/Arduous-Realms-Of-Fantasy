@@ -54,8 +54,8 @@ sounds={};manifest=[]
 def jsonwrite(z,p,obj):z.writestr(p,json.dumps(obj,indent=2)+'\n')
 dp=dest/'Arduous_Realistic_Ambience_DataPack.zip';rp=dest/'Arduous_Realistic_Ambience_ResourcePack.zip'
 with zipfile.ZipFile(dp,'w',zipfile.ZIP_DEFLATED) as dz,zipfile.ZipFile(rp,'w',zipfile.ZIP_DEFLATED) as rz, tempfile.TemporaryDirectory() as td:
- jsonwrite(dz,'pack.mcmeta',{'pack':{'min_format':[88,0],'max_format':[88,0],'description':'Arduous MC 1.21.10 | Realistic biome ambience (requires audio resource pack)'}})
- jsonwrite(rz,'pack.mcmeta',{'pack':{'min_format':[69,0],'max_format':[69,0],'description':'Arduous MC 1.21.10 | 40 realistic biome soundscapes'}})
+ jsonwrite(dz,'pack.mcmeta',{'pack':{'min_format':[101,1],'max_format':[101,1],'description':'Arduous MC 26.1.2 | Realistic biome ambience (requires audio resource pack)'}})
+ jsonwrite(rz,'pack.mcmeta',{'pack':{'min_format':[84,0],'max_format':[84,0],'description':'Arduous MC 26.1.2 | 40 realistic biome soundscapes'}})
  for i,b in enumerate(CAT):
   n=b['id'];a,c,w=profile[n];rng=np.random.default_rng(21902+i)
   length=rate*14;fade=rate*2;total=length+fade
@@ -78,7 +78,7 @@ with zipfile.ZipFile(dp,'w',zipfile.ZIP_DEFLATED) as dz,zipfile.ZipFile(rp,'w',z
   sounds['biome.'+n]={'sounds':[{'name':'arduousambient:biome/'+n,'stream':True,'volume':0.8}]}
   # SoundEvent holder supports direct inline objects, so no registry injection needed.
   data=json.loads((ROOT/'src/main/resources/data/arduousfantasy/worldgen/biome'/f'{n}.json').read_text())
-  data['effects']['ambient_sound']={'sound_id':'arduousambient:biome.'+n}
+  data['attributes']['minecraft:audio/ambient_sounds']['loop']={'sound_id':'arduousambient:biome.'+n}
   jsonwrite(dz,'data/arduousfantasy/worldgen/biome/'+n+'.json',data)
   manifest.append({'biome':n,'primary':names[a],'secondary':names[c],'duration_s':round(len(signal)/rate,3),'peak':round(float(np.max(np.abs(signal))),5),'rms':round(float(np.sqrt(np.mean(signal*signal))),5)})
  jsonwrite(rz,'assets/arduousambient/sounds.json',sounds)

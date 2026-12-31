@@ -1,5 +1,8 @@
 package com.arduous.fantasy;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Optional;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -9,9 +12,11 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.attribute.AmbientSounds;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -33,6 +38,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.minecraft.server.packs.FilePackResources;
+import net.minecraft.server.packs.PathPackResources;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackSelectionConfig;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 
 /** Development-only regression tests against actual NeoForge/Minecraft registries and blocks. */
 @EventBusSubscriber(modid = ArduousFantasy.ID)
@@ -40,15 +53,36 @@ public final class ArduousGameTests {
     @SubscribeEvent
     public static void registerFunctions(RegisterEvent event) {
         event.register(BuiltInRegistries.TEST_FUNCTION.key(), registry -> {
-            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "wood_recipes"), ArduousGameTests::woodRecipes);
-            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "item_models"), ArduousGameTests::itemModels);
-            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "tree_registry"), ArduousGameTests::treeRegistry);
-            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "world_presets"), ArduousGameTests::worldPresets);
-            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "single_sapling_growth"), ArduousGameTests::singleSaplingGrowth);
-            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "giant_sapling_growth"), ArduousGameTests::giantSaplingGrowth);
-            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "natural_leaf_decay"), ArduousGameTests::naturalLeafDecay);
-            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "reactive_plants"), ArduousGameTests::reactivePlants);
+            registry.register(Identifier.fromNamespaceAndPath(ArduousFantasy.ID, "wood_recipes"), ArduousGameTests::woodRecipes);
+            registry.register(Identifier.fromNamespaceAndPath(ArduousFantasy.ID, "item_models"), ArduousGameTests::itemModels);
+            registry.register(Identifier.fromNamespaceAndPath(ArduousFantasy.ID, "tree_registry"), ArduousGameTests::treeRegistry);
+            registry.register(Identifier.fromNamespaceAndPath(ArduousFantasy.ID, "world_presets"), ArduousGameTests::worldPresets);
+            registry.register(Identifier.fromNamespaceAndPath(ArduousFantasy.ID, "single_sapling_growth"), ArduousGameTests::singleSaplingGrowth);
+            registry.register(Identifier.fromNamespaceAndPath(ArduousFantasy.ID, "giant_sapling_growth"), ArduousGameTests::giantSaplingGrowth);
+            registry.register(Identifier.fromNamespaceAndPath(ArduousFantasy.ID, "natural_leaf_decay"), ArduousGameTests::naturalLeafDecay);
+            registry.register(Identifier.fromNamespaceAndPath(ArduousFantasy.ID, "reactive_plants"), ArduousGameTests::reactivePlants);
         });
+    }
+
+    /**
+     * GameTestServer enables packs in repository-discovery order. Ordinary file
+     * packs precede NeoForge's mod_data in that order, so install the test pack
+     * via a test-only repository source added AFTER mod_data. The real standalone
+     * datapack is read unchanged, and production pack registration is untouched.
+     */
+    @SubscribeEvent
+    public static void testAmbiencePack(AddPackFindersEvent event) {
+        String path = System.getProperty("arduousfantasy.testAmbiencePath");
+        if (path == null || event.getPackType() != PackType.SERVER_DATA || event.isTrusted()) return;
+        Path file = Path.of(path);
+        Pack.ResourcesSupplier resources = Files.isDirectory(file)
+                ? new PathPackResources.PathResourcesSupplier(file)
+                : new FilePackResources.FileResourcesSupplier(file);
+        Pack pack = Pack.readMetaAndCreate(
+                new PackLocationInfo("arduousfantasy_test_ambience", Component.literal("Arduous optional ambience test"), PackSource.DEFAULT, Optional.empty()),
+                resources, PackType.SERVER_DATA, new PackSelectionConfig(false, Pack.Position.TOP, false));
+        if (pack == null) throw new IllegalStateException("Invalid ambience test pack: " + path);
+        event.addRepositorySource(consumer -> consumer.accept(pack));
     }
 
     private static void check(GameTestHelper helper, boolean condition, String message) {
@@ -67,7 +101,7 @@ public final class ArduousGameTests {
         ServerLevel level = helper.getLevel();
         var recipe = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, level);
         check(helper, recipe.isPresent(), "Missing recipe for " + output);
-        ItemStack stack = recipe.orElseThrow().value().assemble(input, level.registryAccess());
+        ItemStack stack = recipe.orElseThrow().value().assemble(input);
         check(helper, stack.is(item(output)) && stack.getCount() == count,
                 "Wrong output for " + output + ": " + stack);
     }
@@ -91,7 +125,7 @@ public final class ArduousGameTests {
         for (var entry : ArduousFantasy.ITEM_CATALOG.entrySet()) {
             String id = entry.getKey();
             var stack = entry.getValue().get().getDefaultInstance();
-            var expected = ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, id);
+            var expected = Identifier.fromNamespaceAndPath(ArduousFantasy.ID, id);
             check(helper, expected.equals(stack.get(DataComponents.ITEM_MODEL)),
                     "Incorrect item model component for " + id);
             var name = stack.get(DataComponents.ITEM_NAME);
@@ -141,14 +175,14 @@ public final class ArduousGameTests {
             if (wood.megaTree() != null) forms.add(wood.megaTree());
             for (String name : forms) {
                 names.add(name);
-                var configured = registry.get(ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, name)));
+                var configured = registry.get(ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(ArduousFantasy.ID, name)));
                 check(helper, configured.isPresent(), "Missing configured tree " + name);
                 check(helper, configured.orElseThrow().value().config() instanceof TreeConfiguration,
                         "Invalid tree configuration " + name);
                 TreeConfiguration tree = (TreeConfiguration) configured.orElseThrow().value().config();
-                check(helper, tree.trunkProvider.getState(RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_log")),
+                check(helper, tree.trunkProvider.getState(helper.getLevel(), RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_log")),
                         "Wrong trunk species in " + name);
-                check(helper, tree.foliageProvider.getState(RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_leaves")),
+                check(helper, tree.foliageProvider.getState(helper.getLevel(), RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_leaves")),
                         "Wrong leaf species in " + name);
                 check(helper, tree.decorators.size() == 1 && tree.decorators.getFirst() instanceof CanopySupportDecorator,
                         "Missing canopy support in " + name);
@@ -164,12 +198,25 @@ public final class ArduousGameTests {
         var presets = access.lookupOrThrow(Registries.WORLD_PRESET);
         Set<ResourceKey<Biome>> registered = new HashSet<>();
         int ambientOverrides = 0;
+        int particleBiomes = 0;
         for (var biome : biomes.listElements().toList()) {
-            if (!biome.key().location().getNamespace().equals(ArduousFantasy.ID)) continue;
+            if (!biome.key().identifier().getNamespace().equals(ArduousFantasy.ID)) continue;
             registered.add(biome.key());
-            var sound = biome.value().getAmbientLoop().orElseThrow().value().location();
+            var attributes = biome.value().getAttributes();
+            check(helper, attributes.contains(EnvironmentAttributes.FOG_COLOR)
+                            && attributes.contains(EnvironmentAttributes.SKY_COLOR)
+                            && attributes.contains(EnvironmentAttributes.WATER_FOG_COLOR),
+                    "Missing custom atmosphere for " + biome.key().identifier());
+            if (attributes.contains(EnvironmentAttributes.AMBIENT_PARTICLES)) {
+                check(helper, !attributes.applyModifier(EnvironmentAttributes.AMBIENT_PARTICLES, List.of()).isEmpty(),
+                        "Missing configured ambient particles for " + biome.key().identifier());
+                particleBiomes++;
+            }
+            var ambience = attributes.applyModifier(EnvironmentAttributes.AMBIENT_SOUNDS, AmbientSounds.EMPTY);
+            check(helper, ambience.mood().isPresent(), "Missing ambient mood setting for " + biome.key().identifier());
+            var sound = ambience.loop().orElseThrow().value().location();
             if (sound.getNamespace().equals("arduousambient")) {
-                check(helper, sound.getPath().equals("biome." + biome.key().location().getPath()),
+                check(helper, sound.getPath().equals("biome." + biome.key().identifier().getPath()),
                         "Incorrect optional biome ambience: " + sound);
                 ambientOverrides++;
             } else {
@@ -177,11 +224,13 @@ public final class ArduousGameTests {
                         "Incorrect base ambience: " + sound);
             }
         }
+        check(helper, particleBiomes == 27, "Wrong number of ambient particle biomes: " + particleBiomes);
         check(helper, registered.size() == 40, "Wrong registered fantasy biome count: " + registered.size());
-        check(helper, ambientOverrides == 0 || ambientOverrides == 40, "Partial ambience override: " + ambientOverrides);
+        int expectedOverrides = System.getProperty("arduousfantasy.testAmbiencePath") != null ? 40 : 0;
+        check(helper, ambientOverrides == expectedOverrides, "Expected " + expectedOverrides + " ambience overrides, found " + ambientOverrides);
         for (String name : List.of("mixed", "fantasy", "alien")) {
             ResourceKey<WorldPreset> key = ResourceKey.create(Registries.WORLD_PRESET,
-                    ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, name));
+                    Identifier.fromNamespaceAndPath(ArduousFantasy.ID, name));
             var generator = presets.getOrThrow(key).value().createWorldDimensions().overworld();
             // Force the real game's feature-order cycle validation for each preset.
             generator.validate();
@@ -266,7 +315,7 @@ public final class ArduousGameTests {
         helper.succeed();
     }
 
-    /** Covers the changed 1.21.10 entity-inside callback without waiting for random ticks. */
+    /** Covers the entity-inside callback without waiting for random ticks. */
     public static void reactivePlants(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos pos = new BlockPos(6, 2, 6);

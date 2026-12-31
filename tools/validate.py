@@ -28,7 +28,7 @@ for b in sorted(blocks):
  for p in [A/'blockstates'/f'{b}.json',A/'models/item'/f'{b}.json',A/'items'/f'{b}.json',D/'loot_table/blocks'/f'{b}.json']:
   require(has(p),'Missing '+str(p.relative_to(R)))
  require('block.arduousfantasy.'+b in lang,'Missing lang '+b)
- require(docs.get(A/'items'/f'{b}.json')=={'model':{'type':'minecraft:model','model':'arduousfantasy:item/'+b}},f'{b}: invalid 1.21.10 item definition')
+ require(docs.get(A/'items'/f'{b}.json')=={'model':{'type':'minecraft:model','model':'arduousfantasy:item/'+b}},f'{b}: invalid 26.1.2 item definition')
 require({p.stem for p in docs if p.parent==A/'items'}==blocks,'Item definition registry coverage mismatch')
 for p,v in docs.items():
  for k,x in walk(v):
@@ -57,7 +57,12 @@ for p,v in docs.items():
    for feat in step:
     if modname(feat):require(has(D/'worldgen/placed_feature'/(suffix(feat)+'.json')),f'{p.name}: missing placement {feat}')
   if 'effects' in v:
-   name=suffix(v['effects']['ambient_sound']).split('.')[1];require((A/'sounds/ambient'/(name+'.ogg')).exists(),f'Missing sound {name}')
+   attrs=v.get('attributes',{})
+   require(set(('minecraft:visual/fog_color','minecraft:visual/sky_color','minecraft:visual/water_fog_color','minecraft:audio/ambient_sounds'))<=attrs.keys(),f'{p.name}: missing environment attributes')
+   require(set(v['effects'])=={'water_color','grass_color','foliage_color'},f'{p.name}: legacy visual fields')
+   for color in list(v['effects'].values())+[attrs[k] for k in ('minecraft:visual/fog_color','minecraft:visual/sky_color','minecraft:visual/water_fog_color')]:
+    require(bool(re.fullmatch(r'#[0-9a-f]{6}',color)),f'{p.name}: invalid RGB colour')
+   name=suffix(attrs['minecraft:audio/ambient_sounds']['loop']).split('.')[1];require((A/'sounds/ambient'/(name+'.ogg')).exists(),f'Missing sound {name}')
 for mode in ('mixed','fantasy','alien'):
  p=D/'worldgen/world_preset'/f'{mode}.json';rows=docs[p]['dimensions']['minecraft:overworld']['generator']['biome_source']['biomes'];found={r['biome'] for r in rows}
  expected={'arduousfantasy:'+b['id'] for b in catalog['biomes'] if mode!='alien' or b['alien']}
@@ -65,7 +70,7 @@ for mode in ('mixed','fantasy','alien'):
  if mode!='mixed':require(found==expected,f'{mode}: unexpected biome')
  for r in rows:
   if modname(r['biome']):require(has(D/'worldgen/biome'/(suffix(r['biome'])+'.json')),f'{mode}: missing biome definition')
-# Minecraft 1.21.10 uses the new vanilla preliminary surface router.
+# Minecraft 26.1.2 uses the new vanilla preliminary surface router.
 noise=docs[D/'worldgen/noise_settings/fantasy.json']
 base=json.loads((ROOT/'tools/templates/overworld.json').read_text())
 require('preliminary_surface_level' in noise['noise_router'] and 'initial_density_without_jaggedness' not in noise['noise_router'],
@@ -87,6 +92,20 @@ for stage in range(11):
   if not all(dfs(k) for k in edges[n]):return False
   active.remove(n);seen.add(n);return True
  require(all(dfs(n) for n in list(edges)),f'Feature ordering cycle at stage {stage}')
+# 26.1.2 plant patches use a simple-block feature plus the same triangular scatter as old random_patch.
+for plant in catalog['plants']:
+ n=plant['id']
+ c=docs[D/'worldgen/configured_feature'/f'{n}.json']
+ p=docs[D/'worldgen/placed_feature'/f'{n}.json']['placement']
+ require(c['type']=='minecraft:simple_block' and c['config']['to_place']['state']['Name']=='arduousfantasy:'+n,
+         f'{n}: invalid plant block feature')
+ require(p[-4]=={'type':'minecraft:biome'} and p[-3:]==[
+  {'type':'minecraft:count','count':15},
+  {'type':'minecraft:random_offset','xz_spread':{'type':'minecraft:trapezoid','min':-4,'max':4,'plateau':0},
+   'y_spread':{'type':'minecraft:trapezoid','min':-2,'max':2,'plateau':0}},
+  {'type':'minecraft:block_predicate_filter','predicate':{'type':'minecraft:matching_blocks',
+      'blocks':'minecraft:water' if plant['kind']=='aquatic' else 'minecraft:air'}}],
+         f'{n}: plant patch placement changed')
 # Sapling-only configured features must resolve to the matching existing wood,
 # preserve trunk height, and never be accidentally inserted into world generation.
 expected_mega={'titanwood','luminwood','spiritwood','emeraldwood','verdantwood','azurewood'}
@@ -121,6 +140,8 @@ tree_configs=[v['config'] for p,v in docs.items() if p.parent.name=='configured_
               and v.get('type')=='minecraft:tree']
 require(len(tree_configs)==37,'Wrong configured tree total')
 for c in tree_configs:
+ require('below_trunk_provider' in c and 'dirt_provider' not in c and 'force_dirt' not in c,
+         'Obsolete tree ground preparation')
  log=c['trunk_provider']['state']
  require(c['decorators']==[{'type':'arduousfantasy:canopy_support','log':log}],
          'Tree missing matching canopy support decorator: '+log['Name'])
@@ -134,22 +155,22 @@ for c in tree_configs:
 pack=json.loads((R/'pack.mcmeta').read_text())['pack']
 # Hidden NeoForge mod packs use current pack type when format fields are omitted.
 require('description' in pack and not ({'pack_format','supported_formats','min_format','max_format'} & pack.keys()),
-        'Incorrect 1.21.10 combined mod pack metadata')
+        'Incorrect 26.1.2 combined mod pack metadata')
 ambient=ROOT/'addons/realistic-ambience'
 dp=ambient/'datapack';rp=ambient/'resourcepack'
 def pack_range(path,version):
  pack=json.loads(path.read_text())['pack']
  return pack.get('min_format')==version and pack.get('max_format')==version and not ({'pack_format','supported_formats'} & pack.keys())
-require(pack_range(dp/'pack.mcmeta',[88,0]),'Incorrect ambience datapack format')
-require(pack_range(rp/'pack.mcmeta',[69,0]),'Incorrect ambience resource pack format')
+require(pack_range(dp/'pack.mcmeta',[101,1]),'Incorrect ambience datapack format')
+require(pack_range(rp/'pack.mcmeta',[84,0]),'Incorrect ambience resource pack format')
 sounds=json.loads((rp/'assets/arduousambient/sounds.json').read_text())
 overrides={p.stem:p for p in (dp/'data/arduousfantasy/worldgen/biome').glob('*.json')}
 require(set(overrides)=={b['id'] for b in catalog['biomes']},'Incorrect ambience biome coverage')
 for name,p in overrides.items():
  overlay=json.loads(p.read_text())
  expected=json.loads((D/'worldgen/biome'/f'{name}.json').read_text())
- sound=overlay['effects'].pop('ambient_sound')
- expected['effects'].pop('ambient_sound')
+ sound=overlay['attributes']['minecraft:audio/ambient_sounds'].pop('loop')
+ expected['attributes']['minecraft:audio/ambient_sounds'].pop('loop')
  require(overlay==expected,f'{name}: ambience pack changes non-audio biome fields')
  require(sound=={'sound_id':'arduousambient:biome.'+name},f'{name}: wrong ambience sound event')
  require('biome.'+name in sounds and (rp/'assets/arduousambient/sounds/biome'/f'{name}.ogg').is_file(),

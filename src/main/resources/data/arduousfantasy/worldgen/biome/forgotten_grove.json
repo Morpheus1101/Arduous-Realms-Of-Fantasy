@@ -6,25 +6,9 @@
   ],
   "downfall": 0.7,
   "effects": {
-    "fog_color": 10328953,
-    "sky_color": 10471144,
-    "water_color": 13748897,
-    "water_fog_color": 10328953,
-    "grass_color": 13748897,
-    "foliage_color": 13748897,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "particle": {
-      "options": {
-        "type": "minecraft:glow"
-      },
-      "probability": 0.0007
-    },
-    "ambient_sound": "arduousfantasy:ambient.forest"
+    "water_color": "#d1caa1",
+    "grass_color": "#d1caa1",
+    "foliage_color": "#d1caa1"
   },
   "features": [
     [],
@@ -201,5 +185,27 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.5
+  "temperature": 0.5,
+  "attributes": {
+    "minecraft:visual/fog_color": "#9d9b79",
+    "minecraft:visual/sky_color": "#9fc6e8",
+    "minecraft:visual/water_fog_color": "#9d9b79",
+    "minecraft:audio/ambient_sounds": {
+      "loop": "arduousfantasy:ambient.forest",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:glow"
+        },
+        "probability": 0.0007
+      }
+    ]
+  }
 }

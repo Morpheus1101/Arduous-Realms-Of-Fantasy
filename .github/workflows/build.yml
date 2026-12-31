@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -57,6 +57,12 @@ jobs:
           # A successful exit without actually running the tests is not a pass.
           grep -F 'All 8 required tests passed :)' run-gametest/logs/latest.log
           (cd build/libs && sha256sum -c arduousfantasy-*.jar.sha256)
+      - name: Run native integration tests with optional ambience
+        run: |
+          ./gradlew -PgameTests=true -PgameTestPack=addons/realistic-ambience/datapack runGameTestServer --no-daemon
+          grep -F 'All 8 required tests passed :)' run-gametest-ambience/logs/latest.log
+          grep -F '40 optional ambience overrides' run-gametest-ambience/logs/latest.log
+          (cd build/libs && sha256sum -c arduousfantasy-*.jar.sha256)
       - name: Integration test logs
         if: always()
         uses: actions/upload-artifact@v7
@@ -66,5 +72,8 @@ jobs:
             run-gametest/logs/latest.log
             run-gametest/test-results.xml
             run-gametest/crash-reports/
+            run-gametest-ambience/logs/latest.log
+            run-gametest-ambience/test-results.xml
+            run-gametest-ambience/crash-reports/
           if-no-files-found: ignore
           retention-days: 7

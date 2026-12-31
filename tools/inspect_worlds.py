@@ -21,9 +21,17 @@ class NBT:
  def parse(self):k=self.num('B');self.st();return self.value(k)
 def loadlevel(p):return NBT(gzip.decompress(p.read_bytes())).parse()
 def scan(root):
- data=loadlevel(root/'level.dat')['Data'];world=data['WorldGenSettings'];src=world['dimensions']['minecraft:overworld']['generator']['biome_source'];preset={x['biome'] for x in src['biomes']}
+ data=loadlevel(root/'level.dat')['Data']
+ # 26.1 stores generator settings separately and dimension regions under dimensions/.
+ new_settings=root/'data/minecraft/world_gen_settings.dat'
+ if new_settings.is_file():
+  world=loadlevel(new_settings)['data'];regions=root/'dimensions/minecraft/overworld/region'
+ else:
+  world=data['WorldGenSettings'];regions=root/'region'
+ src=world['dimensions']['minecraft:overworld']['generator'].get('biome_source',{})
+ preset={x['biome'] for x in src.get('biomes',[])}
  block=collections.Counter();biome=collections.Counter();chunks=0
- for r in (root/'region').glob('*.mca'):
+ for r in regions.glob('*.mca'):
   raw=r.read_bytes()
   if len(raw)<8192:continue
   for pos in range(0,4096,4):
@@ -41,7 +49,7 @@ def scan(root):
      for x in section.get('biomes',{}).get('palette',[]):
       if x.startswith('arduousfantasy:'):biome[x]+=1
    except Exception:pass
- return {'preset_biome_count':len(preset),'fantasy_preset_biomes':sum(x.startswith('arduousfantasy:') for x in preset),'ambient_data_pack_enabled':any('Realistic_Ambience' in x for x in data.get('DataPacks',{}).get('Enabled',[])),'saved_chunks_read':chunks,'sample_custom_block_palette_entries':len(block),'sample_custom_biome_palette_entries':len(biome),'sample_blocks':block.most_common(8),'sample_biomes':biome.most_common(8)}
+ return {'preset_biome_count':len(preset),'fantasy_preset_biomes':sum(x.startswith('arduousfantasy:') for x in preset),'ambient_data_pack_enabled':any('Realistic_Ambience' in x or x=='arduousfantasy_test_ambience' for x in data.get('DataPacks',{}).get('Enabled',[])),'saved_chunks_read':chunks,'sample_custom_block_palette_entries':len(block),'sample_custom_biome_palette_entries':len(biome),'sample_blocks':block.most_common(8),'sample_biomes':biome.most_common(8)}
 if __name__=='__main__':
  import sys
  for arg in sys.argv[1:]:

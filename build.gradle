@@ -6,10 +6,11 @@ plugins {
 group = 'com.arduous'
 version = providers.gradleProperty('mod_version').get()
 base { archivesName = 'arduousfantasy' }
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // Keep the validated production build unchanged. The dedicated test run
 // compiles test-only sources and structures, which never enter a release JAR.
+def gameTestPack = providers.gradleProperty('gameTestPack')
 def gameTestsEnabled = providers.gradleProperty('gameTests').map { it.toBoolean() }.orElse(false).get()
 if (gameTestsEnabled) {
     sourceSets.main.java.srcDir('src/gameTest/java')
@@ -18,22 +19,18 @@ if (gameTestsEnabled) {
 
 neoForge {
     version = providers.gradleProperty('neoforge_version').get()
-    // Optional development mappings, not a requirement for the stable build.
-    if (providers.gradleProperty('useParchment').map { it.toBoolean() }.orElse(false).get()) {
-        parchment {
-            minecraftVersion = providers.gradleProperty('minecraft_version').get()
-            mappingsVersion = providers.gradleProperty('parchment_mappings_version').get()
-        }
-    }
     runs {
         client { client() }
         server { server(); programArgument '--nogui' }
         if (gameTestsEnabled) {
             gameTestServer {
                 type = 'gameTestServer'
-                gameDirectory = file('run-gametest')
-                // 1.21.10 uses the vanilla registry-backed game test server.
+                gameDirectory = file(gameTestPack.isPresent() ? 'run-gametest-ambience' : 'run-gametest')
+                // 26.1.2 uses the vanilla registry-backed game test server.
                 programArguments.addAll('--tests', 'arduousfantasy:*', '--report', 'test-results.xml')
+                if (gameTestPack.isPresent()) {
+                    systemProperty 'arduousfantasy.testAmbiencePath', file(gameTestPack.get()).absolutePath
+                }
             }
         }
     }

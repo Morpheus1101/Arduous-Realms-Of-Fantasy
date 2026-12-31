@@ -45,7 +45,7 @@ for i,r in enumerate(rows):
 def payload(z,path,data):z.writestr(path,json.dumps(data,indent=2)+'\n')
 a.output.parent.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(a.output,'w',zipfile.ZIP_DEFLATED) as z:
- payload(z,'pack.mcmeta',{'pack':{'min_format':[88,0],'max_format':[88,0],'description':'Arduous MC 1.21.10 custom world options'}})
+ payload(z,'pack.mcmeta',{'pack':{'min_format':[101,1],'max_format':[101,1],'description':'Arduous MC 26.1.2 custom world options'}})
  payload(z,'data/arduousfantasy/worldgen/world_preset/'+a.preset+'.json',preset)
  for p in (D/'worldgen/placed_feature').glob('*.json'):
   obj=json.loads(p.read_text());mult=a.tree_density if p.stem.endswith('_trees') else a.formation_density if p.stem.endswith(('_formation','_cluster')) else a.plant_density
@@ -53,6 +53,8 @@ with zipfile.ZipFile(a.output,'w',zipfile.ZIP_DEFLATED) as z:
   if mult==0:obj['placement'].insert(0,{'type':'minecraft:count','count':0})
   else:
    for mod in obj['placement']:
+    # Only scale anchor frequency; preserve the 15 per-patch plant attempts.
+    if mod['type']=='minecraft:biome':break
     if mod['type']=='minecraft:count':mod['count']=max(1,min(12,round(mod['count']*mult)))
     if mod['type']=='minecraft:rarity_filter':mod['chance']=max(1,round(mod['chance']/mult))
   payload(z,'data/arduousfantasy/worldgen/placed_feature/'+p.name,obj)

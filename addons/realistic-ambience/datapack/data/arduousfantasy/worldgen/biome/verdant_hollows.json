@@ -6,27 +6,9 @@
   ],
   "downfall": 0.8,
   "effects": {
-    "fog_color": 5146459,
-    "sky_color": 5146459,
-    "water_color": 10609292,
-    "water_fog_color": 5146459,
-    "grass_color": 10609292,
-    "foliage_color": 10609292,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "particle": {
-      "options": {
-        "type": "minecraft:glow"
-      },
-      "probability": 0.0007
-    },
-    "ambient_sound": {
-      "sound_id": "arduousambient:biome.verdant_hollows"
-    }
+    "water_color": "#a1e28c",
+    "grass_color": "#a1e28c",
+    "foliage_color": "#a1e28c"
   },
   "features": [
     [],
@@ -181,5 +163,29 @@
     ],
     "water_creature": []
   },
-  "temperature": 0.65
+  "temperature": 0.65,
+  "attributes": {
+    "minecraft:visual/fog_color": "#4e875b",
+    "minecraft:visual/sky_color": "#4e875b",
+    "minecraft:visual/water_fog_color": "#4e875b",
+    "minecraft:audio/ambient_sounds": {
+      "loop": {
+        "sound_id": "arduousambient:biome.verdant_hollows"
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:glow"
+        },
+        "probability": 0.0007
+      }
+    ]
+  }
 }

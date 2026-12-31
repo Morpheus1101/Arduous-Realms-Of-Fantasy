@@ -6,27 +6,9 @@
   ],
   "downfall": 0.8,
   "effects": {
-    "fog_color": 6388308,
-    "sky_color": 10471144,
-    "water_color": 9814131,
-    "water_fog_color": 6388308,
-    "grass_color": 9814131,
-    "foliage_color": 9814131,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "particle": {
-      "options": {
-        "type": "minecraft:glow"
-      },
-      "probability": 0.0007
-    },
-    "ambient_sound": {
-      "sound_id": "arduousambient:biome.ancient_titanwood_forest"
-    }
+    "water_color": "#95c073",
+    "grass_color": "#95c073",
+    "foliage_color": "#95c073"
   },
   "features": [
     [],
@@ -203,5 +185,29 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.6
+  "temperature": 0.6,
+  "attributes": {
+    "minecraft:visual/fog_color": "#617a54",
+    "minecraft:visual/sky_color": "#9fc6e8",
+    "minecraft:visual/water_fog_color": "#617a54",
+    "minecraft:audio/ambient_sounds": {
+      "loop": {
+        "sound_id": "arduousambient:biome.ancient_titanwood_forest"
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:glow"
+        },
+        "probability": 0.0007
+      }
+    ]
+  }
 }

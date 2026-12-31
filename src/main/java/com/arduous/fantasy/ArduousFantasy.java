@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.function.Function;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.*;
@@ -46,7 +46,7 @@ public final class ArduousFantasy {
         for (Catalog.Stone s : Catalog.STONES) stone(s);
         for (String kind : List.of("forest","mountain","meadow","wetland","dry","cold","ocean","cave","coast")) {
             String name = "ambient."+kind;
-            SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(ID,name)));
+            SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(ID,name)));
         }
         FEATURES.register("formation", () -> new FormationFeature(FormationFeature.Config.CODEC));
         TABS.register("fantasy", () -> CreativeModeTab.builder()
@@ -77,7 +77,7 @@ public final class ArduousFantasy {
     }
     private static BlockBehaviour.Properties detail() { return timber().noOcclusion(); }
     private static ResourceKey<ConfiguredFeature<?, ?>> treeFeature(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(ID, name));
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(ID, name));
     }
 
     private static void wood(Catalog.Wood w) {

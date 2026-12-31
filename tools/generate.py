@@ -275,6 +275,12 @@ for w,bark,board,leaf,glow,tree in woods:
   data('worldgen/configured_feature/'+mega_id,mega)
   wood_growth[w].update(mega_tree=mega_id,mega_trunk_height=[height_min,height_max])
  data('worldgen/placed_feature/'+w+'_trees',{'feature':ID+w+'_tree','placement':[{'type':'minecraft:count','count':2},{'type':'minecraft:in_square'},{'type':'minecraft:surface_water_depth_filter','max_water_depth':0},{'type':'minecraft:heightmap','heightmap':'OCEAN_FLOOR'},{'type':'minecraft:block_predicate_filter','predicate':{'type':'minecraft:would_survive','state':state(sap,{'stage':'0'})}},{'type':'minecraft:biome'}]})
+# Vanilla 26.1 moved random-patch scattering to placement modifiers.
+def plant_patch_placement(pred):
+ def triangle(n):return {'type':'minecraft:trapezoid','min':-n,'max':n,'plateau':0}
+ return [{'type':'minecraft:count','count':15},
+         {'type':'minecraft:random_offset','xz_spread':triangle(4),'y_spread':triangle(2)},
+         {'type':'minecraft:block_predicate_filter','predicate':pred}]
 for n,kind,fg,bg,glow in plants:
  register(n);png(n,'aquatic' if kind=='aquatic' else 'plant',bg,fg);model(n,'cross',{'cross':n})
  if kind=='aquatic':bstate(n,{'variants':{'waterlogged=true':variant(n),'waterlogged=false':variant(n)}})
@@ -286,9 +292,9 @@ for n,kind,fg,bg,glow in plants:
  # Each species naturally generates in its home biome.
  props={'waterlogged':'true'} if kind=='aquatic' else {'active':'false'}
  pred={'type':'minecraft:matching_blocks','blocks':'minecraft:water' if kind=='aquatic' else 'minecraft:air'}
- cfg={'type':'minecraft:random_patch','config':{'tries':15,'xz_spread':4,'y_spread':2,'feature':{'feature':{'type':'minecraft:simple_block','config':{'to_place':{'type':'minecraft:simple_state_provider','state':state(n,props)}}},'placement':[{'type':'minecraft:block_predicate_filter','predicate':pred}]}}}
+ cfg={'type':'minecraft:simple_block','config':{'to_place':{'type':'minecraft:simple_state_provider','state':state(n,props)}}}
  data('worldgen/configured_feature/'+n,cfg)
- data('worldgen/placed_feature/'+n,{'feature':ID+n,'placement':[{'type':'minecraft:count','count':2},{'type':'minecraft:in_square'},{'type':'minecraft:heightmap','heightmap':'OCEAN_FLOOR'},{'type':'minecraft:biome'}]})
+ data('worldgen/placed_feature/'+n,{'feature':ID+n,'placement':[{'type':'minecraft:count','count':2},{'type':'minecraft:in_square'},{'type':'minecraft:heightmap','heightmap':'OCEAN_FLOOR'},{'type':'minecraft:biome'}]+plant_patch_placement(pred)})
 for n,glow,h,fg,kind in stones:
  cube(n,kind,h,fg);addtag('block','mineable/pickaxe',n);addtag('block','needs_stone_tool',n)
 for (kind,n),v in tags.items():tag(kind,n,sorted(set(v)))
@@ -304,11 +310,15 @@ for i,b in enumerate(biomes):
  lang['biome.arduousfantasy.'+n]=cap(n)
  biome=copy.deepcopy(base if k not in ('cave','ocean') else cave if k=='cave' else ocean)
  biome['temperature']=temp;biome['downfall']=rain;biome['has_precipitation']=rain>0
- effects={'fog_color':color(bg),'sky_color':color('9fc6e8' if k not in ['cave','ocean'] else bg),'water_color':color(fg),'water_fog_color':color(bg),'grass_color':color(fg),'foliage_color':color(fg),'mood_sound':{'block_search_extent':8,'offset':2.0,'sound':'minecraft:ambient.cave','tick_delay':6000}}
+ # 26.1.2: environment attributes hold atmospheric colours, particles and audio.
+ biome['effects']={'water_color':'#'+fg,'grass_color':'#'+fg,'foliage_color':'#'+fg}
+ attrs={'minecraft:visual/fog_color':'#'+bg,
+        'minecraft:visual/sky_color':'#'+('9fc6e8' if k not in ['cave','ocean'] else bg),
+        'minecraft:visual/water_fog_color':'#'+bg,
+        'minecraft:audio/ambient_sounds':{'loop':ID+'ambient.'+k,'mood':{'block_search_extent':8,'offset':2.0,'sound':'minecraft:ambient.cave','tick_delay':6000}}}
  if k in ['cave','forest','wetland','ocean']:
-  effects['particle']={'options':{'type':'minecraft:glow'},'probability':0.0025 if alien else .0007}
- effects['ambient_sound']=ID+'ambient.'+k
- biome['effects']=effects
+  attrs['minecraft:visual/ambient_particles']=[{'particle':{'type':'minecraft:glow'},'probability':0.0025 if alien else .0007}]
+ biome['attributes']=attrs
  f=copy.deepcopy(base['features'])
  f[9]=['minecraft:glow_lichen']
  if k not in ('ocean','cave'):
@@ -319,8 +329,8 @@ for i,b in enumerate(biomes):
  for suffix in ('bloom','frond','sporepod','spiral'):
   plant=n+'_'+suffix
   if k=='cave':
-   pp=D/'worldgen/placed_feature'/f'{plant}.json';v=json.loads(pp.read_text())
-   v['placement']=[{'type':'minecraft:count','count':4},{'type':'minecraft:in_square'},{'type':'minecraft:height_range','height':{'type':'minecraft:uniform','min_inclusive':{'absolute':-48},'max_inclusive':{'absolute':45}}},{'type':'minecraft:environment_scan','direction_of_search':'down','max_steps':12,'target_condition':{'type':'minecraft:solid'},'allowed_search_condition':{'type':'minecraft:matching_blocks','blocks':'minecraft:air'}},{'type':'minecraft:random_offset','xz_spread':0,'y_spread':1},{'type':'minecraft:biome'}]
+   pp=D/'worldgen/placed_feature'/f'{plant}.json';v=json.loads(pp.read_text());patch=v['placement'][-3:]
+   v['placement']=[{'type':'minecraft:count','count':4},{'type':'minecraft:in_square'},{'type':'minecraft:height_range','height':{'type':'minecraft:uniform','min_inclusive':{'absolute':-48},'max_inclusive':{'absolute':45}}},{'type':'minecraft:environment_scan','direction_of_search':'down','max_steps':12,'target_condition':{'type':'minecraft:solid'},'allowed_search_condition':{'type':'minecraft:matching_blocks','blocks':'minecraft:air'}},{'type':'minecraft:random_offset','xz_spread':0,'y_spread':1},{'type':'minecraft:biome'}]+patch
    dump(pp,v)
   f[9].append(ID+plant)
  # formations in local modification step, rare and bounded
