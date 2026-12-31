@@ -32,7 +32,7 @@ neoForge {
             gameTestServer {
                 type = 'gameTestServer'
                 gameDirectory = file('run-gametest')
-                // 1.21.8 uses the vanilla registry-backed game test server.
+                // 1.21.10 uses the vanilla registry-backed game test server.
                 programArguments.addAll('--tests', 'arduousfantasy:*', '--report', 'test-results.xml')
             }
         }

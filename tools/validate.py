@@ -28,7 +28,7 @@ for b in sorted(blocks):
  for p in [A/'blockstates'/f'{b}.json',A/'models/item'/f'{b}.json',A/'items'/f'{b}.json',D/'loot_table/blocks'/f'{b}.json']:
   require(has(p),'Missing '+str(p.relative_to(R)))
  require('block.arduousfantasy.'+b in lang,'Missing lang '+b)
- require(docs.get(A/'items'/f'{b}.json')=={'model':{'type':'minecraft:model','model':'arduousfantasy:item/'+b}},f'{b}: invalid 1.21.8 item definition')
+ require(docs.get(A/'items'/f'{b}.json')=={'model':{'type':'minecraft:model','model':'arduousfantasy:item/'+b}},f'{b}: invalid 1.21.10 item definition')
 require({p.stem for p in docs if p.parent==A/'items'}==blocks,'Item definition registry coverage mismatch')
 for p,v in docs.items():
  for k,x in walk(v):
@@ -47,7 +47,7 @@ for p,v in docs.items():
  if p.parent.name=='biome' and 'tags' not in p.parts:
   require(isinstance(v.get('carvers'), list),f'{p.name}: expected flat carver list')
   require(len(v['features'])==11 if 'features' in v else False,f'{p.name}: incorrect feature stages')
-  # Minecraft 1.21.8 places pumpkins before sugar cane in vanilla surface biomes.
+  # Minecraft 1.21.8+ places pumpkins before sugar cane in vanilla surface biomes.
   # Reversed shared feature edges cause Mixed World to fail feature sorting.
   vegetation=v['features'][9]
   if 'minecraft:patch_pumpkin' in vegetation and 'minecraft:patch_sugar_cane' in vegetation:
@@ -65,6 +65,14 @@ for mode in ('mixed','fantasy','alien'):
  if mode!='mixed':require(found==expected,f'{mode}: unexpected biome')
  for r in rows:
   if modname(r['biome']):require(has(D/'worldgen/biome'/(suffix(r['biome'])+'.json')),f'{mode}: missing biome definition')
+# Minecraft 1.21.10 uses the new vanilla preliminary surface router.
+noise=docs[D/'worldgen/noise_settings/fantasy.json']
+base=json.loads((ROOT/'tools/templates/overworld.json').read_text())
+require('preliminary_surface_level' in noise['noise_router'] and 'initial_density_without_jaggedness' not in noise['noise_router'],
+        'Old overworld noise router format')
+require(noise['noise_router']==base['noise_router'],'Fantasy router differs from current vanilla template')
+require(noise['surface_rule']['sequence'][:1]+noise['surface_rule']['sequence'][2:]==base['surface_rule']['sequence'],
+        'Vanilla surface fallback differs from current template')
 # Feature ordering across the custom biome collection: topological cycle detection.
 for stage in range(11):
  edges=defaultdict(set)
@@ -124,12 +132,16 @@ for c in tree_configs:
 # The separate client/server ambience packs must use the correct versions and
 # replace no biome property except the intended ambient sound.
 pack=json.loads((R/'pack.mcmeta').read_text())['pack']
-require(pack['pack_format']==64 and pack['supported_formats']=={'min_inclusive':64,'max_inclusive':81},
-        'Incorrect 1.21.8 mod pack formats')
+# Hidden NeoForge mod packs use current pack type when format fields are omitted.
+require('description' in pack and not ({'pack_format','supported_formats','min_format','max_format'} & pack.keys()),
+        'Incorrect 1.21.10 combined mod pack metadata')
 ambient=ROOT/'addons/realistic-ambience'
 dp=ambient/'datapack';rp=ambient/'resourcepack'
-require(json.loads((dp/'pack.mcmeta').read_text())['pack']['pack_format']==81,'Incorrect ambience datapack format')
-require(json.loads((rp/'pack.mcmeta').read_text())['pack']['pack_format']==64,'Incorrect ambience resource pack format')
+def pack_range(path,version):
+ pack=json.loads(path.read_text())['pack']
+ return pack.get('min_format')==version and pack.get('max_format')==version and not ({'pack_format','supported_formats'} & pack.keys())
+require(pack_range(dp/'pack.mcmeta',[88,0]),'Incorrect ambience datapack format')
+require(pack_range(rp/'pack.mcmeta',[69,0]),'Incorrect ambience resource pack format')
 sounds=json.loads((rp/'assets/arduousambient/sounds.json').read_text())
 overrides={p.stem:p for p in (dp/'data/arduousfantasy/worldgen/biome').glob('*.json')}
 require(set(overrides)=={b['id'] for b in catalog['biomes']},'Incorrect ambience biome coverage')

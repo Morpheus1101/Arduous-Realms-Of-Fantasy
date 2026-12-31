@@ -1,6 +1,13 @@
 {
   "pack": {
-    "pack_format": 81,
-    "description": "Arduous MC 1.21.8 | Realistic biome ambience (requires audio resource pack)"
+    "min_format": [
+      88,
+      0
+    ],
+    "max_format": [
+      88,
+      0
+    ],
+    "description": "Arduous MC 1.21.10 | Realistic biome ambience (requires audio resource pack)"
   }
 }

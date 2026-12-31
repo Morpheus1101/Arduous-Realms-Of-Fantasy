@@ -67,7 +67,7 @@ public final class ArduousFantasy {
     private static DeferredBlock<Block> block(String id, Function<BlockBehaviour.Properties, ? extends Block> factory,
                                                BlockBehaviour.Properties properties) {
         // NeoForge attaches each registry key to its properties before construction.
-        DeferredBlock<Block> b = BLOCKS.registerBlock(id, factory, properties);
+        DeferredBlock<Block> b = BLOCKS.registerBlock(id, factory, () -> properties);
         CATALOG.put(id, b);
         ITEM_CATALOG.put(id, ITEMS.registerItem(id, propertiesForItem -> FantasyBlockItem.create(id, b.get(), propertiesForItem.useBlockDescriptionPrefix())));
         return b;
@@ -94,8 +94,8 @@ public final class ArduousFantasy {
         block(n+"_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p), timber());
         block(n+"_door", p -> new DoorBlock(BlockSetType.OAK, p), detail());
         block(n+"_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p), detail());
-        block(n+"_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p), detail().noCollission().strength(0.5f));
-        block(n+"_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p), detail().noCollission().strength(0.5f));
+        block(n+"_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p), detail().noCollision().strength(0.5f));
+        block(n+"_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p), detail().noCollision().strength(0.5f));
         block(n+"_leaves", p -> new TintedParticleLeavesBlock(0.0f, p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
                 .strength(0.2f).sound(SoundType.GRASS).randomTicks().noOcclusion().ignitedByLava().lightLevel(s -> w.glow()));
         // The native grower checks four matching saplings (and restores them if
@@ -103,16 +103,16 @@ public final class ArduousFantasy {
         block(n+"_sapling", p -> new SaplingBlock(new TreeGrower(ID+":"+n,
                 Optional.ofNullable(w.megaTree()).map(ArduousFantasy::treeFeature),
                 Optional.of(treeFeature(w.saplingTree())),
-                Optional.empty()), p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS));
+                Optional.empty()), p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
         block(n+"_root", RotatedPillarBlock::new, timber());
         block(n+"_branch", RotatedPillarBlock::new, timber());
         block(n+"_mosaic", Block::new, timber());
         block(n+"_carved", Block::new, timber());
-        block(n+"_tendril", HangingTendrilBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().noOcclusion().instabreak().sound(SoundType.GRASS).lightLevel(st -> w.glow()));
+        block(n+"_tendril", HangingTendrilBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().noOcclusion().instabreak().sound(SoundType.GRASS).lightLevel(st -> w.glow()));
     }
     private static void plant(Catalog.Plant p) {
         BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
-                .noCollission().noOcclusion().instabreak().sound(SoundType.GRASS)
+                .noCollision().noOcclusion().instabreak().sound(SoundType.GRASS)
                 .lightLevel(s -> s.hasProperty(FantasyPlantBlock.ACTIVE) && s.getValue(FantasyPlantBlock.ACTIVE) ? (p.kind().equals("flower") ? 0 : Math.max(p.glow(),8)) : p.glow());
         if(p.kind().equals("flower") && p.glow()>0) props.randomTicks();
         if(p.kind().equals("aquatic")) block(p.id(), AquaticPlantBlock::new, props);

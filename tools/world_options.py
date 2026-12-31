@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a world/server datapack overriding v0.15's existing registries."""
+"""Create a world/server datapack overriding the existing Arduous registries."""
 import argparse,json,zipfile,random,math,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -45,7 +45,7 @@ for i,r in enumerate(rows):
 def payload(z,path,data):z.writestr(path,json.dumps(data,indent=2)+'\n')
 a.output.parent.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(a.output,'w',zipfile.ZIP_DEFLATED) as z:
- payload(z,'pack.mcmeta',{'pack':{'pack_format':81,'description':'Arduous MC 1.21.8 custom world options'}})
+ payload(z,'pack.mcmeta',{'pack':{'min_format':[88,0],'max_format':[88,0],'description':'Arduous MC 1.21.10 custom world options'}})
  payload(z,'data/arduousfantasy/worldgen/world_preset/'+a.preset+'.json',preset)
  for p in (D/'worldgen/placed_feature').glob('*.json'):
   obj=json.loads(p.read_text());mult=a.tree_density if p.stem.endswith('_trees') else a.formation_density if p.stem.endswith(('_formation','_cluster')) else a.plant_density

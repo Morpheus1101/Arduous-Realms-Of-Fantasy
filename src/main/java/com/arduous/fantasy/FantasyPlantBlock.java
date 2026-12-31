@@ -36,7 +36,7 @@ public class FantasyPlantBlock extends VegetationBlock {
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){
         return state.getValue(ACTIVE)?box(4,0,4,12,6,12):box(2,0,2,14,14,14);
     }
-    @Override protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier applier) {
+    @Override protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier applier, boolean intersects) {
         if(!(level instanceof ServerLevel server) || !(entity instanceof LivingEntity)) return;
         if((kind.equals("reactive") || kind.equals("spore")) && !state.getValue(ACTIVE)) {
             level.setBlock(pos,state.setValue(ACTIVE,true),3);

@@ -55,7 +55,7 @@ jobs:
         run: |
           ./gradlew -PgameTests=true runGameTestServer --no-daemon
           # A successful exit without actually running the tests is not a pass.
-          grep -F 'All 7 required tests passed :)' run-gametest/logs/latest.log
+          grep -F 'All 8 required tests passed :)' run-gametest/logs/latest.log
           (cd build/libs && sha256sum -c arduousfantasy-*.jar.sha256)
       - name: Integration test logs
         if: always()
