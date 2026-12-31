@@ -154,6 +154,7 @@ def bstate(n,obj):asset('blockstates/'+n,obj)
 def var(n,m=None):bstate(n,{'variants':{'':{'model':ID+'block/'+(m or n)}}})
 def item(n,m=None,flat=False):
  asset('models/item/'+n,{'parent':'minecraft:item/generated','textures':{'layer0':ID+'block/'+(m or n)}} if flat else {'parent':ID+'block/'+(m or n)})
+ asset('items/'+n,{'model':{'type':'minecraft:model','model':ID+'item/'+n}})
 def state(n,props=None):
  return dict(Name=n if ':' in n else ID+n,**({'Properties':props} if props else {}))
 def loot(n,itemid=None,conditions=None):

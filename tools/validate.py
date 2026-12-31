@@ -25,9 +25,11 @@ def modname(x):return isinstance(x,str) and x.startswith('arduousfantasy:')
 def suffix(x):return x.split(':',1)[1]
 lang=docs[A/'lang/en_us.json']
 for b in sorted(blocks):
- for p in [A/'blockstates'/f'{b}.json',A/'models/item'/f'{b}.json',D/'loot_table/blocks'/f'{b}.json']:
+ for p in [A/'blockstates'/f'{b}.json',A/'models/item'/f'{b}.json',A/'items'/f'{b}.json',D/'loot_table/blocks'/f'{b}.json']:
   require(has(p),'Missing '+str(p.relative_to(R)))
  require('block.arduousfantasy.'+b in lang,'Missing lang '+b)
+ require(docs.get(A/'items'/f'{b}.json')=={'model':{'type':'minecraft:model','model':'arduousfantasy:item/'+b}},f'{b}: invalid 1.21.4 item definition')
+require({p.stem for p in docs if p.parent==A/'items'}==blocks,'Item definition registry coverage mismatch')
 for p,v in docs.items():
  for k,x in walk(v):
   if not modname(x):continue
@@ -43,7 +45,7 @@ for p,v in docs.items():
  if p.parent.name=='placed_feature':
   require(has(D/'worldgen/configured_feature'/(suffix(v['feature'])+'.json')),f'{p.name}: missing feature')
  if p.parent.name=='biome' and 'tags' not in p.parts:
-  require(isinstance(v.get('carvers'), list),f'{p.name}: expected 1.21.3 flat carver list')
+  require(isinstance(v.get('carvers'), list),f'{p.name}: expected flat carver list')
   require(len(v['features'])==11 if 'features' in v else False,f'{p.name}: incorrect feature stages')
   for step in v.get('features',[]):
    for feat in step:
@@ -116,12 +118,12 @@ for c in tree_configs:
 # The separate client/server ambience packs must use the correct versions and
 # replace no biome property except the intended ambient sound.
 pack=json.loads((R/'pack.mcmeta').read_text())['pack']
-require(pack['pack_format']==42 and pack['supported_formats']=={'min_inclusive':42,'max_inclusive':57},
-        'Incorrect 1.21.3 mod pack formats')
+require(pack['pack_format']==46 and pack['supported_formats']=={'min_inclusive':46,'max_inclusive':61},
+        'Incorrect 1.21.4 mod pack formats')
 ambient=ROOT/'addons/realistic-ambience'
 dp=ambient/'datapack';rp=ambient/'resourcepack'
-require(json.loads((dp/'pack.mcmeta').read_text())['pack']['pack_format']==57,'Incorrect ambience datapack format')
-require(json.loads((rp/'pack.mcmeta').read_text())['pack']['pack_format']==42,'Incorrect ambience resource pack format')
+require(json.loads((dp/'pack.mcmeta').read_text())['pack']['pack_format']==61,'Incorrect ambience datapack format')
+require(json.loads((rp/'pack.mcmeta').read_text())['pack']['pack_format']==46,'Incorrect ambience resource pack format')
 sounds=json.loads((rp/'assets/arduousambient/sounds.json').read_text())
 overrides={p.stem:p for p in (dp/'data/arduousfantasy/worldgen/biome').glob('*.json')}
 require(set(overrides)=={b['id'] for b in catalog['biomes']},'Incorrect ambience biome coverage')

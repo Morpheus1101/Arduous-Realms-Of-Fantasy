@@ -54,8 +54,8 @@ sounds={};manifest=[]
 def jsonwrite(z,p,obj):z.writestr(p,json.dumps(obj,indent=2)+'\n')
 dp=dest/'Arduous_Realistic_Ambience_DataPack.zip';rp=dest/'Arduous_Realistic_Ambience_ResourcePack.zip'
 with zipfile.ZipFile(dp,'w',zipfile.ZIP_DEFLATED) as dz,zipfile.ZipFile(rp,'w',zipfile.ZIP_DEFLATED) as rz, tempfile.TemporaryDirectory() as td:
- jsonwrite(dz,'pack.mcmeta',{'pack':{'pack_format':57,'description':'Arduous MC 1.21.3 | Realistic biome ambience (requires audio resource pack)'}})
- jsonwrite(rz,'pack.mcmeta',{'pack':{'pack_format':42,'description':'Arduous MC 1.21.3 | 40 realistic biome soundscapes'}})
+ jsonwrite(dz,'pack.mcmeta',{'pack':{'pack_format':61,'description':'Arduous MC 1.21.4 | Realistic biome ambience (requires audio resource pack)'}})
+ jsonwrite(rz,'pack.mcmeta',{'pack':{'pack_format':46,'description':'Arduous MC 1.21.4 | 40 realistic biome soundscapes'}})
  for i,b in enumerate(CAT):
   n=b['id'];a,c,w=profile[n];rng=np.random.default_rng(21902+i)
   length=rate*14;fade=rate*2;total=length+fade

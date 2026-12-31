@@ -4,6 +4,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -58,6 +60,23 @@ public final class ArduousGameTests {
             List<ItemStack> pair = List.of(new ItemStack(item(w + "_log")), new ItemStack(item(w + "_log")));
             checkCraft(helper, CraftingInput.of(2, 1, pair), w + "_branch", 2);
             checkCraft(helper, CraftingInput.of(1, 2, pair), w + "_root", 2);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "test_arena")
+    public static void itemModels(GameTestHelper helper) {
+        helper.assertTrue(ArduousFantasy.ITEM_CATALOG.size() == 810, "Unexpected item catalogue size");
+        for (var entry : ArduousFantasy.ITEM_CATALOG.entrySet()) {
+            String id = entry.getKey();
+            var stack = entry.getValue().get().getDefaultInstance();
+            var expected = ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, id);
+            helper.assertTrue(expected.equals(stack.get(DataComponents.ITEM_MODEL)),
+                    "Incorrect item model component for " + id);
+            var name = stack.get(DataComponents.ITEM_NAME);
+            helper.assertTrue(name != null && name.getContents() instanceof TranslatableContents translated
+                            && translated.getKey().equals("block." + ArduousFantasy.ID + "." + id),
+                    "Incorrect translated item name for " + id);
         }
         helper.succeed();
     }

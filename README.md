@@ -1,13 +1,13 @@
 # Arduous: Realms of Fantasy
-**v1.0.0-mc1.21.3-beta.1 | Minecraft 1.21.3 | NeoForge 21.3.100 | Java 21**
+**v1.0.0-mc1.21.4-beta.1 | Minecraft 1.21.4 | NeoForge 21.4.161 | Java 21**
 
 This compatibility port preserves all existing registry IDs and game content. Use a new test world before upgrading any existing saves.
 
 An original world-generation expansion for Minecraft. Explore magical, alien, aquatic, subterranean and extreme fantasy biomes. This is a standalone mod, not a redistribution or fork of Biomes O' Plenty. No Avatar assets, names, or models are included.
 
-## Install the 1.21.3 compatibility beta
-1. Create a Minecraft **1.21.3** instance with **NeoForge 21.1.268** (Java 21).
-2. Place the compiled `arduousfantasy-1.0.0-mc1.21.3-beta.1.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
+## Install the 1.21.4 compatibility beta
+1. Create a Minecraft **1.21.4** instance with **NeoForge 21.4.161** (Java 21).
+2. Place the compiled `arduousfantasy-1.0.0-mc1.21.4-beta.1.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
 3. Install the same JAR on every multiplayer client and the server.
 4. Create a **new** world. In the world creation screen choose a world type starting with **Arduous**.
    - **Mixed World:** fantasy ecosystems plus selected vanilla biomes.
@@ -16,7 +16,7 @@ An original world-generation expansion for Minecraft. Explore magical, alien, aq
 5. The default vanilla world type stays unchanged. Existing chunks never regenerate automatically. Back up saves.
 
 ### Dedicated server
-Use a clean Minecraft 1.21.3 / NeoForge 21.3.100 server and Java 21. Set the requested world type in `server.properties` **before first startup**:
+Use a clean Minecraft 1.21.4 / NeoForge 21.4.161 server and Java 21. Set the requested world type in `server.properties` **before first startup**:
 ```properties
 level-type=arduousfantasy:fantasy
 level-name=arduous-world
@@ -32,7 +32,7 @@ Windows:
 ```bat
 gradlew.bat build
 ```
-Output: `build/libs/arduousfantasy-1.0.0-mc1.21.3-beta.1.jar`.
+Output: `build/libs/arduousfantasy-1.0.0-mc1.21.4-beta.1.jar`.
 For development use `./gradlew runClient` or `./gradlew runServer`. A first server launch requires acceptance of Minecraft's EULA in the server working directory.
 
 ## What is included
@@ -66,7 +66,7 @@ retain their pre-existing custom generation behavior.
 See `docs/catalog.json` for every ID, `docs/TESTING.md` for testing, and `docs/ROADMAP.md` for the development checkpoint.
 
 ## JEI and REI compatibility
-Either recipe viewer is optional. All 630 recipes use native Minecraft crafting serializers, and all 810 block items have standard item models and translated names. This keeps recipe discovery, usage lookup and crafting-table transfer on each viewer's existing path; no custom recipe categories, duplicate recipe registrations, viewer API dependency or server-side viewer plugin are added.
+Either recipe viewer is optional. All 630 recipes use native Minecraft crafting serializers, and all 810 block items have Minecraft 1.21.4 item definitions, standard item models and translated names. This keeps recipe discovery, usage lookup and crafting-table transfer on each viewer's existing path; no custom recipe categories, duplicate recipe registrations, viewer API dependency or server-side viewer plugin are added.
 
 Natural resources also have concise translated biome-source tooltips in the inventory and viewers' normal item hover displays. The hints are generated from the built-in biome/feature definitions and leaf loot tables (including the giant-tree tendrils). They are cached in immutable lists once at item registration and do not scan registries, allocate recipe displays, or read world data on hover. They describe **default** biome sources, not a promise of availability in a particular preset or custom datapack.
 
@@ -102,7 +102,7 @@ Original texture art is deterministic from palette and per-block seed. The world
 Install the separately supplied optional add-on bundle by following its README. It contains a data pack and a client resource pack; both are required for the forty biome-specific sound mixes. The base mod's nine environmental loops remain available when the add-on is not enabled. The add-on does not change world-generation behavior beyond replacing biome ambient sound IDs.
 
 ## Repository
-The main branch now targets Minecraft 1.21.3. The original Minecraft 1.21.1 release remains preserved at tag `v1.0.0`; distribution of compiled mods is through CurseForge only. It includes the Gradle wrapper and generated resources. The optional add-on's unpacked, ready-to-zip data and resource packs are in `addons/realistic-ambience/`; keep each pack's `pack.mcmeta` at the root when zipping. Generated core assets are tracked so Java builds do not depend on Python/audio-generation tooling. World saves, Gradle caches, test-server files, credentials and compiled outputs are excluded.
+The main branch now targets Minecraft 1.21.4. The original Minecraft 1.21.1 release remains preserved at tag `v1.0.0`; distribution of compiled mods is through CurseForge only. It includes the Gradle wrapper and generated resources. The optional add-on's unpacked, ready-to-zip data and resource packs are in `addons/realistic-ambience/`; keep each pack's `pack.mcmeta` at the root when zipping. Generated core assets are tracked so Java builds do not depend on Python/audio-generation tooling. World saves, Gradle caches, test-server files, credentials and compiled outputs are excluded.
 
 ## License
 Arduous: Realms of Fantasy is proprietary software — **All Rights Reserved**.

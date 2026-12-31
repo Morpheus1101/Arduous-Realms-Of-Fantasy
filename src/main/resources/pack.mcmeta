@@ -1,10 +1,10 @@
 {
   "pack": {
-    "pack_format": 42,
-    "description": "Arduous: Realms of Fantasy resources (Minecraft 1.21.3)",
+    "pack_format": 46,
+    "description": "Arduous: Realms of Fantasy resources (Minecraft 1.21.4)",
     "supported_formats": {
-      "min_inclusive": 42,
-      "max_inclusive": 57
+      "min_inclusive": 46,
+      "max_inclusive": 61
     }
   }
 }
