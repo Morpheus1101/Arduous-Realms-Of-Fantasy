@@ -15,12 +15,12 @@ modId="arduousfantasy"
 version="1.0.0"
 [[dependencies.arduousfantasy]]
 modId="neoforge"
-versionRange="[26.1.2.130,26.1.3)"
+versionRange="[26.2.0.95,26.2.1)"
 type="required"
 side="BOTH"
 [[dependencies.arduousfantasy]]
 modId="minecraft"
-versionRange="[26.1.2,26.1.3)"
+versionRange="[26.2]"
 type="required"
 side="BOTH"
 """
@@ -38,8 +38,8 @@ class VerifyReleaseTests(unittest.TestCase):
         (self.root / "gradle.properties").write_text(
             "mod_version=1.0.0\n"
             "loader_version_range=[11,)\n"
-            "neoforge_version_range=[26.1.2.130,26.1.3)\n"
-            "minecraft_version_range=[26.1.2,26.1.3)\n", encoding="utf-8")
+            "neoforge_version_range=[26.2.0.95,26.2.1)\n"
+            "minecraft_version_range=[26.2]\n", encoding="utf-8")
         self.jar = self.root / "build/libs/arduousfantasy-1.0.0.jar"
         self.entries = {
             "LICENSE": b"All Rights Reserved",

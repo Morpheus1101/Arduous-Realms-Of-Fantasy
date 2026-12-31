@@ -20,7 +20,7 @@ import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -140,6 +140,12 @@ public final class ArduousGameTests {
                     boolean first = tooltipKeys.add(key.getKey());
                     if (key.getKey().startsWith("tooltip.arduousfantasy.") || key.getKey().startsWith("biome.arduousfantasy.")) {
                         check(helper, first, "Duplicate Arduous tooltip for " + id + ": " + key.getKey());
+                        int expectedColor = key.getKey().equals("tooltip.arduousfantasy.mega_sapling")
+                                ? 0x55FF55 : key.getKey().startsWith("biome.arduousfantasy.")
+                                ? 0xAAAAAA : 0x00AAAA;
+                        var color = line.getStyle().getColor();
+                        check(helper, color != null && color.getValue() == expectedColor,
+                                "Incorrect Arduous tooltip colour for " + id + ": " + key.getKey());
                     }
                 }
             }
@@ -319,7 +325,7 @@ public final class ArduousGameTests {
     public static void reactivePlants(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos pos = new BlockPos(6, 2, 6);
-        var entity = helper.spawn(EntityType.PIG, new BlockPos(8, 2, 6));
+        var entity = helper.spawn(EntityTypes.PIG, new BlockPos(8, 2, 6));
         helper.setBlock(pos.below(), Blocks.DIRT);
         for (String id : List.of("luminescent_wilds_spiral", "luminescent_wilds_sporepod")) {
             helper.setBlock(pos, block(id));

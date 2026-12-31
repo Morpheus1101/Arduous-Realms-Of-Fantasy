@@ -2,7 +2,6 @@ package com.arduous.fantasy;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -31,14 +30,14 @@ final class FantasyBlockItem extends BlockItem {
         var lines = new ArrayList<Component>(source.biomes().size() + 2);
         if (giant != null) {
             lines.add(Component.translatable("tooltip.arduousfantasy.mega_sapling",
-                    giant.megaMinHeight(), giant.megaMaxHeight()).withStyle(ChatFormatting.GREEN));
+                    giant.megaMinHeight(), giant.megaMaxHeight()).withStyle(style -> style.withColor(0x55FF55)));
         }
         if (!source.biomes().isEmpty()) {
             lines.add(Component.translatable(source.leafDrop()
                     ? "tooltip.arduousfantasy.leaf_sources"
-                    : "tooltip.arduousfantasy.default_sources").withStyle(ChatFormatting.DARK_AQUA));
+                    : "tooltip.arduousfantasy.default_sources").withStyle(style -> style.withColor(0x00AAAA)));
             for (String biome : source.biomes()) {
-                lines.add(Component.translatable("biome.arduousfantasy." + biome).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("biome.arduousfantasy." + biome).withStyle(style -> style.withColor(0xAAAAAA)));
             }
         }
         sourceTooltip = List.copyOf(lines);

@@ -52,10 +52,10 @@ def lowpass(s,hz):
  f=np.fft.rfftfreq(len(s),1/rate);return np.fft.irfft(np.fft.rfft(s)/(1+(f/hz)**4),len(s))
 sounds={};manifest=[]
 def jsonwrite(z,p,obj):z.writestr(p,json.dumps(obj,indent=2)+'\n')
-dp=dest/'Arduous_Realistic_Ambience_DataPack.zip';rp=dest/'Arduous_Realistic_Ambience_ResourcePack.zip'
+dp=dest/'Arduous_Realistic_Ambience_MC26.2_DataPack.zip';rp=dest/'Arduous_Realistic_Ambience_MC26.2_ResourcePack.zip'
 with zipfile.ZipFile(dp,'w',zipfile.ZIP_DEFLATED) as dz,zipfile.ZipFile(rp,'w',zipfile.ZIP_DEFLATED) as rz, tempfile.TemporaryDirectory() as td:
- jsonwrite(dz,'pack.mcmeta',{'pack':{'min_format':[101,1],'max_format':[101,1],'description':'Arduous MC 26.1.2 | Realistic biome ambience (requires audio resource pack)'}})
- jsonwrite(rz,'pack.mcmeta',{'pack':{'min_format':[84,0],'max_format':[84,0],'description':'Arduous MC 26.1.2 | 40 realistic biome soundscapes'}})
+ jsonwrite(dz,'pack.mcmeta',{'pack':{'min_format':[107,1],'max_format':[107,1],'description':'Arduous MC 26.2 | Realistic biome ambience (requires audio resource pack)'}})
+ jsonwrite(rz,'pack.mcmeta',{'pack':{'min_format':[88,0],'max_format':[88,0],'description':'Arduous MC 26.2 | 40 realistic biome soundscapes'}})
  for i,b in enumerate(CAT):
   n=b['id'];a,c,w=profile[n];rng=np.random.default_rng(21902+i)
   length=rate*14;fade=rate*2;total=length+fade

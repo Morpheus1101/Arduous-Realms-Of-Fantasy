@@ -28,7 +28,7 @@ for b in sorted(blocks):
  for p in [A/'blockstates'/f'{b}.json',A/'models/item'/f'{b}.json',A/'items'/f'{b}.json',D/'loot_table/blocks'/f'{b}.json']:
   require(has(p),'Missing '+str(p.relative_to(R)))
  require('block.arduousfantasy.'+b in lang,'Missing lang '+b)
- require(docs.get(A/'items'/f'{b}.json')=={'model':{'type':'minecraft:model','model':'arduousfantasy:item/'+b}},f'{b}: invalid 26.1.2 item definition')
+ require(docs.get(A/'items'/f'{b}.json')=={'model':{'type':'minecraft:model','model':'arduousfantasy:item/'+b}},f'{b}: invalid 26.2 item definition')
 require({p.stem for p in docs if p.parent==A/'items'}==blocks,'Item definition registry coverage mismatch')
 for p,v in docs.items():
  for k,x in walk(v):
@@ -70,7 +70,7 @@ for mode in ('mixed','fantasy','alien'):
  if mode!='mixed':require(found==expected,f'{mode}: unexpected biome')
  for r in rows:
   if modname(r['biome']):require(has(D/'worldgen/biome'/(suffix(r['biome'])+'.json')),f'{mode}: missing biome definition')
-# Minecraft 26.1.2 uses the new vanilla preliminary surface router.
+# Minecraft 26.2 uses the new vanilla preliminary surface router.
 noise=docs[D/'worldgen/noise_settings/fantasy.json']
 base=json.loads((ROOT/'tools/templates/overworld.json').read_text())
 require('preliminary_surface_level' in noise['noise_router'] and 'initial_density_without_jaggedness' not in noise['noise_router'],
@@ -92,7 +92,7 @@ for stage in range(11):
   if not all(dfs(k) for k in edges[n]):return False
   active.remove(n);seen.add(n);return True
  require(all(dfs(n) for n in list(edges)),f'Feature ordering cycle at stage {stage}')
-# 26.1.2 plant patches use a simple-block feature plus the same triangular scatter as old random_patch.
+# 26.2 plant patches use a simple-block feature plus the same triangular scatter as old random_patch.
 for plant in catalog['plants']:
  n=plant['id']
  c=docs[D/'worldgen/configured_feature'/f'{n}.json']
@@ -155,14 +155,14 @@ for c in tree_configs:
 pack=json.loads((R/'pack.mcmeta').read_text())['pack']
 # Hidden NeoForge mod packs use current pack type when format fields are omitted.
 require('description' in pack and not ({'pack_format','supported_formats','min_format','max_format'} & pack.keys()),
-        'Incorrect 26.1.2 combined mod pack metadata')
+        'Incorrect 26.2 combined mod pack metadata')
 ambient=ROOT/'addons/realistic-ambience'
 dp=ambient/'datapack';rp=ambient/'resourcepack'
 def pack_range(path,version):
  pack=json.loads(path.read_text())['pack']
  return pack.get('min_format')==version and pack.get('max_format')==version and not ({'pack_format','supported_formats'} & pack.keys())
-require(pack_range(dp/'pack.mcmeta',[101,1]),'Incorrect ambience datapack format')
-require(pack_range(rp/'pack.mcmeta',[84,0]),'Incorrect ambience resource pack format')
+require(pack_range(dp/'pack.mcmeta',[107,1]),'Incorrect ambience datapack format')
+require(pack_range(rp/'pack.mcmeta',[88,0]),'Incorrect ambience resource pack format')
 sounds=json.loads((rp/'assets/arduousambient/sounds.json').read_text())
 overrides={p.stem:p for p in (dp/'data/arduousfantasy/worldgen/biome').glob('*.json')}
 require(set(overrides)=={b['id'] for b in catalog['biomes']},'Incorrect ambience biome coverage')

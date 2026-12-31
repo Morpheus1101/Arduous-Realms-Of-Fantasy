@@ -310,7 +310,7 @@ for i,b in enumerate(biomes):
  lang['biome.arduousfantasy.'+n]=cap(n)
  biome=copy.deepcopy(base if k not in ('cave','ocean') else cave if k=='cave' else ocean)
  biome['temperature']=temp;biome['downfall']=rain;biome['has_precipitation']=rain>0
- # 26.1.2: environment attributes hold atmospheric colours, particles and audio.
+ # 26.2: environment attributes hold atmospheric colours, particles and audio.
  biome['effects']={'water_color':'#'+fg,'grass_color':'#'+fg,'foliage_color':'#'+fg}
  attrs={'minecraft:visual/fog_color':'#'+bg,
         'minecraft:visual/sky_color':'#'+('9fc6e8' if k not in ['cave','ocean'] else bg),

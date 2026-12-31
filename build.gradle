@@ -26,7 +26,7 @@ neoForge {
             gameTestServer {
                 type = 'gameTestServer'
                 gameDirectory = file(gameTestPack.isPresent() ? 'run-gametest-ambience' : 'run-gametest')
-                // 26.1.2 uses the vanilla registry-backed game test server.
+                // 26.2 uses the vanilla registry-backed game test server.
                 programArguments.addAll('--tests', 'arduousfantasy:*', '--report', 'test-results.xml')
                 if (gameTestPack.isPresent()) {
                     systemProperty 'arduousfantasy.testAmbiencePath', file(gameTestPack.get()).absolutePath
