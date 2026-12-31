@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:obsidianwood_branch"
-    }
+    "arduousfantasy:obsidianwood_branch"
   ],
   "result": {
     "id": "arduousfantasy:obsidianwood_planks",

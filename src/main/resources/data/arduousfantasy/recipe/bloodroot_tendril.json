@@ -6,12 +6,8 @@
     "S"
   ],
   "key": {
-    "L": {
-      "item": "arduousfantasy:bloodroot_leaves"
-    },
-    "S": {
-      "item": "minecraft:string"
-    }
+    "L": "arduousfantasy:bloodroot_leaves",
+    "S": "minecraft:string"
   },
   "result": {
     "id": "arduousfantasy:bloodroot_tendril",

@@ -43,6 +43,7 @@ for p,v in docs.items():
  if p.parent.name=='placed_feature':
   require(has(D/'worldgen/configured_feature'/(suffix(v['feature'])+'.json')),f'{p.name}: missing feature')
  if p.parent.name=='biome' and 'tags' not in p.parts:
+  require(isinstance(v.get('carvers'), list),f'{p.name}: expected 1.21.3 flat carver list')
   require(len(v['features'])==11 if 'features' in v else False,f'{p.name}: incorrect feature stages')
   for step in v.get('features',[]):
    for feat in step:
@@ -112,6 +113,27 @@ for c in tree_configs:
  leaf=c['foliage_provider']['state']['Properties']
  require(leaf['persistent']=='false' and leaf['distance']=='7',
          'Tree should use ordinary decay, not persistent leaves: '+log['Name'])
+# The separate client/server ambience packs must use the correct versions and
+# replace no biome property except the intended ambient sound.
+pack=json.loads((R/'pack.mcmeta').read_text())['pack']
+require(pack['pack_format']==42 and pack['supported_formats']=={'min_inclusive':42,'max_inclusive':57},
+        'Incorrect 1.21.3 mod pack formats')
+ambient=ROOT/'addons/realistic-ambience'
+dp=ambient/'datapack';rp=ambient/'resourcepack'
+require(json.loads((dp/'pack.mcmeta').read_text())['pack']['pack_format']==57,'Incorrect ambience datapack format')
+require(json.loads((rp/'pack.mcmeta').read_text())['pack']['pack_format']==42,'Incorrect ambience resource pack format')
+sounds=json.loads((rp/'assets/arduousambient/sounds.json').read_text())
+overrides={p.stem:p for p in (dp/'data/arduousfantasy/worldgen/biome').glob('*.json')}
+require(set(overrides)=={b['id'] for b in catalog['biomes']},'Incorrect ambience biome coverage')
+for name,p in overrides.items():
+ overlay=json.loads(p.read_text())
+ expected=json.loads((D/'worldgen/biome'/f'{name}.json').read_text())
+ sound=overlay['effects'].pop('ambient_sound')
+ expected['effects'].pop('ambient_sound')
+ require(overlay==expected,f'{name}: ambience pack changes non-audio biome fields')
+ require(sound=={'sound_id':'arduousambient:biome.'+name},f'{name}: wrong ambience sound event')
+ require('biome.'+name in sounds and (rp/'assets/arduousambient/sounds/biome'/f'{name}.ogg').is_file(),
+         f'{name}: missing ambience resource')
 require(len(blocks)==810,'Unexpected registered block total')
 print(f'{len(docs):,} JSON resources; {checks:,} integrity assertions; {len(errors)} errors.')
 if errors:print('\n'.join(errors[:100]));sys.exit(1)

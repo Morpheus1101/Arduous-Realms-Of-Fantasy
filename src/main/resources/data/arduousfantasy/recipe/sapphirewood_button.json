@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:sapphirewood_planks"
-    }
+    "arduousfantasy:sapphirewood_planks"
   ],
   "result": {
     "id": "arduousfantasy:sapphirewood_button",

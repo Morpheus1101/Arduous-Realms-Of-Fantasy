@@ -7,9 +7,7 @@
     "PP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:shadowthorn_planks"
-    }
+    "P": "arduousfantasy:shadowthorn_planks"
   },
   "result": {
     "id": "arduousfantasy:shadowthorn_door",

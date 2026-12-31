@@ -7,9 +7,7 @@
     "PPP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:obsidianwood_planks"
-    }
+    "P": "arduousfantasy:obsidianwood_planks"
   },
   "result": {
     "id": "arduousfantasy:obsidianwood_stairs",

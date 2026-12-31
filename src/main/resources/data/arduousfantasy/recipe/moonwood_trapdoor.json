@@ -6,9 +6,7 @@
     "PPP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:moonwood_planks"
-    }
+    "P": "arduousfantasy:moonwood_planks"
   },
   "result": {
     "id": "arduousfantasy:moonwood_trapdoor",

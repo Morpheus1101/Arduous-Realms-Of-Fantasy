@@ -6,9 +6,7 @@
     "L"
   ],
   "key": {
-    "L": {
-      "item": "arduousfantasy:bloodroot_log"
-    }
+    "L": "arduousfantasy:bloodroot_log"
   },
   "result": {
     "id": "arduousfantasy:bloodroot_root",

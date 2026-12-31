@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stormwood_root"
-    }
+    "arduousfantasy:stormwood_root"
   ],
   "result": {
     "id": "arduousfantasy:stormwood_planks",

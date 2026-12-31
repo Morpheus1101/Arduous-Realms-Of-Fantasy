@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:frostwood_log"
-    }
+    "arduousfantasy:frostwood_log"
   ],
   "result": {
     "id": "arduousfantasy:frostwood_planks",

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:arcanewood_planks"
-    }
+    "arduousfantasy:arcanewood_planks"
   ],
   "result": {
     "id": "arduousfantasy:arcanewood_button",

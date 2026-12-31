@@ -6,12 +6,8 @@
     "PSP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:fungalwood_planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "P": "arduousfantasy:fungalwood_planks",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "arduousfantasy:fungalwood_fence",

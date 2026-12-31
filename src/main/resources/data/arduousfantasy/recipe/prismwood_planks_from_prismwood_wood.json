@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:prismwood_wood"
-    }
+    "arduousfantasy:prismwood_wood"
   ],
   "result": {
     "id": "arduousfantasy:prismwood_planks",

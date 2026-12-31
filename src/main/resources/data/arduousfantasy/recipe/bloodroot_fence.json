@@ -6,12 +6,8 @@
     "PSP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:bloodroot_planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "P": "arduousfantasy:bloodroot_planks",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "arduousfantasy:bloodroot_fence",

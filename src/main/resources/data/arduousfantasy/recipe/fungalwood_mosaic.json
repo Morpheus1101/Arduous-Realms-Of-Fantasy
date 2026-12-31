@@ -6,9 +6,7 @@
     "S"
   ],
   "key": {
-    "S": {
-      "item": "arduousfantasy:fungalwood_slab"
-    }
+    "S": "arduousfantasy:fungalwood_slab"
   },
   "result": {
     "id": "arduousfantasy:fungalwood_mosaic",

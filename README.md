@@ -1,11 +1,13 @@
 # Arduous: Realms of Fantasy
-**v0.15.0-beta | Minecraft 1.21.1 | NeoForge 21.1.268 | Java 21**
+**v1.0.0-mc1.21.3-beta.1 | Minecraft 1.21.3 | NeoForge 21.3.100 | Java 21**
+
+This compatibility port preserves all existing registry IDs and game content. Use a new test world before upgrading any existing saves.
 
 An original world-generation expansion for Minecraft. Explore magical, alien, aquatic, subterranean and extreme fantasy biomes. This is a standalone mod, not a redistribution or fork of Biomes O' Plenty. No Avatar assets, names, or models are included.
 
-## Install the beta
-1. Create a Minecraft **1.21.1** instance with **NeoForge 21.1.268** (Java 21).
-2. Place the compiled `arduousfantasy-0.15.0-beta.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
+## Install the 1.21.3 compatibility beta
+1. Create a Minecraft **1.21.3** instance with **NeoForge 21.1.268** (Java 21).
+2. Place the compiled `arduousfantasy-1.0.0-mc1.21.3-beta.1.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
 3. Install the same JAR on every multiplayer client and the server.
 4. Create a **new** world. In the world creation screen choose a world type starting with **Arduous**.
    - **Mixed World:** fantasy ecosystems plus selected vanilla biomes.
@@ -14,7 +16,7 @@ An original world-generation expansion for Minecraft. Explore magical, alien, aq
 5. The default vanilla world type stays unchanged. Existing chunks never regenerate automatically. Back up saves.
 
 ### Dedicated server
-Use a clean NeoForge 1.21.1 server and Java 21. Set the requested world type in `server.properties` **before first startup**:
+Use a clean Minecraft 1.21.3 / NeoForge 21.3.100 server and Java 21. Set the requested world type in `server.properties` **before first startup**:
 ```properties
 level-type=arduousfantasy:fantasy
 level-name=arduous-world
@@ -30,7 +32,7 @@ Windows:
 ```bat
 gradlew.bat build
 ```
-Output: `build/libs/arduousfantasy-0.15.0-beta.jar`.
+Output: `build/libs/arduousfantasy-1.0.0-mc1.21.3-beta.1.jar`.
 For development use `./gradlew runClient` or `./gradlew runServer`. A first server launch requires acceptance of Minecraft's EULA in the server working directory.
 
 ## What is included
@@ -88,7 +90,7 @@ python tools/validate.py
 ```
 Original texture art is deterministic from palette and per-block seed. The worldgen templates use vanilla schema/config values to preserve baseline terrain and feature behavior; no original game's artwork is bundled. The art preview is a texture atlas, not an in-game screenshot.
 
-## Beta limitations
+## Compatibility testing and limitations
 - Custom signs, hanging signs, boats/chest boats, large continuous floating-mountain terrain, waterfalls, custom weather, new wildlife, and full individual third-party integrations remain outside this checkpoint. Floating islands are bounded local formations; normal terrain follows the standard overworld noise router with custom surface rules.
 - Very large trees are bounded to avoid uncontrolled worldgen writes; the largest rare titan formations target roughly 90–101 blocks when terrain/build height allows (not 150).
 - Reef and cave ecosystems use existing Minecraft terrain topology; no dedicated ocean/cave terrain generator.
@@ -100,7 +102,7 @@ Original texture art is deterministic from palette and per-block seed. The world
 Install the separately supplied optional add-on bundle by following its README. It contains a data pack and a client resource pack; both are required for the forty biome-specific sound mixes. The base mod's nine environmental loops remain available when the add-on is not enabled. The add-on does not change world-generation behavior beyond replacing biome ambient sound IDs.
 
 ## Repository
-This repository is the v0.15.0-beta source checkpoint. It includes the Gradle wrapper and generated resources. The optional add-on's unpacked, ready-to-zip data and resource packs are in `addons/realistic-ambience/`; keep each pack's `pack.mcmeta` at the root when zipping. Generated core assets are tracked so Java builds do not depend on Python/audio-generation tooling. World saves, Gradle caches, test-server files, credentials and compiled outputs are excluded.
+The main branch now targets Minecraft 1.21.3. The original Minecraft 1.21.1 release remains preserved at tag `v1.0.0`; distribution of compiled mods is through CurseForge only. It includes the Gradle wrapper and generated resources. The optional add-on's unpacked, ready-to-zip data and resource packs are in `addons/realistic-ambience/`; keep each pack's `pack.mcmeta` at the root when zipping. Generated core assets are tracked so Java builds do not depend on Python/audio-generation tooling. World saves, Gradle caches, test-server files, credentials and compiled outputs are excluded.
 
 ## License
 Arduous: Realms of Fantasy is proprietary software — **All Rights Reserved**.

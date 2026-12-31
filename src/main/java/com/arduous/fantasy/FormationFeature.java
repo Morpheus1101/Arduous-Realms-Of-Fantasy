@@ -27,7 +27,7 @@ public final class FormationFeature extends Feature<FormationFeature.Config> {
         WorldGenLevel world=ctx.level(); RandomSource random=ctx.random(); Config c=ctx.config();
         BlockPos p=ctx.origin();
         if(c.shape.equals("cave")) {
-            for(int i=0;i<16 && p.getY()>world.getMinBuildHeight()+2;i++,p=p.below()) {
+            for(int i=0;i<16 && p.getY()>world.getMinY()+2;i++,p=p.below()) {
                 if(world.isEmptyBlock(p)&&world.getBlockState(p.below()).isFaceSturdy(world,p.below(),Direction.UP)) {
                     return spire(world,p,c,Math.min(c.size,5),random);
                 }
@@ -49,7 +49,7 @@ public final class FormationFeature extends Feature<FormationFeature.Config> {
         // Never writes further than eight blocks from origin; only writes into empty space.
         if(Math.abs(dx)>8||Math.abs(dz)>8) return false;
         BlockPos p=origin.offset(dx,dy,dz);
-        if(p.getY()<w.getMinBuildHeight()||p.getY()>=w.getMaxBuildHeight()||!w.ensureCanWrite(p)||!w.isEmptyBlock(p))return false;
+        if(p.getY()<w.getMinY()||p.getY()>w.getMaxY()||!w.ensureCanWrite(p)||!w.isEmptyBlock(p))return false;
         w.setBlock(p,state,2); return true;
     }
     private boolean reef(WorldGenLevel w,BlockPos p,Config c,RandomSource rnd) {
@@ -58,7 +58,7 @@ public final class FormationFeature extends Feature<FormationFeature.Config> {
             int dx=rnd.nextInt(9)-4,dz=rnd.nextInt(9)-4,h=2+rnd.nextInt(c.size);
             for(int y=0;y<h;y++){
                 BlockPos q=p.offset(dx,y,dz);
-                if(q.getY()>=w.getMaxBuildHeight()||!w.ensureCanWrite(q)||!w.getBlockState(q).is(Blocks.WATER))break;
+                if(q.getY()>w.getMaxY()||!w.ensureCanWrite(q)||!w.getBlockState(q).is(Blocks.WATER))break;
                 if(y==0 && !w.getBlockState(q.below()).isFaceSturdy(w,q.below(),Direction.UP))break;
                 w.setBlock(q,y==h-1?c.accent:c.body,2); any=true;
             }
@@ -76,7 +76,7 @@ public final class FormationFeature extends Feature<FormationFeature.Config> {
         return success;
     }
     private boolean titan(WorldGenLevel w,BlockPos p,Config c,RandomSource rnd) {
-        int h=Math.min(c.size+rnd.nextInt(12),w.getMaxBuildHeight()-p.getY()-9);
+        int h=Math.min(c.size+rnd.nextInt(12),w.getMaxY()+1-p.getY()-9);
         if(h<25)return false;
         // Hollow broad trunk: roots spread above the surface, layered compact canopy modules.
         for(int y=0;y<h;y++){
@@ -112,7 +112,7 @@ public final class FormationFeature extends Feature<FormationFeature.Config> {
         return true;
     }
     private boolean island(WorldGenLevel w,BlockPos p,Config c,RandomSource rnd){
-        if(p.getY()+5>=w.getMaxBuildHeight()||!w.isEmptyBlock(p))return false;
+        if(p.getY()+5>w.getMaxY()||!w.isEmptyBlock(p))return false;
         int r=Math.min(7,c.size);
         boolean success=false;
         for(int y=-r-3;y<=0;y++){

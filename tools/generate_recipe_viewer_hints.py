@@ -117,15 +117,16 @@ def audit_native_recipes(registered):
             assert set("".join(rows)) - {" "} == keys, path
         else:
             assert 1 <= len(recipe["ingredients"]) <= 9, path
-        for item in values_for_key(recipe, "item"):
-            assert not item.startswith(NS) or item[len(NS):] in registered, (path, item)
         # A shaped one-slot recipe and a shapeless one-item recipe can match
         # exactly the same grid. Comparing the full JSON (including output)
         # cannot detect such ambiguity; track exact single-item inputs instead.
         ingredients = (recipe["ingredients"] if kind == "minecraft:crafting_shapeless"
                        else [recipe["key"][c] for row in recipe["pattern"] for c in row if c != " "])
-        if len(ingredients) == 1 and isinstance(ingredients[0], dict) and set(ingredients[0]) == {"item"}:
-            item = ingredients[0]["item"]
+        for entry in ingredients:
+            assert isinstance(entry, str), (path, "1.21.3 expects a direct item/tag ID", entry)
+            assert not entry.startswith(NS) or entry[len(NS):] in registered, (path, entry)
+        if len(ingredients) == 1 and not ingredients[0].startswith("#"):
+            item = ingredients[0]
             assert item not in single_item_recipes, (
                 f"Ambiguous one-item input {item}: {single_item_recipes.get(item)} and {path.name}")
             single_item_recipes[item] = path.name
@@ -142,7 +143,7 @@ def audit_native_recipes(registered):
         assert read(DATA / "recipe" / (planks + ".json"))["result"] == {"id": NS + planks, "count": 4}, log
         branch = read(DATA / "recipe" / (wood + "_branch.json"))
         assert branch["type"] == "minecraft:crafting_shaped", log
-        assert branch["pattern"] == ["LL"] and branch["key"] == {"L": {"item": NS + log}}, log
+        assert branch["pattern"] == ["LL"] and branch["key"] == {"L": NS + log}, log
         assert branch["result"] == {"id": NS + wood + "_branch", "count": 2}, log
         root_recipe = read(DATA / "recipe" / (wood + "_root.json"))
         assert root_recipe["pattern"] == ["L", "L"], log

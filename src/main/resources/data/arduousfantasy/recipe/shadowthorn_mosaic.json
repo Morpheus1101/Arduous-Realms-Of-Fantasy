@@ -6,9 +6,7 @@
     "S"
   ],
   "key": {
-    "S": {
-      "item": "arduousfantasy:shadowthorn_slab"
-    }
+    "S": "arduousfantasy:shadowthorn_slab"
   },
   "result": {
     "id": "arduousfantasy:shadowthorn_mosaic",

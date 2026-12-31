@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_mirewood_wood"
-    }
+    "arduousfantasy:stripped_mirewood_wood"
   ],
   "result": {
     "id": "arduousfantasy:mirewood_planks",

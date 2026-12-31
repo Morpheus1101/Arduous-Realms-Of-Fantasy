@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_shadowthorn_wood"
-    }
+    "arduousfantasy:stripped_shadowthorn_wood"
   ],
   "result": {
     "id": "arduousfantasy:shadowthorn_planks",

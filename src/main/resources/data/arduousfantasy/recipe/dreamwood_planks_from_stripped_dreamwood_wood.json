@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_dreamwood_wood"
-    }
+    "arduousfantasy:stripped_dreamwood_wood"
   ],
   "result": {
     "id": "arduousfantasy:dreamwood_planks",

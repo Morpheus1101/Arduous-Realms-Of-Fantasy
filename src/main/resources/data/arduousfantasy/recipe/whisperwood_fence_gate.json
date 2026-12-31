@@ -6,12 +6,8 @@
     "SPS"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:whisperwood_planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "P": "arduousfantasy:whisperwood_planks",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "arduousfantasy:whisperwood_fence_gate",

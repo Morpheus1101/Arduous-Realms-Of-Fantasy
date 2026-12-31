@@ -6,12 +6,8 @@
     "S"
   ],
   "key": {
-    "L": {
-      "item": "arduousfantasy:stormwood_leaves"
-    },
-    "S": {
-      "item": "minecraft:string"
-    }
+    "L": "arduousfantasy:stormwood_leaves",
+    "S": "minecraft:string"
   },
   "result": {
     "id": "arduousfantasy:stormwood_tendril",

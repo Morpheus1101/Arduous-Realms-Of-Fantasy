@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:shadowthorn_planks"
-    }
+    "arduousfantasy:shadowthorn_planks"
   ],
   "result": {
     "id": "arduousfantasy:shadowthorn_button",

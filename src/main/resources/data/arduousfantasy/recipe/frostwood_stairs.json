@@ -7,9 +7,7 @@
     "PPP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:frostwood_planks"
-    }
+    "P": "arduousfantasy:frostwood_planks"
   },
   "result": {
     "id": "arduousfantasy:frostwood_stairs",

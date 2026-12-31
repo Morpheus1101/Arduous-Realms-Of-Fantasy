@@ -6,12 +6,8 @@
     "PSP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:shadowthorn_planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "P": "arduousfantasy:shadowthorn_planks",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "arduousfantasy:shadowthorn_fence",

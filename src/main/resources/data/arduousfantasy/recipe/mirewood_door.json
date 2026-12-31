@@ -7,9 +7,7 @@
     "PP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:mirewood_planks"
-    }
+    "P": "arduousfantasy:mirewood_planks"
   },
   "result": {
     "id": "arduousfantasy:mirewood_door",

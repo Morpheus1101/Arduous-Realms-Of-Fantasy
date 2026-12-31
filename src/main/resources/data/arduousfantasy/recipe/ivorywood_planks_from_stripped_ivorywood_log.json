@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_ivorywood_log"
-    }
+    "arduousfantasy:stripped_ivorywood_log"
   ],
   "result": {
     "id": "arduousfantasy:ivorywood_planks",

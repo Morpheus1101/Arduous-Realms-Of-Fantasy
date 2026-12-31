@@ -55,17 +55,8 @@ jobs:
         run: |
           ./gradlew -PgameTests=true runGameTestServer --no-daemon
           # A successful exit without actually running the tests is not a pass.
-          grep -F 'All 5 required tests passed :)' run-gametest/logs/latest.log
+          grep -F 'All 6 required tests passed :)' run-gametest/logs/latest.log
           (cd build/libs && sha256sum -c arduousfantasy-*.jar.sha256)
-      - name: Upload verified mod and checksum
-        uses: actions/upload-artifact@v7
-        with:
-          name: arduousfantasy-${{ github.sha }}
-          path: |
-            build/libs/arduousfantasy-*.jar
-            build/libs/arduousfantasy-*.jar.sha256
-          if-no-files-found: error
-          retention-days: 14
       - name: Integration test logs
         if: always()
         uses: actions/upload-artifact@v7
@@ -76,33 +67,3 @@ jobs:
             run-gametest/crash-reports/
           if-no-files-found: ignore
           retention-days: 7
-
-  draft-release:
-    # Only actual version tag pushes may create a draft. No PR has write access.
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: arduousfantasy-${{ github.sha }}
-          path: release
-      - name: Prepare GitHub draft release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          version="${TAG#v}"
-          jar="arduousfantasy-${version}.jar"
-          (cd release && sha256sum -c "${jar}.sha256")
-          extra=()
-          if [[ "$version" == *-* ]]; then extra+=(--prerelease); fi
-          # Do not overwrite an existing release or publish without review.
-          gh release create "$TAG" "release/$jar" "release/${jar}.sha256" \
-            --repo "$GH_REPO" --verify-tag --draft --title "Arduous Realms of Fantasy $TAG" \
-            --generate-notes "${extra[@]}"

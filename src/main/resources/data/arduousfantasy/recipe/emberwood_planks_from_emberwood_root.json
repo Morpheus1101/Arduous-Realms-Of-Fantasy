@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:emberwood_root"
-    }
+    "arduousfantasy:emberwood_root"
   ],
   "result": {
     "id": "arduousfantasy:emberwood_planks",

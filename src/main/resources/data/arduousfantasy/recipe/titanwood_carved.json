@@ -6,9 +6,7 @@
     "PP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:titanwood_planks"
-    }
+    "P": "arduousfantasy:titanwood_planks"
   },
   "result": {
     "id": "arduousfantasy:titanwood_carved",

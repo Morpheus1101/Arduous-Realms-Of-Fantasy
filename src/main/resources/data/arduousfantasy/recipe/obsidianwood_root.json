@@ -6,9 +6,7 @@
     "L"
   ],
   "key": {
-    "L": {
-      "item": "arduousfantasy:obsidianwood_log"
-    }
+    "L": "arduousfantasy:obsidianwood_log"
   },
   "result": {
     "id": "arduousfantasy:obsidianwood_root",

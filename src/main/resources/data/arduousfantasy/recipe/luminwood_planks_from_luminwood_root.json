@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:luminwood_root"
-    }
+    "arduousfantasy:luminwood_root"
   ],
   "result": {
     "id": "arduousfantasy:luminwood_planks",

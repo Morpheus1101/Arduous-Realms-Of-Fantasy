@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:opalwood_wood"
-    }
+    "arduousfantasy:opalwood_wood"
   ],
   "result": {
     "id": "arduousfantasy:opalwood_planks",

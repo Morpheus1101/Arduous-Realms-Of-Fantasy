@@ -5,9 +5,7 @@
     "LL"
   ],
   "key": {
-    "L": {
-      "item": "arduousfantasy:glasswood_log"
-    }
+    "L": "arduousfantasy:glasswood_log"
   },
   "result": {
     "id": "arduousfantasy:glasswood_branch",

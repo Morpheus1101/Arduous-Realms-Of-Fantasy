@@ -56,7 +56,7 @@ final class CanopySupportDecorator extends TreeDecorator {
         }
         var plan = CanopySupport.plan(logs, leaves, p -> {
             BlockPos q = pos(p);
-            return q.getY() >= world.getMinBuildHeight() && q.getY() < world.getMaxBuildHeight()
+            return q.getY() >= world.getMinY() && q.getY() <= world.getMaxY()
                     && world.ensureCanWrite(q) && world.isEmptyBlock(q);
         });
         if (plan.branchParents().isEmpty()) return;

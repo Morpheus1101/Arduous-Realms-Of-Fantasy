@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_fungalwood_wood"
-    }
+    "arduousfantasy:stripped_fungalwood_wood"
   ],
   "result": {
     "id": "arduousfantasy:fungalwood_planks",

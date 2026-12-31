@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:titanwood_log"
-    }
+    "arduousfantasy:titanwood_log"
   ],
   "result": {
     "id": "arduousfantasy:titanwood_planks",

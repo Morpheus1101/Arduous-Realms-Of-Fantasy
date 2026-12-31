@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:sunwood_log"
-    }
+    "arduousfantasy:sunwood_log"
   ],
   "result": {
     "id": "arduousfantasy:sunwood_planks",

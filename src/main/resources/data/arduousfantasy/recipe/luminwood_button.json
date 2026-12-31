@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:luminwood_planks"
-    }
+    "arduousfantasy:luminwood_planks"
   ],
   "result": {
     "id": "arduousfantasy:luminwood_button",

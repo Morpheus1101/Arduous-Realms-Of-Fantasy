@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_oasiswood_log"
-    }
+    "arduousfantasy:stripped_oasiswood_log"
   ],
   "result": {
     "id": "arduousfantasy:oasiswood_planks",

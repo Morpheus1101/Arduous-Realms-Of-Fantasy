@@ -5,9 +5,7 @@
     "PP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:azurewood_planks"
-    }
+    "P": "arduousfantasy:azurewood_planks"
   },
   "result": {
     "id": "arduousfantasy:azurewood_pressure_plate",

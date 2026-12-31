@@ -6,12 +6,8 @@
     "PSP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:crystalwood_planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "P": "arduousfantasy:crystalwood_planks",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "arduousfantasy:crystalwood_fence",

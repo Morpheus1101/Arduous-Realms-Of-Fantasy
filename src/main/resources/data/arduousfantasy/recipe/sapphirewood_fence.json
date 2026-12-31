@@ -6,12 +6,8 @@
     "PSP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:sapphirewood_planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "P": "arduousfantasy:sapphirewood_planks",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "arduousfantasy:sapphirewood_fence",

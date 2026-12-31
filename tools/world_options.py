@@ -45,7 +45,7 @@ for i,r in enumerate(rows):
 def payload(z,path,data):z.writestr(path,json.dumps(data,indent=2)+'\n')
 a.output.parent.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(a.output,'w',zipfile.ZIP_DEFLATED) as z:
- payload(z,'pack.mcmeta',{'pack':{'pack_format':48,'description':'Arduous v0.15 custom world options'}})
+ payload(z,'pack.mcmeta',{'pack':{'pack_format':57,'description':'Arduous MC 1.21.3 custom world options'}})
  payload(z,'data/arduousfantasy/worldgen/world_preset/'+a.preset+'.json',preset)
  for p in (D/'worldgen/placed_feature').glob('*.json'):
   obj=json.loads(p.read_text());mult=a.tree_density if p.stem.endswith('_trees') else a.formation_density if p.stem.endswith(('_formation','_cluster')) else a.plant_density

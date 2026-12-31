@@ -6,9 +6,7 @@
     "S"
   ],
   "key": {
-    "S": {
-      "item": "arduousfantasy:bloodroot_slab"
-    }
+    "S": "arduousfantasy:bloodroot_slab"
   },
   "result": {
     "id": "arduousfantasy:bloodroot_mosaic",

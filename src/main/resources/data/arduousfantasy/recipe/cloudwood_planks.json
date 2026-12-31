@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:cloudwood_log"
-    }
+    "arduousfantasy:cloudwood_log"
   ],
   "result": {
     "id": "arduousfantasy:cloudwood_planks",

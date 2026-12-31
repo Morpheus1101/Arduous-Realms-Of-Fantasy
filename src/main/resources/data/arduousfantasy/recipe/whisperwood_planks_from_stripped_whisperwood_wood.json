@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_whisperwood_wood"
-    }
+    "arduousfantasy:stripped_whisperwood_wood"
   ],
   "result": {
     "id": "arduousfantasy:whisperwood_planks",

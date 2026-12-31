@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:dreamwood_planks"
-    }
+    "arduousfantasy:dreamwood_planks"
   ],
   "result": {
     "id": "arduousfantasy:dreamwood_button",

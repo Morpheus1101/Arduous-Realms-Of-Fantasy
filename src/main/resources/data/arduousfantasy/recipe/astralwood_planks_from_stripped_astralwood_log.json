@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_astralwood_log"
-    }
+    "arduousfantasy:stripped_astralwood_log"
   ],
   "result": {
     "id": "arduousfantasy:astralwood_planks",

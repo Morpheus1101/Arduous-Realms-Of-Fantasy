@@ -1,10 +1,10 @@
 # Development, automated tests and releases
 
-The mod is feature-complete. These maintenance tools do not change gameplay, existing IDs, palettes, resprites, world generation, crafting, or the proprietary licence. The validated Minecraft 1.21.1, NeoForge 21.1.268, ModDevGradle 2.0.152, Gradle 8.12.1 and Java 21 versions remain in use. The Gradle distribution checksum is pinned to the official 8.12.1 binary archive checksum.
+The mod is feature-complete. The main branch targets Minecraft 1.21.3, NeoForge 21.3.100 and FML 5; ModDevGradle 2.0.152, Gradle 8.12.1 and Java 21 remain in use. The port preserves registry IDs, recipes, textures, canopy geometry and licence. The Gradle distribution checksum is pinned to the official 8.12.1 binary archive checksum.
 
 ## Build and version
 
-Run commands from the actual Git source root (`git rev-parse --show-toplevel`), not the Minecraft server/modpack instance directory.
+Run commands from the Minecraft 1.21.3 Git source root, `D:\Minecraft Mod Dev\Arduous Realms Of Fantasy\1.21.3` (`git rev-parse --show-toplevel`), not the Minecraft server/modpack instance directory or the outer 1.21.1 checkout.
 
 On Windows, if Java 27 is the system default, choose a supported build JVM for the *current PowerShell session*. Your Java 22 installation can launch the existing Gradle 8.12.1 wrapper; Java 21 must also be available to Gradle as a full compilation toolchain.
 
@@ -16,7 +16,7 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 
 Linux: run `./gradlew clean build` with a JDK 21 available.
 
-To change version, edit just `mod_version` in `gradle.properties`, e.g. `mod_version=1.0.0`. No edit to the resource TOML is required: Gradle expands the placeholders in the packaged copy. Do not change the mod ID. The output is `build/libs/arduousfantasy-<version>.jar`.
+To change version, edit just `mod_version` in `gradle.properties`, e.g. `mod_version=1.0.0-mc1.21.3`. No edit to the resource TOML is required: Gradle expands the placeholders in the packaged copy. Do not change the mod ID. The output is `build/libs/arduousfantasy-<version>.jar`.
 
 Optional Parchment development parameter names and Javadocs are available with `-PuseParchment=true` (downloads the declared mapping version). The default build uses the existing mappings and does not require that download. Automatic JDK provisioning, publishing to third-party Maven and remote update notifications are deliberately not enabled.
 
@@ -38,28 +38,29 @@ After the normal production build, run:
 python tools/verify_release.py
 ```
 
-This checks JAR identity, dependency ranges, the exact root licence, runtime classes, all packaged assets byte-for-byte, and the absence of GameTest-only files. It writes a SHA-256 checksum beside the verified mod. For a tagged release, pass `--tag v1.0.0` (replace the value with the actual tag). A mismatch is an error rather than silently changing the version.
+This checks JAR identity, dependency ranges, the exact root licence, runtime classes, all packaged assets byte-for-byte, and the absence of GameTest-only files. It writes a SHA-256 checksum beside the verified mod. For a tagged release, pass `--tag v1.0.0-mc1.21.3` (replace the value with the actual tag). A mismatch is an error rather than silently changing the version.
 
 ## Native Minecraft GameTests
 
-Five required tests run in a dedicated Minecraft server process:
+Six required tests run in a dedicated Minecraft server process:
 - Every wood family: single-log/wood/root/branch plank outputs and horizontal/vertical branch/root recipes, using the real loaded recipe manager.
 - All 37 normal and giant configured tree entries, wood and foliage species, and registered canopy-support decorators.
 - Single Ivorywood sapling growth.
 - Four matching Luminwood saplings forming a giant tree, with natural, supported foliage.
 - Natural leaf decay after its supporting log is removed, and persistence of player-placed leaves.
+- All 40 registered biomes, all three world presets, real feature ordering, and base/optional biome ambience references.
 
 ```powershell
 .\gradlew.bat -PgameTests=true runGameTestServer
 ```
 
-Linux: `./gradlew -PgameTests=true runGameTestServer`. The game runs in the ignored `run-gametest/` directory; do not copy a production world into it. NeoForge's development GameTest server builds a test world, runs the registered tests, and exits. Check `run-gametest/logs/latest.log` for `All 5 required tests passed :)`. A nonzero exit or missing completion message is a failure. A regular build excludes the test Java files and NBT structure; the JAR also explicitly excludes them even if the test flag is enabled.
+Linux: `./gradlew -PgameTests=true runGameTestServer`. The game runs in the ignored `run-gametest/` directory; do not copy a production world into it. NeoForge's development GameTest server builds a test world, runs the registered tests, and exits. Check `run-gametest/logs/latest.log` for `All 6 required tests passed :)`. A nonzero exit or missing completion message is a failure. A regular build excludes the test Java files and NBT structure; the JAR also explicitly excludes them even if the test flag is enabled.
 
 This covers representative growth and deterministic gameplay. It does not replace visual, long-duration worldgen, multiplayer, JEI/REI or other mod compatibility tests.
 
 ## Optional local Blockpilot and Burnt tests
 
-Blockpilot and Burnt are not required dependencies. Install the 1.21.1 NeoForge versions in a **separate WolfPack testing client** (and Burnt on that isolated server if testing multiplayer), start Minecraft and join a disposable world. From the Git source root:
+Blockpilot and Burnt are not required dependencies. If matching Minecraft 1.21.3 NeoForge versions exist, install them in a **separate WolfPack testing client** (and Burnt on that isolated server if testing multiplayer), start Minecraft and join a disposable world. From the Git source root:
 
 ```powershell
 .\tools\blockpilot_smoke.ps1 -InstanceDir "D:\Path\To\WolfPack Testing"
@@ -69,18 +70,18 @@ Use your actual CurseForge instance folder, not its mods folder. This read-only 
 
 ## GitHub Actions and release control
 
-The checked-in `.github/workflows/build.yml` runs the resource and Java planner tests, Gradle build, JAR verification, and the five native GameTests on pushes, pull requests and manual workflow runs. A successful run stores the verified mod and checksum as build artifacts. GameTest logs are retained for debugging.
+The checked-in `.github/workflows/build.yml` runs resource and Java planner tests, builds and verifies the production JAR in the temporary runner workspace, and runs six native GameTests on pushes, pull requests, version tags and manual workflow runs. GameTest logs alone are retained for debugging. The workflow does not upload the mod JAR or checksum, create GitHub releases, or publish to any external service.
 
-Once validated on GitHub and in-game, change the version in `gradle.properties` and commit it. To prepare an official 1.0.0 release (example only):
+Once validated on GitHub and in-game, change the version in `gradle.properties` and commit it. To prepare an official 1.0.0-mc1.21.3 release (example only):
 
 ```powershell
 git add gradle.properties
-git commit -m "Release 1.0.0"
+git commit -m "Release 1.0.0 for Minecraft 1.21.3"
 git push origin main
-git tag -a v1.0.0 -m "Official stable release"
-git push origin v1.0.0
+git tag -a v1.0.0-mc1.21.3 -m "Minecraft 1.21.3 release"
+git push origin v1.0.0-mc1.21.3
 ```
 
-The version tag must exactly match `mod_version`, including any beta suffix. A successful tag build creates a **draft GitHub release** with only the verified mod JAR and checksum. Inspect the Actions results and release files, edit the release notes as needed, then publish the draft yourself. The workflow never publishes to CurseForge or a Maven repository and requires no personal API tokens. GitHub's repository Actions settings must allow the official actions and GitHub release creation via the job-scoped token. If a release already exists, do not move its tag or overwrite the assets; use a new version.
+The version tag must exactly match `mod_version`, including any beta suffix. Tags record verified source checkpoints only. Once GitHub Actions passes, build the JAR locally at the matching version, run `python tools/verify_release.py --tag v1.0.0-mc1.21.3` (using the correct tag), and manually upload the verified JAR to **CurseForge only**. Do not create or publish GitHub releases containing compiled mods. Delete any previous draft releases and compiled-mod workflow artifacts after keeping a local copy, and retain the existing Git tags and test logs. A public Git repository still permits access to source code and its history; restricting source access separately requires a private repository.
 
 Original project infrastructure was independently adapted after assessing the MMD template's development practices; the template's project IDs, source, upload secrets, licence and toolchain upgrades were not imported.

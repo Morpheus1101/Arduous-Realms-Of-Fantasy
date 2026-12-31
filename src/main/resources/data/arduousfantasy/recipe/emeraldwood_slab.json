@@ -5,9 +5,7 @@
     "PPP"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:emeraldwood_planks"
-    }
+    "P": "arduousfantasy:emeraldwood_planks"
   },
   "result": {
     "id": "arduousfantasy:emeraldwood_slab",

@@ -6,12 +6,8 @@
     "SPS"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:sunwood_planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "P": "arduousfantasy:sunwood_planks",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "arduousfantasy:sunwood_fence_gate",

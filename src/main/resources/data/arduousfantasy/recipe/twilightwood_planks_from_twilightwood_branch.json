@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:twilightwood_branch"
-    }
+    "arduousfantasy:twilightwood_branch"
   ],
   "result": {
     "id": "arduousfantasy:twilightwood_planks",

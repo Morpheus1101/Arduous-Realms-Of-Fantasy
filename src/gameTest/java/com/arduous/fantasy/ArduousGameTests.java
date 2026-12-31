@@ -8,6 +8,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.presets.WorldPreset;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
@@ -37,7 +40,7 @@ public final class ArduousGameTests {
 
     private static void checkCraft(GameTestHelper helper, CraftingInput input, String output, int count) {
         ServerLevel level = helper.getLevel();
-        var recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+        var recipe = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, level);
         helper.assertTrue(recipe.isPresent(), "Missing recipe for " + output);
         ItemStack stack = recipe.orElseThrow().value().assemble(input, level.registryAccess());
         helper.assertTrue(stack.is(item(output)) && stack.getCount() == count,
@@ -61,18 +64,18 @@ public final class ArduousGameTests {
 
     @GameTest(template = "test_arena")
     public static void treeRegistry(GameTestHelper helper) {
-        var registry = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+        var registry = helper.getLevel().registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
         Set<String> names = new HashSet<>();
         for (Catalog.Wood wood : Catalog.WOODS) {
             Set<String> forms = new HashSet<>(List.of(wood.id() + "_tree", wood.saplingTree()));
             if (wood.megaTree() != null) forms.add(wood.megaTree());
             for (String name : forms) {
                 names.add(name);
-                var configured = registry.getOptional(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, name));
+                var configured = registry.get(ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, name)));
                 helper.assertTrue(configured.isPresent(), "Missing configured tree " + name);
-                helper.assertTrue(configured.orElseThrow().config() instanceof TreeConfiguration,
+                helper.assertTrue(configured.orElseThrow().value().config() instanceof TreeConfiguration,
                         "Invalid tree configuration " + name);
-                TreeConfiguration tree = (TreeConfiguration) configured.orElseThrow().config();
+                TreeConfiguration tree = (TreeConfiguration) configured.orElseThrow().value().config();
                 helper.assertTrue(tree.trunkProvider.getState(RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_log")),
                         "Wrong trunk species in " + name);
                 helper.assertTrue(tree.foliageProvider.getState(RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_leaves")),
@@ -82,6 +85,52 @@ public final class ArduousGameTests {
             }
         }
         helper.assertTrue(names.size() == 37, "Expected 37 distinct configured trees, found " + names.size());
+        helper.succeed();
+    }
+
+    @GameTest(template = "test_arena", timeoutTicks = 120)
+    public static void worldPresets(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        var biomes = access.lookupOrThrow(Registries.BIOME);
+        var presets = access.lookupOrThrow(Registries.WORLD_PRESET);
+        Set<ResourceKey<Biome>> registered = new HashSet<>();
+        int ambientOverrides = 0;
+        for (var biome : biomes.listElements().toList()) {
+            if (!biome.key().location().getNamespace().equals(ArduousFantasy.ID)) continue;
+            registered.add(biome.key());
+            var sound = biome.value().getAmbientLoop().orElseThrow().value().location();
+            if (sound.getNamespace().equals("arduousambient")) {
+                helper.assertTrue(sound.getPath().equals("biome." + biome.key().location().getPath()),
+                        "Incorrect optional biome ambience: " + sound);
+                ambientOverrides++;
+            } else {
+                helper.assertTrue(sound.getNamespace().equals(ArduousFantasy.ID) && sound.getPath().startsWith("ambient."),
+                        "Incorrect base ambience: " + sound);
+            }
+        }
+        helper.assertTrue(registered.size() == 40, "Wrong registered fantasy biome count: " + registered.size());
+        helper.assertTrue(ambientOverrides == 0 || ambientOverrides == 40, "Partial ambience override: " + ambientOverrides);
+        for (String name : List.of("mixed", "fantasy", "alien")) {
+            ResourceKey<WorldPreset> key = ResourceKey.create(Registries.WORLD_PRESET,
+                    ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, name));
+            var generator = presets.getOrThrow(key).value().createWorldDimensions().overworld();
+            // Force the real game's feature-order cycle validation for each preset.
+            generator.validate();
+            Set<ResourceKey<Biome>> possible = new HashSet<>();
+            for (var biome : generator.getBiomeSource().possibleBiomes()) {
+                possible.add(biome.unwrapKey().orElseThrow());
+            }
+            if (name.equals("fantasy")) {
+                helper.assertTrue(possible.equals(registered), "Fantasy preset must use all and only 40 Arduous biomes");
+            } else if (name.equals("alien")) {
+                helper.assertTrue(possible.size() == 19 && registered.containsAll(possible),
+                        "Alien preset must use exactly 19 Arduous biomes");
+            } else {
+                helper.assertTrue(possible.containsAll(registered) && possible.size() > registered.size(),
+                        "Mixed preset must include all Arduous biomes plus vanilla biomes");
+            }
+        }
+        com.mojang.logging.LogUtils.getLogger().info("Arduous preset validation: 40 fantasy biomes, all 3 presets, {} optional ambience overrides", ambientOverrides);
         helper.succeed();
     }
 

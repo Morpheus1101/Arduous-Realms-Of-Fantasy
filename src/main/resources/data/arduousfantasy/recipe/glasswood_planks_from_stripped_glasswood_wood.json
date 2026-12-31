@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_glasswood_wood"
-    }
+    "arduousfantasy:stripped_glasswood_wood"
   ],
   "result": {
     "id": "arduousfantasy:glasswood_planks",

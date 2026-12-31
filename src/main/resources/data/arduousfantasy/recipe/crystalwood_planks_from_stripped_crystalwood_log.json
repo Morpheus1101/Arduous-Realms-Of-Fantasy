@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:stripped_crystalwood_log"
-    }
+    "arduousfantasy:stripped_crystalwood_log"
   ],
   "result": {
     "id": "arduousfantasy:crystalwood_planks",

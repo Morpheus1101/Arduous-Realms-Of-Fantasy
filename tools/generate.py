@@ -166,9 +166,9 @@ def axis(n,side,end):
  register(n);model(n,'cube_column',{'side':side,'end':end});model(n+'_horizontal','cube_column_horizontal',{'side':side,'end':end})
  bstate(n,{'variants':{'axis=y':{'model':ID+'block/'+n},'axis=x':{'model':ID+'block/'+n+'_horizontal','x':90,'y':90},'axis=z':{'model':ID+'block/'+n+'_horizontal','x':90}}});item(n);loot(n)
 def recipe(n,pattern,key,result,count=1):
- data('recipe/'+n,{'type':'minecraft:crafting_shaped','category':'building','pattern':pattern,'key':{k:({'tag':v[1:]} if v.startswith('#') else {'item':v}) for k,v in key.items()},'result':{'id':ID+result,'count':count}})
+ data('recipe/'+n,{'type':'minecraft:crafting_shaped','category':'building','pattern':pattern,'key':dict(key),'result':{'id':ID+result,'count':count}})
 def shapeless(n,ing,result,count=1):
- data('recipe/'+n,{'type':'minecraft:crafting_shapeless','category':'building','ingredients':[{'tag':v[1:]} if v.startswith('#') else {'item':v} for v in ing],'result':{'id':ID+result,'count':count}})
+ data('recipe/'+n,{'type':'minecraft:crafting_shapeless','category':'building','ingredients':list(ing),'result':{'id':ID+result,'count':count}})
 def tag(kind,n,values,ns='minecraft'):
  dump(R/'data'/ns/'tags'/kind/(n+'.json'),{'replace':False,'values':values})
 tags={}

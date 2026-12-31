@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "arduousfantasy:bloodroot_log"
-    }
+    "arduousfantasy:bloodroot_log"
   ],
   "result": {
     "id": "arduousfantasy:bloodroot_planks",

@@ -1,7 +1,7 @@
 package com.arduous.fantasy;
 
 import java.util.*;
-import java.util.function.Supplier;
+import java.util.function.Function;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -63,10 +63,12 @@ public final class ArduousFantasy {
         NeoForge.EVENT_BUS.addListener(ArduousFantasy::strip);
     }
 
-    private static DeferredBlock<Block> block(String id, Supplier<? extends Block> supplier) {
-        DeferredBlock<Block> b = BLOCKS.register(id, () -> supplier.get());
+    private static DeferredBlock<Block> block(String id, Function<BlockBehaviour.Properties, ? extends Block> factory,
+                                               BlockBehaviour.Properties properties) {
+        // NeoForge attaches each registry key to its properties before construction.
+        DeferredBlock<Block> b = BLOCKS.registerBlock(id, factory, properties);
         CATALOG.put(id, b);
-        ITEM_CATALOG.put(id, ITEMS.register(id, () -> FantasyBlockItem.create(id, b.get(), new Item.Properties())));
+        ITEM_CATALOG.put(id, ITEMS.registerItem(id, propertiesForItem -> FantasyBlockItem.create(id, b.get(), propertiesForItem.useBlockDescriptionPrefix())));
         return b;
     }
     private static BlockBehaviour.Properties timber() {
@@ -79,46 +81,46 @@ public final class ArduousFantasy {
 
     private static void wood(Catalog.Wood w) {
         String n = w.id();
-        var log = block(n+"_log", () -> new RotatedPillarBlock(timber()));
-        var bark = block(n+"_wood", () -> new RotatedPillarBlock(timber()));
-        var stripped = block("stripped_"+n+"_log", () -> new RotatedPillarBlock(timber()));
-        var strippedBark = block("stripped_"+n+"_wood", () -> new RotatedPillarBlock(timber()));
+        var log = block(n+"_log", RotatedPillarBlock::new, timber());
+        var bark = block(n+"_wood", RotatedPillarBlock::new, timber());
+        var stripped = block("stripped_"+n+"_log", RotatedPillarBlock::new, timber());
+        var strippedBark = block("stripped_"+n+"_wood", RotatedPillarBlock::new, timber());
         STRIP.put(log, stripped); STRIP.put(bark, strippedBark);
-        var plank = block(n+"_planks", () -> new Block(timber()));
-        block(n+"_stairs", () -> new StairBlock(plank.get().defaultBlockState(), timber()));
-        block(n+"_slab", () -> new SlabBlock(timber()));
-        block(n+"_fence", () -> new FenceBlock(timber()));
-        block(n+"_fence_gate", () -> new FenceGateBlock(WoodType.OAK, timber()));
-        block(n+"_door", () -> new DoorBlock(BlockSetType.OAK, detail()));
-        block(n+"_trapdoor", () -> new TrapDoorBlock(BlockSetType.OAK, detail()));
-        block(n+"_button", () -> new ButtonBlock(BlockSetType.OAK, 30, detail().noCollission().strength(0.5f)));
-        block(n+"_pressure_plate", () -> new PressurePlateBlock(BlockSetType.OAK, detail().noCollission().strength(0.5f)));
-        block(n+"_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
-                .strength(0.2f).sound(SoundType.GRASS).randomTicks().noOcclusion().ignitedByLava().lightLevel(s -> w.glow())));
+        var plank = block(n+"_planks", Block::new, timber());
+        block(n+"_stairs", p -> new StairBlock(plank.get().defaultBlockState(), p), timber());
+        block(n+"_slab", SlabBlock::new, timber());
+        block(n+"_fence", FenceBlock::new, timber());
+        block(n+"_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p), timber());
+        block(n+"_door", p -> new DoorBlock(BlockSetType.OAK, p), detail());
+        block(n+"_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p), detail());
+        block(n+"_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p), detail().noCollission().strength(0.5f));
+        block(n+"_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p), detail().noCollission().strength(0.5f));
+        block(n+"_leaves", LeavesBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
+                .strength(0.2f).sound(SoundType.GRASS).randomTicks().noOcclusion().ignitedByLava().lightLevel(s -> w.glow()));
         // The native grower checks four matching saplings (and restores them if
         // placement fails); the normal feature remains available for one sapling.
-        block(n+"_sapling", () -> new SaplingBlock(new TreeGrower(ID+":"+n,
+        block(n+"_sapling", p -> new SaplingBlock(new TreeGrower(ID+":"+n,
                 Optional.ofNullable(w.megaTree()).map(ArduousFantasy::treeFeature),
                 Optional.of(treeFeature(w.saplingTree())),
-                Optional.empty()), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS)));
-        block(n+"_root", () -> new RotatedPillarBlock(timber()));
-        block(n+"_branch", () -> new RotatedPillarBlock(timber()));
-        block(n+"_mosaic", () -> new Block(timber()));
-        block(n+"_carved", () -> new Block(timber()));
-        block(n+"_tendril", () -> new HangingTendrilBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().noOcclusion().instabreak().sound(SoundType.GRASS).lightLevel(st -> w.glow())));
+                Optional.empty()), p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS));
+        block(n+"_root", RotatedPillarBlock::new, timber());
+        block(n+"_branch", RotatedPillarBlock::new, timber());
+        block(n+"_mosaic", Block::new, timber());
+        block(n+"_carved", Block::new, timber());
+        block(n+"_tendril", HangingTendrilBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().noOcclusion().instabreak().sound(SoundType.GRASS).lightLevel(st -> w.glow()));
     }
     private static void plant(Catalog.Plant p) {
         BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
                 .noCollission().noOcclusion().instabreak().sound(SoundType.GRASS)
                 .lightLevel(s -> s.hasProperty(FantasyPlantBlock.ACTIVE) && s.getValue(FantasyPlantBlock.ACTIVE) ? (p.kind().equals("flower") ? 0 : Math.max(p.glow(),8)) : p.glow());
         if(p.kind().equals("flower") && p.glow()>0) props.randomTicks();
-        if(p.kind().equals("aquatic")) block(p.id(), () -> new AquaticPlantBlock(props));
-        else block(p.id(), () -> new FantasyPlantBlock(props, p.kind()));
+        if(p.kind().equals("aquatic")) block(p.id(), AquaticPlantBlock::new, props);
+        else block(p.id(), properties -> new FantasyPlantBlock(properties, p.kind()), props);
     }
     private static void stone(Catalog.Stone s) {
-        block(s.id(), () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+        block(s.id(), Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
                 .requiresCorrectToolForDrops().strength(2.0f, 6.0f).sound(SoundType.AMETHYST)
-                .lightLevel(b -> s.glow())));
+                .lightLevel(b -> s.glow()));
     }
     private static void strip(BlockEvent.BlockToolModificationEvent e) {
         if(e.getItemAbility()!=ItemAbilities.AXE_STRIP) return;

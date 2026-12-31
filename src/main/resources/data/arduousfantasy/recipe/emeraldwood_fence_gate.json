@@ -6,12 +6,8 @@
     "SPS"
   ],
   "key": {
-    "P": {
-      "item": "arduousfantasy:emeraldwood_planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "P": "arduousfantasy:emeraldwood_planks",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "arduousfantasy:emeraldwood_fence_gate",

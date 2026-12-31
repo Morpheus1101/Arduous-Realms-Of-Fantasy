@@ -6,9 +6,7 @@
     "LL"
   ],
   "key": {
-    "L": {
-      "item": "arduousfantasy:stripped_titanwood_log"
-    }
+    "L": "arduousfantasy:stripped_titanwood_log"
   },
   "result": {
     "id": "arduousfantasy:stripped_titanwood_wood",
