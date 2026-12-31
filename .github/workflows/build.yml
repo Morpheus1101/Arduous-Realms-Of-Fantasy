@@ -64,6 +64,7 @@ jobs:
           name: gametest-logs-${{ github.sha }}
           path: |
             run-gametest/logs/latest.log
+            run-gametest/test-results.xml
             run-gametest/crash-reports/
           if-no-files-found: ignore
           retention-days: 7

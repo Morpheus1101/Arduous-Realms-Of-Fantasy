@@ -61,6 +61,7 @@ public final class ArduousFantasy {
         SOUNDS.register(bus);
         TABS.register(bus);
         NeoForge.EVENT_BUS.addListener(ArduousFantasy::strip);
+        NeoForge.EVENT_BUS.addListener(FantasyBlockItem::appendTooltip);
     }
 
     private static DeferredBlock<Block> block(String id, Function<BlockBehaviour.Properties, ? extends Block> factory,
@@ -95,7 +96,7 @@ public final class ArduousFantasy {
         block(n+"_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p), detail());
         block(n+"_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p), detail().noCollission().strength(0.5f));
         block(n+"_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p), detail().noCollission().strength(0.5f));
-        block(n+"_leaves", LeavesBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
+        block(n+"_leaves", p -> new TintedParticleLeavesBlock(0.0f, p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
                 .strength(0.2f).sound(SoundType.GRASS).randomTicks().noOcclusion().ignitedByLava().lightLevel(s -> w.glow()));
         // The native grower checks four matching saplings (and restores them if
         // placement fails); the normal feature remains available for one sapling.

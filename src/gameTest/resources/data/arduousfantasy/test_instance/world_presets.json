@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "structure": "arduousfantasy:test_arena",
+  "max_ticks": 120,
+  "required": true,
+  "function": "arduousfantasy:world_presets"
+}

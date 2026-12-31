@@ -6,9 +6,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * Standard item tooltip shared by Minecraft and recipe viewers. No client-only
@@ -45,10 +44,13 @@ final class FantasyBlockItem extends BlockItem {
         sourceTooltip = List.copyOf(lines);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
-                                List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, tooltip, flag);
-        tooltip.addAll(sourceTooltip);
+    /** Called once by NeoForge's standard tooltip event, including search indexing.
+     * Other mods' items and plain Arduous block items take the constant-time no-op path.
+     * Does not require a player or access world/registry state.
+     */
+    static void appendTooltip(ItemTooltipEvent event) {
+        if (event.getItemStack().getItem() instanceof FantasyBlockItem fantasy) {
+            event.getToolTip().addAll(fantasy.sourceTooltip);
+        }
     }
 }

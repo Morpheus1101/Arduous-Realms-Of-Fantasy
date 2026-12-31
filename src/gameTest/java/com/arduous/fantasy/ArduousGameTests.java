@@ -6,8 +6,8 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
@@ -17,6 +17,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
@@ -25,13 +27,31 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 /** Development-only regression tests against actual NeoForge/Minecraft registries and blocks. */
-@GameTestHolder(ArduousFantasy.ID)
-@PrefixGameTestTemplate(false)
+@EventBusSubscriber(modid = ArduousFantasy.ID)
 public final class ArduousGameTests {
+    @SubscribeEvent
+    public static void registerFunctions(RegisterEvent event) {
+        event.register(BuiltInRegistries.TEST_FUNCTION.key(), registry -> {
+            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "wood_recipes"), ArduousGameTests::woodRecipes);
+            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "item_models"), ArduousGameTests::itemModels);
+            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "tree_registry"), ArduousGameTests::treeRegistry);
+            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "world_presets"), ArduousGameTests::worldPresets);
+            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "single_sapling_growth"), ArduousGameTests::singleSaplingGrowth);
+            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "giant_sapling_growth"), ArduousGameTests::giantSaplingGrowth);
+            registry.register(ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, "natural_leaf_decay"), ArduousGameTests::naturalLeafDecay);
+        });
+    }
+
+    private static void check(GameTestHelper helper, boolean condition, String message) {
+        helper.assertTrue(condition, Component.literal(message));
+    }
+
     private static Block block(String path) {
         return ArduousFantasy.CATALOG.get(path).get();
     }
@@ -43,13 +63,12 @@ public final class ArduousGameTests {
     private static void checkCraft(GameTestHelper helper, CraftingInput input, String output, int count) {
         ServerLevel level = helper.getLevel();
         var recipe = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, level);
-        helper.assertTrue(recipe.isPresent(), "Missing recipe for " + output);
+        check(helper, recipe.isPresent(), "Missing recipe for " + output);
         ItemStack stack = recipe.orElseThrow().value().assemble(input, level.registryAccess());
-        helper.assertTrue(stack.is(item(output)) && stack.getCount() == count,
+        check(helper, stack.is(item(output)) && stack.getCount() == count,
                 "Wrong output for " + output + ": " + stack);
     }
 
-    @GameTest(template = "test_arena")
     public static void woodRecipes(GameTestHelper helper) {
         for (Catalog.Wood wood : Catalog.WOODS) {
             String w = wood.id();
@@ -64,24 +83,53 @@ public final class ArduousGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "test_arena")
     public static void itemModels(GameTestHelper helper) {
-        helper.assertTrue(ArduousFantasy.ITEM_CATALOG.size() == 810, "Unexpected item catalogue size");
+        check(helper, ArduousFantasy.ITEM_CATALOG.size() == 810, "Unexpected item catalogue size");
         for (var entry : ArduousFantasy.ITEM_CATALOG.entrySet()) {
             String id = entry.getKey();
             var stack = entry.getValue().get().getDefaultInstance();
             var expected = ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, id);
-            helper.assertTrue(expected.equals(stack.get(DataComponents.ITEM_MODEL)),
+            check(helper, expected.equals(stack.get(DataComponents.ITEM_MODEL)),
                     "Incorrect item model component for " + id);
             var name = stack.get(DataComponents.ITEM_NAME);
-            helper.assertTrue(name != null && name.getContents() instanceof TranslatableContents translated
+            check(helper, name != null && name.getContents() instanceof TranslatableContents translated
                             && translated.getKey().equals("block." + ArduousFantasy.ID + "." + id),
                     "Incorrect translated item name for " + id);
+            // Exercise the new 1.21.8 standard tooltip path (the same path used by
+            // inventory and recipe viewers), without requiring a client viewer.
+            Set<String> tooltipKeys = new HashSet<>();
+            for (var line : stack.getTooltipLines(Item.TooltipContext.EMPTY, null, TooltipFlag.NORMAL)) {
+                if (line.getContents() instanceof TranslatableContents key) {
+                    boolean first = tooltipKeys.add(key.getKey());
+                    if (key.getKey().startsWith("tooltip.arduousfantasy.") || key.getKey().startsWith("biome.arduousfantasy.")) {
+                        check(helper, first, "Duplicate Arduous tooltip for " + id + ": " + key.getKey());
+                    }
+                }
+            }
+            var source = RecipeViewerHints.forItem(id);
+            check(helper, tooltipKeys.contains("tooltip.arduousfantasy.mega_sapling")
+                            == (Catalog.megaSapling(id) != null),
+                    "Incorrect giant sapling tooltip for " + id);
+            check(helper, tooltipKeys.contains("tooltip.arduousfantasy.default_sources")
+                            == (!source.biomes().isEmpty() && !source.leafDrop()),
+                    "Incorrect default-source tooltip for " + id);
+            check(helper, tooltipKeys.contains("tooltip.arduousfantasy.leaf_sources")
+                            == (!source.biomes().isEmpty() && source.leafDrop()),
+                    "Incorrect leaf-source tooltip for " + id);
+            for (String biome : source.biomes()) {
+                check(helper, tooltipKeys.contains("biome.arduousfantasy." + biome),
+                        "Missing biome-source tooltip for " + id + ": " + biome);
+            }
+        }
+        for (var line : Items.OAK_LOG.getDefaultInstance().getTooltipLines(Item.TooltipContext.EMPTY, null, TooltipFlag.NORMAL)) {
+            if (line.getContents() instanceof TranslatableContents key) {
+                check(helper, !key.getKey().startsWith("tooltip.arduousfantasy.") && !key.getKey().startsWith("biome.arduousfantasy."),
+                        "Unrelated vanilla item got an Arduous tooltip");
+            }
         }
         helper.succeed();
     }
 
-    @GameTest(template = "test_arena")
     public static void treeRegistry(GameTestHelper helper) {
         var registry = helper.getLevel().registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
         Set<String> names = new HashSet<>();
@@ -91,23 +139,22 @@ public final class ArduousGameTests {
             for (String name : forms) {
                 names.add(name);
                 var configured = registry.get(ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, name)));
-                helper.assertTrue(configured.isPresent(), "Missing configured tree " + name);
-                helper.assertTrue(configured.orElseThrow().value().config() instanceof TreeConfiguration,
+                check(helper, configured.isPresent(), "Missing configured tree " + name);
+                check(helper, configured.orElseThrow().value().config() instanceof TreeConfiguration,
                         "Invalid tree configuration " + name);
                 TreeConfiguration tree = (TreeConfiguration) configured.orElseThrow().value().config();
-                helper.assertTrue(tree.trunkProvider.getState(RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_log")),
+                check(helper, tree.trunkProvider.getState(RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_log")),
                         "Wrong trunk species in " + name);
-                helper.assertTrue(tree.foliageProvider.getState(RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_leaves")),
+                check(helper, tree.foliageProvider.getState(RandomSource.create(1), BlockPos.ZERO).is(block(wood.id() + "_leaves")),
                         "Wrong leaf species in " + name);
-                helper.assertTrue(tree.decorators.size() == 1 && tree.decorators.getFirst() instanceof CanopySupportDecorator,
+                check(helper, tree.decorators.size() == 1 && tree.decorators.getFirst() instanceof CanopySupportDecorator,
                         "Missing canopy support in " + name);
             }
         }
-        helper.assertTrue(names.size() == 37, "Expected 37 distinct configured trees, found " + names.size());
+        check(helper, names.size() == 37, "Expected 37 distinct configured trees, found " + names.size());
         helper.succeed();
     }
 
-    @GameTest(template = "test_arena", timeoutTicks = 120)
     public static void worldPresets(GameTestHelper helper) {
         var access = helper.getLevel().registryAccess();
         var biomes = access.lookupOrThrow(Registries.BIOME);
@@ -119,16 +166,16 @@ public final class ArduousGameTests {
             registered.add(biome.key());
             var sound = biome.value().getAmbientLoop().orElseThrow().value().location();
             if (sound.getNamespace().equals("arduousambient")) {
-                helper.assertTrue(sound.getPath().equals("biome." + biome.key().location().getPath()),
+                check(helper, sound.getPath().equals("biome." + biome.key().location().getPath()),
                         "Incorrect optional biome ambience: " + sound);
                 ambientOverrides++;
             } else {
-                helper.assertTrue(sound.getNamespace().equals(ArduousFantasy.ID) && sound.getPath().startsWith("ambient."),
+                check(helper, sound.getNamespace().equals(ArduousFantasy.ID) && sound.getPath().startsWith("ambient."),
                         "Incorrect base ambience: " + sound);
             }
         }
-        helper.assertTrue(registered.size() == 40, "Wrong registered fantasy biome count: " + registered.size());
-        helper.assertTrue(ambientOverrides == 0 || ambientOverrides == 40, "Partial ambience override: " + ambientOverrides);
+        check(helper, registered.size() == 40, "Wrong registered fantasy biome count: " + registered.size());
+        check(helper, ambientOverrides == 0 || ambientOverrides == 40, "Partial ambience override: " + ambientOverrides);
         for (String name : List.of("mixed", "fantasy", "alien")) {
             ResourceKey<WorldPreset> key = ResourceKey.create(Registries.WORLD_PRESET,
                     ResourceLocation.fromNamespaceAndPath(ArduousFantasy.ID, name));
@@ -140,12 +187,12 @@ public final class ArduousGameTests {
                 possible.add(biome.unwrapKey().orElseThrow());
             }
             if (name.equals("fantasy")) {
-                helper.assertTrue(possible.equals(registered), "Fantasy preset must use all and only 40 Arduous biomes");
+                check(helper, possible.equals(registered), "Fantasy preset must use all and only 40 Arduous biomes");
             } else if (name.equals("alien")) {
-                helper.assertTrue(possible.size() == 19 && registered.containsAll(possible),
+                check(helper, possible.size() == 19 && registered.containsAll(possible),
                         "Alien preset must use exactly 19 Arduous biomes");
             } else {
-                helper.assertTrue(possible.containsAll(registered) && possible.size() > registered.size(),
+                check(helper, possible.containsAll(registered) && possible.size() > registered.size(),
                         "Mixed preset must include all Arduous biomes plus vanilla biomes");
             }
         }
@@ -177,25 +224,22 @@ public final class ArduousGameTests {
             BlockState state = helper.getBlockState(p);
             if (!state.is(block(wood + "_leaves"))) continue;
             leaves++;
-            helper.assertTrue(!state.getValue(LeavesBlock.PERSISTENT), "Generated persistent leaf at " + p);
-            helper.assertTrue(state.getValue(LeavesBlock.DISTANCE) <= 6, "Unsupported generated leaf at " + p);
+            check(helper, !state.getValue(LeavesBlock.PERSISTENT), "Generated persistent leaf at " + p);
+            check(helper, state.getValue(LeavesBlock.DISTANCE) <= 6, "Unsupported generated leaf at " + p);
         }
-        helper.assertTrue(leaves > 0, "No canopy generated for " + wood);
+        check(helper, leaves > 0, "No canopy generated for " + wood);
     }
 
-    @GameTest(template = "test_arena", timeoutTicks = 120)
     public static void singleSaplingGrowth(GameTestHelper helper) {
         grow(helper, "ivorywood", false);
         helper.succeed();
     }
 
-    @GameTest(template = "test_arena", timeoutTicks = 120)
     public static void giantSaplingGrowth(GameTestHelper helper) {
         grow(helper, "luminwood", true);
         helper.succeed();
     }
 
-    @GameTest(template = "test_arena")
     public static void naturalLeafDecay(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos log = new BlockPos(5, 2, 5);

@@ -8,19 +8,19 @@ from verify_release import verify
 
 META = """
 modLoader="javafml"
-loaderVersion="[6,)"
+loaderVersion="[9,)"
 license="All Rights Reserved"
 [[mods]]
 modId="arduousfantasy"
 version="1.0.0"
 [[dependencies.arduousfantasy]]
 modId="neoforge"
-versionRange="[21.4.161,21.5)"
+versionRange="[21.8.57,21.9)"
 type="required"
 side="BOTH"
 [[dependencies.arduousfantasy]]
 modId="minecraft"
-versionRange="[1.21.4,1.21.5)"
+versionRange="[1.21.8,1.21.9)"
 type="required"
 side="BOTH"
 """
@@ -37,9 +37,9 @@ class VerifyReleaseTests(unittest.TestCase):
         (self.root / "LICENSE").write_bytes(b"All Rights Reserved")
         (self.root / "gradle.properties").write_text(
             "mod_version=1.0.0\n"
-            "loader_version_range=[6,)\n"
-            "neoforge_version_range=[21.4.161,21.5)\n"
-            "minecraft_version_range=[1.21.4,1.21.5)\n", encoding="utf-8")
+            "loader_version_range=[9,)\n"
+            "neoforge_version_range=[21.8.57,21.9)\n"
+            "minecraft_version_range=[1.21.8,1.21.9)\n", encoding="utf-8")
         self.jar = self.root / "build/libs/arduousfantasy-1.0.0.jar"
         self.entries = {
             "LICENSE": b"All Rights Reserved",
@@ -72,6 +72,12 @@ class VerifyReleaseTests(unittest.TestCase):
 
     def test_reject_game_test_leak(self):
         self.entries["com/arduous/fantasy/ArduousGameTests.class"] = b"test"
+        self.write()
+        with self.assertRaisesRegex(ValueError, "Development-only"):
+            verify(self.root, write_checksum=False)
+
+    def test_reject_game_test_instance_leak(self):
+        self.entries["data/arduousfantasy/test_instance/wood_recipes.json"] = b"{}"
         self.write()
         with self.assertRaisesRegex(ValueError, "Development-only"):
             verify(self.root, write_checksum=False)

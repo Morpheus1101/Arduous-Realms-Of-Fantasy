@@ -44,7 +44,8 @@ def verify(root, tag=None, write_checksum=True):
         names = set(entries)
         require(len(entries) == len(names), "Duplicate JAR entries")
         wrong = [n for n in names if n.startswith("com/arduous/fantasy/ArduousGameTests") or
-                 n == "data/arduousfantasy/structure/test_arena.nbt"]
+                 n == "data/arduousfantasy/structure/test_arena.nbt" or
+                 n.startswith("data/arduousfantasy/test_instance/")]
         require(not wrong, f"Development-only tests leaked into runtime JAR: {wrong}")
         for cls in ("ArduousFantasy", "Catalog", "CanopySupportDecorator", "RecipeViewerHints"):
             require(f"com/arduous/fantasy/{cls}.class" in names, f"Missing class {cls}")

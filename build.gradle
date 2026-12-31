@@ -32,9 +32,8 @@ neoForge {
             gameTestServer {
                 type = 'gameTestServer'
                 gameDirectory = file('run-gametest')
-                systemProperty 'neoforge.gameTestServer', 'true'
-                systemProperty 'neoforge.enabledGameTestNamespaces', 'arduousfantasy'
-                programArgument '--nogui'
+                // 1.21.8 uses the vanilla registry-backed game test server.
+                programArguments.addAll('--tests', 'arduousfantasy:*', '--report', 'test-results.xml')
             }
         }
     }
@@ -60,6 +59,7 @@ tasks.named('jar', Jar) {
     from('LICENSE')
     exclude('com/arduous/fantasy/ArduousGameTests*.class')
     exclude('data/arduousfantasy/structure/test_arena.nbt')
+    exclude('data/arduousfantasy/test_instance/**')
     preserveFileTimestamps = false
     reproducibleFileOrder = true
 }

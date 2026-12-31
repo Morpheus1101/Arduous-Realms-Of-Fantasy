@@ -313,7 +313,7 @@ for i,b in enumerate(biomes):
  f[9]=['minecraft:glow_lichen']
  if k not in ('ocean','cave'):
   f[9]+=[ID+i for i in feature_order if i in (w+'_trees',w2+'_trees')] if k not in ('dry','meadow','mountain') else [ID+w+'_trees']
-  f[9]+=['minecraft:patch_grass_forest','minecraft:patch_sugar_cane','minecraft:patch_pumpkin']
+  f[9]+=['minecraft:patch_grass_forest','minecraft:patch_pumpkin','minecraft:patch_sugar_cane']
  if k=='ocean':f[9]+=['minecraft:seagrass_warm']
  # surface plants in caves need dedicated underground formations; plants have cave floor placement via a scan.
  for suffix in ('bloom','frond','sporepod','spiral'):

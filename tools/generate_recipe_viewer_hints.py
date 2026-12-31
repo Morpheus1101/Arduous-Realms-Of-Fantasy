@@ -123,7 +123,7 @@ def audit_native_recipes(registered):
         ingredients = (recipe["ingredients"] if kind == "minecraft:crafting_shapeless"
                        else [recipe["key"][c] for row in recipe["pattern"] for c in row if c != " "])
         for entry in ingredients:
-            assert isinstance(entry, str), (path, "1.21.4 expects a direct item/tag ID", entry)
+            assert isinstance(entry, str), (path, "1.21.8 expects a direct item/tag ID", entry)
             assert not entry.startswith(NS) or entry[len(NS):] in registered, (path, entry)
         if len(ingredients) == 1 and not ingredients[0].startswith("#"):
             item = ingredients[0]
