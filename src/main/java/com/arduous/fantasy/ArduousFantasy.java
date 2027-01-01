@@ -61,6 +61,8 @@ public final class ArduousFantasy {
                 })
                 .build());
         FantasyBoats.register(bus);
+        NeoForge.EVENT_BUS.addListener(FantasyGrazingGoal::onJoin);
+        bus.addListener(NativeFireCompatibility::setup);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         FEATURES.register(bus);
@@ -134,10 +136,13 @@ public final class ArduousFantasy {
     }
     private static void terrain(String biome) {
         terrainSlabs(biome);
-        block(biome+"_dirt", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.DIRT)
+        block(biome+"_dirt", p -> new FantasyDirtBlock(biome+"_dirt", p), BlockBehaviour.Properties.of().mapColor(MapColor.DIRT)
                 .strength(0.5f).sound(SoundType.GRAVEL));
         block(biome+"_grass_block", p -> new FantasyGrassBlock(biome+"_dirt", p),
                 BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.6f).sound(SoundType.GRASS).randomTicks());
+        block(biome+"_farmland", p -> new FantasyFarmlandBlock(biome+"_dirt", p),
+                BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.6f).sound(SoundType.GRAVEL).randomTicks().isSuffocating((state, level, pos) -> true).isViewBlocking((state, level, pos) -> true));
+        block(biome+"_dirt_path", p -> new FantasyPathBlock(biome+"_dirt", p), BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.65f).sound(SoundType.GRAVEL).isSuffocating((state,level,pos)->true));
     }
 
     private static void stone(Catalog.Stone s) {

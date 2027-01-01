@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "arduousfantasy:block/primordial_expanse_dirt",
+    "top": "arduousfantasy:block/primordial_expanse_farmland"
+  }
+}
