@@ -12,5 +12,12 @@
   "result": {
     "id": "arduousfantasy:whisperwood_fence",
     "count": 3
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "fence",
+      "item": "arduousfantasy:whisperwood_fence"
+    }
+  ]
 }
