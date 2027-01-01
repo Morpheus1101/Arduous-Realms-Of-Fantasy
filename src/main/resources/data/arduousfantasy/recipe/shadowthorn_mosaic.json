@@ -11,5 +11,12 @@
   "result": {
     "id": "arduousfantasy:shadowthorn_mosaic",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "mosaic",
+      "item": "arduousfantasy:shadowthorn_mosaic"
+    }
+  ]
 }

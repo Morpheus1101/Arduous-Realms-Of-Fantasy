@@ -43,7 +43,7 @@ def verify(root, tag=None, write_checksum=True):
         entries = archive.namelist()
         names = set(entries)
         require(len(entries) == len(names), "Duplicate JAR entries")
-        wrong = [n for n in names if n.startswith(("com/arduous/fantasy/ArduousGameTests", "com/arduous/fantasy/PlankRecipeTests", "com/arduous/fantasy/TerrainTests")) or
+        wrong = [n for n in names if n.startswith(("com/arduous/fantasy/ArduousGameTests", "com/arduous/fantasy/PlankRecipeTests", "com/arduous/fantasy/TerrainTests", "com/arduous/fantasy/FurnitureConfigTests")) or
                  n.startswith("com/arduous/fantasy/PlankRecipeTests") or
                  n == "data/arduousfantasy/structure/test_arena.nbt" or
                  n.startswith("data/arduousfantasy/test_instance/")]

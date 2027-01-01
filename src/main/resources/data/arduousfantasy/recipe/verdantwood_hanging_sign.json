@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "C": "minecraft:chain",
+    "L": "arduousfantasy:stripped_verdantwood_log"
+  },
+  "result": {
+    "id": "arduousfantasy:verdantwood_hanging_sign",
+    "count": 6
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "hanging_sign",
+      "item": "arduousfantasy:verdantwood_hanging_sign"
+    }
+  ]
+}
