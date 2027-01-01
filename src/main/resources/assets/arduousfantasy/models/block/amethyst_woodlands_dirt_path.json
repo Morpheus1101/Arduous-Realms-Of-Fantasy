@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "arduousfantasy:block/amethyst_woodlands_dirt",
+    "top": "arduousfantasy:block/amethyst_woodlands_dirt_path"
+  }
+}
