@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "arduousfantasy:block/azurewood_hanging_sign",
+    "particle": "arduousfantasy:block/azurewood_planks"
+  }
+}

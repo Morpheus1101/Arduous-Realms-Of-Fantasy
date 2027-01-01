@@ -12,5 +12,12 @@
   "result": {
     "id": "arduousfantasy:obsidianwood_fence_gate",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "fence_gate",
+      "item": "arduousfantasy:obsidianwood_fence_gate"
+    }
+  ]
 }

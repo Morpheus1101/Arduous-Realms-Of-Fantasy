@@ -10,5 +10,12 @@
   "result": {
     "id": "arduousfantasy:twilightwood_pressure_plate",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "pressure_plate",
+      "item": "arduousfantasy:twilightwood_pressure_plate"
+    }
+  ]
 }

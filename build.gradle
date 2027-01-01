@@ -58,6 +58,7 @@ tasks.named('jar', Jar) {
     exclude('com/arduous/fantasy/ArduousGameTests*.class')
     exclude('com/arduous/fantasy/PlankRecipeTests*.class')
     exclude('com/arduous/fantasy/TerrainTests*.class')
+    exclude('com/arduous/fantasy/FurnitureConfigTests*.class')
     exclude('data/arduousfantasy/structure/test_arena.nbt')
     exclude('data/arduousfantasy/test_instance/**')
     preserveFileTimestamps = false

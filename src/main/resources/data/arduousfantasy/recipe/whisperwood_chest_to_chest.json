@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "arduousfantasy:whisperwood_chest"
+  ],
+  "result": {
+    "id": "minecraft:chest",
+    "count": 1
+  }
+}

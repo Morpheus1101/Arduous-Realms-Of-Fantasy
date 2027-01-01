@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:prismwood_planks"
+  },
+  "result": {
+    "id": "arduousfantasy:prismwood_chest",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "chest",
+      "item": "arduousfantasy:prismwood_chest"
+    }
+  ]
+}

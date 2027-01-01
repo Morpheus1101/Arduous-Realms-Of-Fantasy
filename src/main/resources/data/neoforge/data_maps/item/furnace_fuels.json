@@ -3,10 +3,22 @@
     "arduousfantasy:arcanewood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:arcanewood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:arcanewood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:arcanewood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:astralwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:astralwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:astralwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:astralwood_mosaic": {
@@ -15,10 +27,22 @@
     "arduousfantasy:azurewood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:azurewood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:azurewood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:azurewood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:bloodroot_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:bloodroot_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:bloodroot_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:bloodroot_mosaic": {
@@ -27,10 +51,22 @@
     "arduousfantasy:cloudwood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:cloudwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:cloudwood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:cloudwood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:crystalwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:crystalwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:crystalwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:crystalwood_mosaic": {
@@ -39,10 +75,22 @@
     "arduousfantasy:dreamwood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:dreamwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:dreamwood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:dreamwood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:emberwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:emberwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:emberwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:emberwood_mosaic": {
@@ -51,10 +99,22 @@
     "arduousfantasy:emeraldwood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:emeraldwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:emeraldwood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:emeraldwood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:frostwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:frostwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:frostwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:frostwood_mosaic": {
@@ -63,10 +123,22 @@
     "arduousfantasy:fungalwood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:fungalwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:fungalwood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:fungalwood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:glasswood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:glasswood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:glasswood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:glasswood_mosaic": {
@@ -75,10 +147,22 @@
     "arduousfantasy:ivorywood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:ivorywood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:ivorywood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:ivorywood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:luminwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:luminwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:luminwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:luminwood_mosaic": {
@@ -87,10 +171,22 @@
     "arduousfantasy:mirewood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:mirewood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:mirewood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:mirewood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:moonwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:moonwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:moonwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:moonwood_mosaic": {
@@ -99,10 +195,22 @@
     "arduousfantasy:oasiswood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:oasiswood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:oasiswood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:oasiswood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:obsidianwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:obsidianwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:obsidianwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:obsidianwood_mosaic": {
@@ -111,10 +219,22 @@
     "arduousfantasy:opalwood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:opalwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:opalwood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:opalwood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:phantomwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:phantomwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:phantomwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:phantomwood_mosaic": {
@@ -123,10 +243,22 @@
     "arduousfantasy:prismwood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:prismwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:prismwood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:prismwood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:sapphirewood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:sapphirewood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:sapphirewood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:sapphirewood_mosaic": {
@@ -135,10 +267,22 @@
     "arduousfantasy:shadowthorn_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:shadowthorn_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:shadowthorn_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:shadowthorn_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:spiritwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:spiritwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:spiritwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:spiritwood_mosaic": {
@@ -147,10 +291,22 @@
     "arduousfantasy:stormwood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:stormwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:stormwood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:stormwood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:sunwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:sunwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:sunwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:sunwood_mosaic": {
@@ -159,10 +315,22 @@
     "arduousfantasy:titanwood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:titanwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:titanwood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:titanwood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:twilightwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:twilightwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:twilightwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:twilightwood_mosaic": {
@@ -171,10 +339,22 @@
     "arduousfantasy:verdantwood_carved": {
       "burn_time": 300
     },
+    "arduousfantasy:verdantwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:verdantwood_ladder": {
+      "burn_time": 300
+    },
     "arduousfantasy:verdantwood_mosaic": {
       "burn_time": 300
     },
     "arduousfantasy:whisperwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:whisperwood_chest": {
+      "burn_time": 300
+    },
+    "arduousfantasy:whisperwood_ladder": {
       "burn_time": 300
     },
     "arduousfantasy:whisperwood_mosaic": {
