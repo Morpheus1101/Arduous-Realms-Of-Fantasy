@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "arduousfantasy:block/ivory_highlands_dirt",
+    "bottom": "arduousfantasy:block/ivory_highlands_dirt",
+    "side": "arduousfantasy:block/ivory_highlands_dirt"
+  }
+}

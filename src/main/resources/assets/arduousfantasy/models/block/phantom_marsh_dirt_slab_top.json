@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/phantom_marsh_dirt",
+    "bottom": "arduousfantasy:block/phantom_marsh_dirt",
+    "side": "arduousfantasy:block/phantom_marsh_dirt"
+  }
+}

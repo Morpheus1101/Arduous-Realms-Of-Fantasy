@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:cloudwood_isles_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:cloudwood_isles_dirt_slab",
+    "count": 6
+  }
+}

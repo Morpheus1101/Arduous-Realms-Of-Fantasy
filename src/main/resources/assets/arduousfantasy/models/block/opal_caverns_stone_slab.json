@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "arduousfantasy:block/opal_caverns_stone",
+    "bottom": "arduousfantasy:block/opal_caverns_stone",
+    "side": "arduousfantasy:block/opal_caverns_stone"
+  }
+}

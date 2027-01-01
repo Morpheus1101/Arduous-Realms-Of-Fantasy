@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "arduousfantasy:block/sapphire_coast_stone",
+    "bottom": "arduousfantasy:block/sapphire_coast_stone",
+    "side": "arduousfantasy:block/sapphire_coast_stone"
+  }
+}

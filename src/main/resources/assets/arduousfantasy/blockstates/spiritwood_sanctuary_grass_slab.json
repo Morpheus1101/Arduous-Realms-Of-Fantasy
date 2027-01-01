@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/spiritwood_sanctuary_grass_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/spiritwood_sanctuary_grass_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/spiritwood_sanctuary_grass_block"
+    }
+  }
+}
