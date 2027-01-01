@@ -53,9 +53,11 @@ tasks.named('processResources', ProcessResources) {
     }
 }
 tasks.named('jar', Jar) {
+    archiveFileName = "arduousfantasy-${project.version}-${providers.gradleProperty('minecraft_version').get()}.jar"
     from('LICENSE')
     exclude('com/arduous/fantasy/ArduousGameTests*.class')
     exclude('com/arduous/fantasy/PlankRecipeTests*.class')
+    exclude('com/arduous/fantasy/TerrainTests*.class')
     exclude('data/arduousfantasy/structure/test_arena.nbt')
     exclude('data/arduousfantasy/test_instance/**')
     preserveFileTimestamps = false

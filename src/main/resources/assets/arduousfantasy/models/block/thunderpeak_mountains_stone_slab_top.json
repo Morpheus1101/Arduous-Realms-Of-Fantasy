@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/thunderpeak_mountains_stone",
+    "bottom": "arduousfantasy:block/thunderpeak_mountains_stone",
+    "side": "arduousfantasy:block/thunderpeak_mountains_stone"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/rainbow_canopy_stone",
+    "bottom": "arduousfantasy:block/rainbow_canopy_stone",
+    "side": "arduousfantasy:block/rainbow_canopy_stone"
+  }
+}

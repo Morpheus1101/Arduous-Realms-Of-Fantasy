@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/emberfall_badlands_stone",
+    "bottom": "arduousfantasy:block/emberfall_badlands_stone",
+    "side": "arduousfantasy:block/emberfall_badlands_stone"
+  }
+}

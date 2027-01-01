@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:amethyst_woodlands_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:amethyst_woodlands_stone_slab",
+    "count": 6
+  }
+}

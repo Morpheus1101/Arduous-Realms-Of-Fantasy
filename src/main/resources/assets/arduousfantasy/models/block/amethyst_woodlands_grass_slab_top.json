@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/amethyst_woodlands_grass_block_top",
+    "bottom": "arduousfantasy:block/amethyst_woodlands_dirt",
+    "side": "arduousfantasy:block/amethyst_woodlands_grass_slab_side"
+  }
+}

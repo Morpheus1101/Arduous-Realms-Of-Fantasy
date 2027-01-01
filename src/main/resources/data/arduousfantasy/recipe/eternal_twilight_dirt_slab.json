@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:eternal_twilight_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:eternal_twilight_dirt_slab",
+    "count": 6
+  }
+}

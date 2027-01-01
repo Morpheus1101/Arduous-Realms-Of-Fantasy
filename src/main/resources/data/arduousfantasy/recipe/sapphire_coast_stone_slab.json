@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:sapphire_coast_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:sapphire_coast_stone_slab",
+    "count": 6
+  }
+}

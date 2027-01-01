@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/enchanted_oasis_stone_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/enchanted_oasis_stone_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/enchanted_oasis_stone"
+    }
+  }
+}

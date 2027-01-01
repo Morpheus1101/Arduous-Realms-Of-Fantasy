@@ -36,11 +36,11 @@ class VerifyReleaseTests(unittest.TestCase):
         (self.root / "src/main/resources/assets/test.txt").write_bytes(b"art")
         (self.root / "LICENSE").write_bytes(b"All Rights Reserved")
         (self.root / "gradle.properties").write_text(
-            "mod_version=1.0.0\n"
+            "mod_version=1.0.0\nminecraft_version=26.1.2\n"
             "loader_version_range=[11,)\n"
             "neoforge_version_range=[26.1.2.130,26.1.3)\n"
             "minecraft_version_range=[26.1.2,26.1.3)\n", encoding="utf-8")
-        self.jar = self.root / "build/libs/arduousfantasy-1.0.0.jar"
+        self.jar = self.root / "build/libs/arduousfantasy-1.0.0-26.1.2.jar"
         self.entries = {
             "LICENSE": b"All Rights Reserved",
             "META-INF/neoforge.mods.toml": META.encode(),
