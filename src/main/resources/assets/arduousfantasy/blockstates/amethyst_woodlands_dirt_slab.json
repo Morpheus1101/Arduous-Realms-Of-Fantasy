@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/amethyst_woodlands_dirt_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/amethyst_woodlands_dirt_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/amethyst_woodlands_dirt"
+    }
+  }
+}

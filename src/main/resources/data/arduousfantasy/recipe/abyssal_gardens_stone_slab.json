@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:abyssal_gardens_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:abyssal_gardens_stone_slab",
+    "count": 6
+  }
+}

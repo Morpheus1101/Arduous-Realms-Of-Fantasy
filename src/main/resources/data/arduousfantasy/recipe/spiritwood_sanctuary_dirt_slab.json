@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:spiritwood_sanctuary_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:spiritwood_sanctuary_dirt_slab",
+    "count": 6
+  }
+}

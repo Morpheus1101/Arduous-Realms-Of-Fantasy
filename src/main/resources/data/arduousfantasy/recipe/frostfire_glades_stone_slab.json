@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:frostfire_glades_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:frostfire_glades_stone_slab",
+    "count": 6
+  }
+}

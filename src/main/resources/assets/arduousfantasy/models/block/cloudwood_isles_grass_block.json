@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "arduousfantasy:block/cloudwood_isles_grass_block_top",
+    "side": "arduousfantasy:block/cloudwood_isles_grass_block_side",
+    "bottom": "arduousfantasy:block/cloudwood_isles_dirt"
+  }
+}

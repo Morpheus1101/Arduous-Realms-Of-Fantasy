@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:enchanted_oasis_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:enchanted_oasis_dirt_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:forgotten_grove_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:forgotten_grove_dirt_slab",
+    "count": 6
+  }
+}

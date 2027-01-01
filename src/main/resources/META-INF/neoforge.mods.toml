@@ -19,3 +19,17 @@ type="required"
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.arduousfantasy]]
+modId="skysgrassslabs"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.arduousfantasy]]
+modId="skysterrainsmoother"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
