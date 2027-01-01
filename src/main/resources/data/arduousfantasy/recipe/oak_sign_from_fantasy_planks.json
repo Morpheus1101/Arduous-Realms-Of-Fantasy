@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wooden_sign",
+  "pattern": [
+    "PPP",
+    "PPP",
+    " S "
+  ],
+  "key": {
+    "P": "#arduousfantasy:planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "minecraft:oak_sign",
+    "count": 3
+  }
+}

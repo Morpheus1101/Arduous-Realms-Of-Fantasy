@@ -1,5 +1,5 @@
 # Arduous: Realms of Fantasy
-**v1.0.0-mc26.1.2-beta.1 | Minecraft 26.1.2 | NeoForge 26.1.2.130 | Java 25**
+**v1.0.0-mc26.1.2-beta.2 | Minecraft 26.1.2 | NeoForge 26.1.2.130 | Java 25**
 
 This compatibility port preserves all existing registry IDs and game content, using the Minecraft 26.1.2 environment-attribute and tree-configuration formats. The vanilla noise template and Arduous surface rules are unchanged from 1.21.10; terrain and feature placement may still differ between Minecraft versions. Use a new test world before upgrading any existing saves.
 
@@ -7,7 +7,7 @@ An original world-generation expansion for Minecraft. Explore magical, alien, aq
 
 ## Install the 26.1.2 compatibility beta
 1. Create a Minecraft **26.1.2** instance with **NeoForge 26.1.2.130** (Java 25).
-2. Place the compiled `arduousfantasy-1.0.0-mc26.1.2-beta.1.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
+2. Place the compiled `arduousfantasy-1.0.0-mc26.1.2-beta.2.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
 3. Install the same JAR on every multiplayer client and the server.
 4. Create a **new** world. In the world creation screen choose a world type starting with **Arduous**.
    - **Mixed World:** fantasy ecosystems plus selected vanilla biomes.
@@ -32,7 +32,7 @@ Windows:
 ```bat
 gradlew.bat build
 ```
-Output: `build/libs/arduousfantasy-1.0.0-mc26.1.2-beta.1.jar`.
+Output: `build/libs/arduousfantasy-1.0.0-mc26.1.2-beta.2.jar`.
 For development use `./gradlew runClient` or `./gradlew runServer`. A first server launch requires acceptance of Minecraft's EULA in the server working directory.
 
 ## What is included
@@ -109,3 +109,8 @@ Arduous: Realms of Fantasy is proprietary software — **All Rights Reserved**.
 See the [LICENSE](LICENSE) for allowed gameplay, configuration and modpack
 dependency use, redistribution restrictions, and third-party license
 exceptions. Availability of source code does not make the Mod open source.
+
+## Boat and plank compatibility update
+
+All 30 fantasy woods now have native boats and 27-slot chest boats. Craft a boat with five matching planks, then combine it with a chest. Generic vanilla plank recipes continue to use Minecraft tags, including wooden tools and shields. Six fantasy planks and a stick craft three vanilla oak signs (no fantasy-coloured sign block has been added). Bamboo rafts remain bamboo-specific.
+Carved wood retains its four-plank cost and four-block yield, with a staggered two-row pattern so it no longer competes with the vanilla crafting table.
