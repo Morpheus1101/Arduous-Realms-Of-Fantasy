@@ -72,7 +72,7 @@ final class PlankRecipeTests {
                 Item slab = ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_slab").get();
                 CraftingInput input = grid(width, height, slots, plank, slab);
                 verify(helper, recipe.matches(input, level), "Native ingredient rejected "+wood.id()+" in "+holder.id());
-                actual(helper, input, baseline.getItem(), baseline.getCount(), holder.id()+" / "+wood.id());
+                actual(helper, input, baseline.is(Items.CHEST) && WoodCraftingConfig.enabled("chest","arduousfantasy:"+wood.id()+"_chest") ? ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_chest").get() : baseline.getItem(), baseline.getCount(), holder.id()+" / "+wood.id());
                 substitutions++;
             }
         }
@@ -90,7 +90,24 @@ final class PlankRecipeTests {
             actual(helper, CraftingInput.of(2,1,List.of(new ItemStack(boat),new ItemStack(Items.CHEST))), chestBoat,1,wood.id()+" chest boat");
             actual(helper, CraftingInput.of(3,2,List.of(p.copy(),p.copy(),ItemStack.EMPTY,ItemStack.EMPTY,p.copy(),p.copy())),
                     ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_carved").get(),4,wood.id()+" carved wood");
-            actual(helper, CraftingInput.of(3,3,List.of(p.copy(),p.copy(),p.copy(),p.copy(),p.copy(),p.copy(),ItemStack.EMPTY,new ItemStack(Items.STICK),ItemStack.EMPTY)), Items.OAK_SIGN,3,wood.id()+" sign");
+            actual(helper, CraftingInput.of(3,3,List.of(p.copy(),p.copy(),p.copy(),p.copy(),p.copy(),p.copy(),ItemStack.EMPTY,new ItemStack(Items.STICK),ItemStack.EMPTY)), ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_sign").get(),3,wood.id()+" sign");
+            ItemStack stripped = new ItemStack(ArduousFantasy.ITEM_CATALOG.get("stripped_"+wood.id()+"_log").get());
+            ItemStack chain = new ItemStack(Items.IRON_CHAIN);
+            ItemStack stick = new ItemStack(Items.STICK);
+            actual(helper, CraftingInput.of(3,3,List.of(chain.copy(),ItemStack.EMPTY,chain.copy(),stripped.copy(),stripped.copy(),stripped.copy(),stripped.copy(),stripped.copy(),stripped.copy())),ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_hanging_sign").get(),6,wood.id()+" hanging sign");
+            actual(helper, CraftingInput.of(3,3,List.of(p.copy(),ItemStack.EMPTY,p.copy(),stick.copy(),stick.copy(),stick.copy(),p.copy(),ItemStack.EMPTY,p.copy())),ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_ladder").get(),3,wood.id()+" ladder");
+            actual(helper, CraftingInput.of(3,3,List.of(p.copy(),p.copy(),p.copy(),p.copy(),ItemStack.EMPTY,p.copy(),p.copy(),p.copy(),p.copy())),ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_chest").get(),1,wood.id()+" chest");
+            actual(helper, CraftingInput.of(1,1,List.of(new ItemStack(ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_chest").get()))),Items.CHEST,1,wood.id()+" vanilla chest conversion");
+            var signBlock = ArduousFantasy.CATALOG.get(wood.id()+"_sign").get();
+            var hangingBlock = ArduousFantasy.CATALOG.get(wood.id()+"_hanging_sign").get();
+            var chestBlock = (FantasyFurniture.FantasyChestBlock)ArduousFantasy.CATALOG.get(wood.id()+"_chest").get();
+            var pos = net.minecraft.core.BlockPos.ZERO;
+            verify(helper, ((net.minecraft.world.level.block.EntityBlock)signBlock).newBlockEntity(pos,signBlock.defaultBlockState()).getType().isValid(signBlock.defaultBlockState()),"Sign block entity validity "+wood.id());
+            verify(helper, ((net.minecraft.world.level.block.EntityBlock)hangingBlock).newBlockEntity(pos,hangingBlock.defaultBlockState()).getType().isValid(hangingBlock.defaultBlockState()),"Hanging sign block entity validity "+wood.id());
+            var container = (FantasyFurniture.FantasyChestEntity)chestBlock.newBlockEntity(pos,chestBlock.defaultBlockState());
+            container.setItem(0,new ItemStack(Items.DIAMOND,3));
+            verify(helper, container.getContainerSize()==27 && container.getItem(0).getCount()==3 && container.getType().isValid(chestBlock.defaultBlockState()),"Chest container "+wood.id());
+
             for (String id : List.of(wood.id()+"_boat", wood.id()+"_chest_boat")) {
                 var entity = FantasyBoats.TYPES.get(id).get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                 verify(helper, entity != null && entity.getPickResult().is(FantasyBoats.ITEMS.get(id).get()), "Incorrect entity or pick item "+id);
@@ -98,6 +115,6 @@ final class PlankRecipeTests {
                     verify(helper, entity instanceof net.minecraft.world.entity.vehicle.ChestBoat chest && chest.getContainerSize() == 27, "Incorrect chest boat inventory "+id);
             }
         }
-        System.out.println("[Arduous plank audit] "+genericRecipes+" native recipes; "+substitutions+" fantasy-plank substitutions; 120 boat/carved/sign recipes verified.");
+        System.out.println("[Arduous plank audit] "+genericRecipes+" native recipes; "+substitutions+" fantasy-plank substitutions; 240 boat/carved/furniture recipes verified.");
     }
 }

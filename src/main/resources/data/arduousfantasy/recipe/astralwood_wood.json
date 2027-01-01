@@ -11,5 +11,12 @@
   "result": {
     "id": "arduousfantasy:astralwood_wood",
     "count": 3
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "wood",
+      "item": "arduousfantasy:astralwood_wood"
+    }
+  ]
 }

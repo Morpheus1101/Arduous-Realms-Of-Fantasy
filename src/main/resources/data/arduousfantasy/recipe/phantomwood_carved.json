@@ -11,5 +11,12 @@
   "result": {
     "id": "arduousfantasy:phantomwood_carved",
     "count": 4
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "carved",
+      "item": "arduousfantasy:phantomwood_carved"
+    }
+  ]
 }

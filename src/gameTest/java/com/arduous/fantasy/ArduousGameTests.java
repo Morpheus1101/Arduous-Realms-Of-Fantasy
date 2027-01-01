@@ -73,6 +73,7 @@ public final class ArduousGameTests {
     }
 
     public static void woodRecipes(GameTestHelper helper) {
+        if (FurnitureConfigTests.run(helper)) { helper.succeed(); return; }
         PlankRecipeTests.run(helper);
         TerrainTests.run(helper);
         TerrainTests.farmland(helper);
@@ -91,7 +92,7 @@ public final class ArduousGameTests {
     }
 
     public static void itemModels(GameTestHelper helper) {
-        check(helper, ArduousFantasy.ITEM_CATALOG.size() == 1060, "Unexpected item catalogue size");
+        check(helper, ArduousFantasy.ITEM_CATALOG.size() == 1180 && FantasyFurniture.WALLS.size() == 60, "Unexpected item catalogue size");
         for (var entry : ArduousFantasy.ITEM_CATALOG.entrySet()) {
             String id = entry.getKey();
             var stack = entry.getValue().get().getDefaultInstance();

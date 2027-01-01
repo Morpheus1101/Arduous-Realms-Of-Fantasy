@@ -7,5 +7,12 @@
   "result": {
     "id": "arduousfantasy:spiritwood_button",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "button",
+      "item": "arduousfantasy:spiritwood_button"
+    }
+  ]
 }

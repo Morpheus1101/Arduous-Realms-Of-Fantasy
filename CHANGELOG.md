@@ -1,3 +1,11 @@
+## 1.1.3 — Stable Full Release
+
+- Added wood-specific standing/wall signs, hanging signs, coloured storage chests and ladders for all 30 timber families.
+- Added master, category, and exact-item crafting switches, with Creative and existing world blocks preserved.
+- Boats, chest boats, slabs, stairs and planks are excluded from all crafting switches.
+- Matching chests take precedence over vanilla chests; retain mixed-plank fallback and vanilla-chest conversion.
+- Added native furnace fuel behavior, single/double chest automation capabilities, recipe conditions and furniture regression checks.
+
 ## 1.1.2 — Stable Full Release
 
 - Redesigned all 30 wooden doors and 30 matching trapdoors in six original architectural styles, retaining their existing wood palettes.

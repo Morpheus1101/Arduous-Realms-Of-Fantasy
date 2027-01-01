@@ -5,7 +5,7 @@ from collections import defaultdict
 import json,re,sys
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1];R=ROOT/'src/main/resources';A=R/'assets/arduousfantasy';D=R/'data/arduousfantasy'
-catalog=json.loads((ROOT/'docs/catalog.json').read_text());blocks=set(catalog['registered_blocks']);boat_items=set(catalog['registered_boat_items']);all_items=blocks|boat_items;errors=[];checks=0
+catalog=json.loads((ROOT/'docs/catalog.json').read_text());blocks=set(catalog['registered_blocks']);boat_items=set(catalog['registered_boat_items']);walls=set(catalog["registered_wall_blocks"]);all_items=(blocks-walls)|boat_items;errors=[];checks=0
 def require(cond,msg):
  global checks
  checks+=1
@@ -28,12 +28,15 @@ for item in sorted(boat_items):
  require('item.arduousfantasy.'+item in lang,'Missing boat language '+item)
  require((A/'models/item'/f'{item}.json').is_file(),'Missing boat model '+item)
  require((A/'textures/item'/f'{item}.png').is_file(),'Missing boat icon '+item)
-for b in sorted(blocks):
+for b in sorted(blocks-walls):
  for p in [A/'blockstates'/f'{b}.json',A/'models/item'/f'{b}.json',A/'items'/f'{b}.json',D/'loot_table/blocks'/f'{b}.json']:
   require(has(p),'Missing '+str(p.relative_to(R)))
  require('block.arduousfantasy.'+b in lang,'Missing lang '+b)
  require(docs.get(A/'items'/f'{b}.json')=={'model':{'type':'minecraft:model','model':'arduousfantasy:item/'+b}},f'{b}: invalid 1.21.10 item definition')
 require({p.stem for p in docs if p.parent==A/'items'}==all_items,'Item definition registry coverage mismatch')
+for b in sorted(walls):
+ require(has(A/'blockstates'/f'{b}.json') and has(D/'loot_table/blocks'/f'{b}.json'),'Missing wall sign resources '+b)
+ require('block.arduousfantasy.'+b in lang,'Missing wall sign lang '+b)
 for p,v in docs.items():
  for k,x in walk(v):
   if not modname(x):continue
@@ -158,7 +161,7 @@ for name,p in overrides.items():
  require(sound=={'sound_id':'arduousambient:biome.'+name},f'{name}: wrong ambience sound event')
  require('biome.'+name in sounds and (rp/'assets/arduousambient/sounds/biome'/f'{name}.ogg').is_file(),
          f'{name}: missing ambience resource')
-require(len(blocks)==1060,'Unexpected registered block total')
+require(len(blocks)==1240 and len(walls)==60,'Unexpected registered block total')
 print(f'{len(docs):,} JSON resources; {checks:,} integrity assertions; {len(errors)} errors.')
 if errors:print('\n'.join(errors[:100]));sys.exit(1)
 print('PASS: asset references, block loot, biome features, world presets, textures, custom feature graph.')
