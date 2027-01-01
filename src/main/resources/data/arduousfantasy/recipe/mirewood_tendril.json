@@ -12,5 +12,12 @@
   "result": {
     "id": "arduousfantasy:mirewood_tendril",
     "count": 4
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "tendril",
+      "item": "arduousfantasy:mirewood_tendril"
+    }
+  ]
 }

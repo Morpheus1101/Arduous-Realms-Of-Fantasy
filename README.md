@@ -1,5 +1,5 @@
 # Arduous: Realms of Fantasy
-**v1.1.2 Stable Full Release | Minecraft 26.1.2 | NeoForge 26.1.2.130 | Java 25**
+**v1.1.3 Stable Full Release | Minecraft 26.1.2 | NeoForge 26.1.2.130 | Java 25**
 
 The 1.1.0 terrain update for Minecraft 26.1.2 preserves existing registry IDs and content. It introduces 35 grass/soil pairs, 110 native terrain slabs and optional Sky terrain mappings. Manual client gameplay and rendering checks remain necessary before public release. Use a new world or new chunks to see the changes.
 
@@ -7,7 +7,7 @@ An original world-generation expansion for Minecraft. Explore magical, alien, aq
 
 ## Install the stable release
 1. Create a Minecraft **26.1.2** instance with **NeoForge 26.1.2.130** (Java 25).
-2. Place the compiled `arduousfantasy-1.1.2-26.1.2.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
+2. Place the compiled `arduousfantasy-1.1.3-26.1.2.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
 3. Install the same JAR on every multiplayer client and the server.
 4. Create a **new** world. In the world creation screen choose a world type starting with **Arduous**.
    - **Mixed World:** fantasy ecosystems plus selected vanilla biomes.
@@ -32,7 +32,7 @@ Windows:
 ```bat
 gradlew.bat build
 ```
-Output: `build/libs/arduousfantasy-1.1.2-26.1.2.jar`.
+Output: `build/libs/arduousfantasy-1.1.3-26.1.2.jar`.
 For development use `./gradlew runClient` or `./gradlew runServer`. A first server launch requires acceptance of Minecraft's EULA in the server working directory.
 
 ## What is included
@@ -136,3 +136,9 @@ Native animal-spawn tags allow existing biome spawn lists to use the custom gras
 ## 1.1.2 — Door and trapdoor redesign
 
 All 30 wood families now use original, palette-matched joinery in six styles: panelled, gothic, lattice, diamond, fortified and doublelight. Door upper/lower textures form a continuous full-height door with a single latch, matching hinges and defined wooden panels. Trapdoors have their own hatch artwork and pull rings; doors use dedicated full-height inventory sprites. Native block and item IDs, state properties, model parents, recipes, drops, placement and world compatibility are unchanged. Corrected open-door hinge rotations and upper-mounted open trapdoor rotations so their rendered geometry corresponds to the native block shapes. Wooden frames are solid with true cutout apertures on the windowed variants. Regenerate just these resources with `python tools/generate_joinery.py`; the full generator also invokes the joinery renderer. Run `python tools/test_joinery.py` to validate texture dimensions, deterministic artwork and native model bindings.
+
+
+## Wood furnishings and recipe configuration
+All 30 timber families have standing and wall signs, hanging signs, chests, and ladders. Signs are editable, chests use native 27-slot inventories, and ladders use native climbing. Matching planks produce matching chests; mixed planks still produce vanilla chests. Convert a coloured chest to a vanilla chest in a crafting grid for recipes requiring an exact vanilla chest. Boats, chest boats, slabs, stairs and planks remain outside the crafting configuration.
+
+Configure `config/arduousfantasy-woodcrafting.toml` after a first launch. Set `woodCrafting.enabled = false` to disable all configurable crafting recipes, or individual category keys (e.g. `door = false`). `disabledVariants` accepts exact item IDs such as `"arduousfantasy:luminwood_door"`. Defaults are enabled. Restart after editing. This removes recipes only; every item remains registered and in Creative, and existing placed blocks and inventory items remain functional.
