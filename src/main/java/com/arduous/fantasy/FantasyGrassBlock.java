@@ -2,16 +2,19 @@ package com.arduous.fantasy;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Palette-specific grass spreads only onto its matching soil, never vanilla dirt. */
-final class FantasyGrassBlock extends Block {
+final class FantasyGrassBlock extends FantasyDirtBlock implements BonemealableBlock {
     private final String soilId;
 
     FantasyGrassBlock(String soilId, Properties properties) {
-        super(properties);
+        super(soilId, properties);
         this.soilId = soilId;
     }
 
@@ -36,4 +39,32 @@ final class FantasyGrassBlock extends Block {
             }
         }
     }
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        return level.isEmptyBlock(pos.above());
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+        return true;
+    }
+
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+        String biome = soilId.substring(0, soilId.length() - "_dirt".length());
+        String[] plants = {"_bloom", "_frond", "_sporepod", "_spiral"};
+        // Fertilise only the matching grass: do not replace other biomes, crops or existing plants.
+        for (int i = 0; i < 17; i++) {
+            BlockPos ground = i == 0 ? pos : pos.offset(random.nextInt(7)-3, 0, random.nextInt(7)-3);
+            BlockPos target = ground.above();
+            if (!level.getBlockState(ground).is(this) || !level.isEmptyBlock(target)) continue;
+            BlockState plant = ArduousFantasy.CATALOG.get(biome + plants[random.nextInt(plants.length)]).get().defaultBlockState();
+            if (plant.canSurvive(level, target)) level.setBlockAndUpdate(target, plant);
+        }
+    }
+
+    BlockState grazedState() {
+        return ArduousFantasy.CATALOG.get(soilId).get().defaultBlockState();
+    }
+
 }

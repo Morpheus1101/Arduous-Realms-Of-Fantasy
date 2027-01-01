@@ -37,6 +37,9 @@ jobs:
           python tools/generate_recipe_viewer_hints.py --check
           python tools/test_canopy_support.py
           python tools/test_surface_rules.py
+          python tools/test_farmland.py
+          python tools/test_mechanics.py
+          python tools/test_joinery.py
           python tools/test_verify_release.py
       - name: Build the production mod
         run: |

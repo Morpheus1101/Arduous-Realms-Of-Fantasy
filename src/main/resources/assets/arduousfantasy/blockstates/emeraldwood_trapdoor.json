@@ -11,7 +11,8 @@
     },
     "facing=north,half=top,open=true": {
       "model": "arduousfantasy:block/emeraldwood_trapdoor_open",
-      "x": 180
+      "x": 180,
+      "y": 180
     },
     "facing=east,half=bottom,open=false": {
       "model": "arduousfantasy:block/emeraldwood_trapdoor_bottom",
@@ -28,7 +29,7 @@
     "facing=east,half=top,open=true": {
       "model": "arduousfantasy:block/emeraldwood_trapdoor_open",
       "x": 180,
-      "y": 90
+      "y": 270
     },
     "facing=south,half=bottom,open=false": {
       "model": "arduousfantasy:block/emeraldwood_trapdoor_bottom",
@@ -44,8 +45,7 @@
     },
     "facing=south,half=top,open=true": {
       "model": "arduousfantasy:block/emeraldwood_trapdoor_open",
-      "x": 180,
-      "y": 180
+      "x": 180
     },
     "facing=west,half=bottom,open=false": {
       "model": "arduousfantasy:block/emeraldwood_trapdoor_bottom",
@@ -62,7 +62,7 @@
     "facing=west,half=top,open=true": {
       "model": "arduousfantasy:block/emeraldwood_trapdoor_open",
       "x": 180,
-      "y": 270
+      "y": 90
     }
   }
 }

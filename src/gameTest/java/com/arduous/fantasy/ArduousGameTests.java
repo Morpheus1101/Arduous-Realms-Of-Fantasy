@@ -48,6 +48,8 @@ public final class ArduousGameTests {
     public static void woodRecipes(GameTestHelper helper) {
         PlankRecipeTests.run(helper);
         TerrainTests.run(helper);
+        TerrainTests.farmland(helper);
+        TerrainTests.mechanics(helper);
         for (Catalog.Wood wood : Catalog.WOODS) {
             String w = wood.id();
             for (String log : List.of(w + "_log", w + "_wood", "stripped_" + w + "_log",

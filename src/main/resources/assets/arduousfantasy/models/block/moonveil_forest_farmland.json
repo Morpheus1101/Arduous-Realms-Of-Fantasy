@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "arduousfantasy:block/moonveil_forest_dirt",
+    "top": "arduousfantasy:block/moonveil_forest_farmland"
+  }
+}
