@@ -1,0 +1,104 @@
+package com.arduous.fantasy;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.tags.ItemTags;
+
+/** Real recipe manager regression, not a hard-coded list of vanilla recipes. */
+final class PlankRecipeTests {
+    private static void verify(GameTestHelper helper, boolean condition, String message) {
+        helper.assertTrue(condition, message);
+    }
+
+    private static boolean genericPlank(Ingredient i) {
+        return i.test(new ItemStack(Items.OAK_PLANKS)) && i.test(new ItemStack(Items.SPRUCE_PLANKS));
+    }
+
+    private static ItemStack choose(Ingredient ingredient, Item plank, Item slab) {
+        if (genericPlank(ingredient)) return new ItemStack(plank);
+        if (ingredient.test(new ItemStack(Items.OAK_SLAB)) && ingredient.test(new ItemStack(Items.SPRUCE_SLAB)))
+            return new ItemStack(slab);
+        return ingredient.getItems()[0].copy();
+    }
+
+    private static CraftingInput grid(int width, int height, List<Optional<Ingredient>> slots, Item plank, Item slab) {
+        List<ItemStack> stacks = new ArrayList<>();
+        for (Optional<Ingredient> i : slots)
+            stacks.add(i.map(ingredient -> choose(ingredient, plank, slab)).orElse(ItemStack.EMPTY));
+        return CraftingInput.of(width, height, stacks);
+    }
+
+    private static void actual(GameTestHelper helper, CraftingInput input, Item output, int count, String label) {
+        ServerLevel level = helper.getLevel();
+        var found = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+        verify(helper, found.isPresent(), "No matching recipe for "+label);
+        var result = found.orElseThrow().value().assemble(input, level.registryAccess());
+        verify(helper, result.is(output) && result.getCount() == count, "Wrong crafting result for "+label+": "+result);
+    }
+
+    static void run(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        int genericRecipes=0;
+        int substitutions=0;
+        for (var holder : level.getServer().getRecipeManager().getRecipes()) {
+            if (!holder.id().getNamespace().equals("minecraft")) continue;
+            if (!(holder.value() instanceof CraftingRecipe recipe)) continue;
+            List<Optional<Ingredient>> slots;
+            int width, height;
+            if (recipe instanceof ShapedRecipe shaped) {
+                slots = shaped.getIngredients().stream().map(i -> i.isEmpty() ? Optional.<Ingredient>empty() : Optional.of(i)).toList();
+                width = shaped.getWidth(); height = shaped.getHeight();
+            } else if (recipe instanceof ShapelessRecipe) {
+                slots = recipe.getIngredients().stream().map(Optional::of).toList();
+                width = Math.min(3, slots.size()); height = (slots.size()+width-1)/width;
+                slots = new ArrayList<>(slots);
+                while (slots.size()<width*height) slots.add(Optional.empty());
+            } else continue;
+            if (slots.stream().noneMatch(i -> i.isPresent() && genericPlank(i.get()))) continue;
+            genericRecipes++;
+            CraftingInput vanilla = grid(width, height, slots, Items.OAK_PLANKS, Items.OAK_SLAB);
+            verify(helper, recipe.matches(vanilla, level), "Invalid native recipe baseline "+holder.id());
+            var baseline = recipe.assemble(vanilla, level.registryAccess());
+            for (Catalog.Wood wood : Catalog.WOODS) {
+                Item plank = ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_planks").get();
+                Item slab = ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_slab").get();
+                CraftingInput input = grid(width, height, slots, plank, slab);
+                verify(helper, recipe.matches(input, level), "Native ingredient rejected "+wood.id()+" in "+holder.id());
+                actual(helper, input, baseline.getItem(), baseline.getCount(), holder.id()+" / "+wood.id());
+                substitutions++;
+            }
+        }
+        verify(helper, genericRecipes >= 35, "Unexpectedly few vanilla generic plank recipes: "+genericRecipes);
+        for (Catalog.Wood wood : Catalog.WOODS) {
+            ItemStack p = new ItemStack(ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_planks").get());
+            verify(helper, p.is(ItemTags.PLANKS), "Missing plank tag "+wood.id());
+            Item boat = FantasyBoats.ITEMS.get(wood.id()+"_boat").get();
+            Item chestBoat = FantasyBoats.ITEMS.get(wood.id()+"_chest_boat").get();
+            verify(helper, new ItemStack(boat).is(ItemTags.BOATS) && new ItemStack(chestBoat).is(ItemTags.BOATS)
+                    && new ItemStack(chestBoat).is(ItemTags.CHEST_BOATS), "Missing boat item tags "+wood.id());
+            verify(helper, new ItemStack(boat).getMaxStackSize()==1 && new ItemStack(chestBoat).getMaxStackSize()==1,
+                    "Boat stack limit "+wood.id());
+            actual(helper, CraftingInput.of(3,2,List.of(p.copy(),ItemStack.EMPTY,p.copy(),p.copy(),p.copy(),p.copy())), boat,1,wood.id()+" boat");
+            actual(helper, CraftingInput.of(2,1,List.of(new ItemStack(boat),new ItemStack(Items.CHEST))), chestBoat,1,wood.id()+" chest boat");
+            actual(helper, CraftingInput.of(3,2,List.of(p.copy(),p.copy(),ItemStack.EMPTY,ItemStack.EMPTY,p.copy(),p.copy())),
+                    ArduousFantasy.ITEM_CATALOG.get(wood.id()+"_carved").get(),4,wood.id()+" carved wood");
+            actual(helper, CraftingInput.of(3,3,List.of(p.copy(),p.copy(),p.copy(),p.copy(),p.copy(),p.copy(),ItemStack.EMPTY,new ItemStack(Items.STICK),ItemStack.EMPTY)), Items.OAK_SIGN,3,wood.id()+" sign");
+            var entity = new net.minecraft.world.entity.vehicle.Boat(net.minecraft.world.entity.EntityType.BOAT, level);
+            var chestEntity = new net.minecraft.world.entity.vehicle.ChestBoat(net.minecraft.world.entity.EntityType.CHEST_BOAT, level);
+            entity.setVariant(FantasyBoats.type(wood.id()));
+            chestEntity.setVariant(FantasyBoats.type(wood.id()));
+            verify(helper, entity.getVariant().getPlanks() == ArduousFantasy.CATALOG.get(wood.id()+"_planks").get(), "Incorrect boat material "+wood.id());
+            verify(helper, entity.getPickResult().is(boat) && chestEntity.getPickResult().is(chestBoat), "Incorrect boat drop "+wood.id());
+            verify(helper, chestEntity.getContainerSize() == 27, "Incorrect chest boat inventory "+wood.id());
+        }
+        System.out.println("[Arduous plank audit] "+genericRecipes+" native recipes; "+substitutions+" fantasy-plank substitutions; 120 boat/carved/sign recipes verified.");
+    }
+}

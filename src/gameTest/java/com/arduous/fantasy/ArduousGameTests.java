@@ -44,8 +44,9 @@ public final class ArduousGameTests {
                 "Wrong output for " + output + ": " + stack);
     }
 
-    @GameTest(template = "test_arena")
+    @GameTest(template = "test_arena", timeoutTicks = 400)
     public static void woodRecipes(GameTestHelper helper) {
+        PlankRecipeTests.run(helper);
         for (Catalog.Wood wood : Catalog.WOODS) {
             String w = wood.id();
             for (String log : List.of(w + "_log", w + "_wood", "stripped_" + w + "_log",

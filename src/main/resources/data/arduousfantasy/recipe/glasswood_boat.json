@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "boat",
+  "pattern": [
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:glasswood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:glasswood_boat",
+    "count": 1
+  }
+}

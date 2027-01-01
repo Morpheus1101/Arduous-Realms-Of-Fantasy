@@ -2,6 +2,7 @@ modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="All Rights Reserved"
 [[mods]]
+enumExtensions="META-INF/enumextensions.json"
 modId="arduousfantasy"
 version="${mod_version}"
 displayName="Arduous: Realms of Fantasy"

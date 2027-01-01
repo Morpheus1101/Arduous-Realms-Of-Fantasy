@@ -99,6 +99,8 @@ def render():
 
 def audit_native_recipes(registered):
     """Keep the shared auto-indexing path intact and detect accidental duplicates."""
+    boat_items = set(read(ROOT / "docs/catalog.json")["registered_boat_items"])
+    all_items = registered | boat_items
     signatures = set()
     single_item_recipes = {}
     recipes = sorted((DATA / "recipe").glob("*.json"))
@@ -108,7 +110,7 @@ def audit_native_recipes(registered):
         assert kind in {"minecraft:crafting_shaped", "minecraft:crafting_shapeless"}, path
         result = recipe["result"]
         output = result["id"]
-        assert output.startswith(NS) and output[len(NS):] in registered, path
+        assert (output.startswith(NS) and output[len(NS):] in all_items) or (path.stem == "oak_sign_from_fantasy_planks" and output == "minecraft:oak_sign"), path
         assert 1 <= result.get("count", 1) <= 64, path
         if kind == "minecraft:crafting_shaped":
             rows, keys = recipe["pattern"], set(recipe["key"])
@@ -118,7 +120,7 @@ def audit_native_recipes(registered):
         else:
             assert 1 <= len(recipe["ingredients"]) <= 9, path
         for item in values_for_key(recipe, "item"):
-            assert not item.startswith(NS) or item[len(NS):] in registered, (path, item)
+            assert not item.startswith(NS) or item[len(NS):] in all_items, (path, item)
         # A shaped one-slot recipe and a shapeless one-item recipe can match
         # exactly the same grid. Comparing the full JSON (including output)
         # cannot detect such ambiguity; track exact single-item inputs instead.
@@ -152,6 +154,9 @@ def audit_native_recipes(registered):
     for item in registered:
         assert "block.arduousfantasy." + item in lang, item
         assert (RES / "assets/arduousfantasy/models/item" / (item + ".json")).is_file(), item
+    for item in boat_items:
+        assert "item.arduousfantasy." + item in lang, item
+        assert (RES / "assets/arduousfantasy/models/item" / (item + ".json")).is_file(), item
     return len(recipes)
 
 
@@ -168,7 +173,8 @@ def generate(check=False):
     for key in ("tooltip.arduousfantasy.default_sources", "tooltip.arduousfantasy.leaf_sources"):
         assert key in lang, key
     total = audit_native_recipes(registered)
-    print(f"PASS: {total} unique native recipes, {len(registered)} item models/names, {len(sources)} natural resource hints.")
+    item_count = len(registered) + len(read(ROOT / "docs/catalog.json")["registered_boat_items"])
+    print(f"PASS: {total} unique native recipes, {item_count} item models/names, {len(sources)} natural resource hints.")
 
 
 if __name__ == "__main__":

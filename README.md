@@ -1,11 +1,11 @@
 # Arduous: Realms of Fantasy
-**v0.15.0-beta | Minecraft 1.21.1 | NeoForge 21.1.268 | Java 21**
+**v1.0.1 | Minecraft 1.21.1 | NeoForge 21.1.268 | Java 21**
 
 An original world-generation expansion for Minecraft. Explore magical, alien, aquatic, subterranean and extreme fantasy biomes. This is a standalone mod, not a redistribution or fork of Biomes O' Plenty. No Avatar assets, names, or models are included.
 
 ## Install the beta
 1. Create a Minecraft **1.21.1** instance with **NeoForge 21.1.268** (Java 21).
-2. Place the compiled `arduousfantasy-0.15.0-beta.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
+2. Place the compiled `arduousfantasy-1.0.1.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
 3. Install the same JAR on every multiplayer client and the server.
 4. Create a **new** world. In the world creation screen choose a world type starting with **Arduous**.
    - **Mixed World:** fantasy ecosystems plus selected vanilla biomes.
@@ -30,7 +30,7 @@ Windows:
 ```bat
 gradlew.bat build
 ```
-Output: `build/libs/arduousfantasy-0.15.0-beta.jar`.
+Output: `build/libs/arduousfantasy-1.0.1.jar`.
 For development use `./gradlew runClient` or `./gradlew runServer`. A first server launch requires acceptance of Minecraft's EULA in the server working directory.
 
 ## What is included
@@ -100,10 +100,15 @@ Original texture art is deterministic from palette and per-block seed. The world
 Install the separately supplied optional add-on bundle by following its README. It contains a data pack and a client resource pack; both are required for the forty biome-specific sound mixes. The base mod's nine environmental loops remain available when the add-on is not enabled. The add-on does not change world-generation behavior beyond replacing biome ambient sound IDs.
 
 ## Repository
-This repository is the v0.15.0-beta source checkpoint. It includes the Gradle wrapper and generated resources. The optional add-on's unpacked, ready-to-zip data and resource packs are in `addons/realistic-ambience/`; keep each pack's `pack.mcmeta` at the root when zipping. Generated core assets are tracked so Java builds do not depend on Python/audio-generation tooling. World saves, Gradle caches, test-server files, credentials and compiled outputs are excluded.
+This repository is the v1.0.1 source checkpoint. It includes the Gradle wrapper and generated resources. The optional add-on's unpacked, ready-to-zip data and resource packs are in `addons/realistic-ambience/`; keep each pack's `pack.mcmeta` at the root when zipping. Generated core assets are tracked so Java builds do not depend on Python/audio-generation tooling. World saves, Gradle caches, test-server files, credentials and compiled outputs are excluded.
 
 ## License
 Arduous: Realms of Fantasy is proprietary software — **All Rights Reserved**.
 See the [LICENSE](LICENSE) for allowed gameplay, configuration and modpack
 dependency use, redistribution restrictions, and third-party license
 exceptions. Availability of source code does not make the Mod open source.
+
+## Boat and plank compatibility update
+
+All 30 fantasy woods now have native boats and 27-slot chest boats. Craft a boat with five matching planks, then combine it with a chest. Generic vanilla plank recipes continue to use Minecraft tags, including wooden tools and shields. Six fantasy planks and a stick craft three vanilla oak signs (no fantasy-coloured sign block has been added). Bamboo rafts remain bamboo-specific.
+Carved wood retains its four-plank cost and four-block yield, with a staggered two-row pattern so it no longer competes with the vanilla crafting table.
