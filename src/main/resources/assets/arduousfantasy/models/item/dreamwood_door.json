@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "arduousfantasy:block/dreamwood_door_bottom"
+    "layer0": "arduousfantasy:item/dreamwood_door"
   }
 }

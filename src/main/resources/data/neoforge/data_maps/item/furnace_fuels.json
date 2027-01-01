@@ -1,0 +1,184 @@
+{
+  "values": {
+    "arduousfantasy:arcanewood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:arcanewood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:astralwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:astralwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:azurewood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:azurewood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:bloodroot_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:bloodroot_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:cloudwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:cloudwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:crystalwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:crystalwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:dreamwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:dreamwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:emberwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:emberwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:emeraldwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:emeraldwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:frostwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:frostwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:fungalwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:fungalwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:glasswood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:glasswood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:ivorywood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:ivorywood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:luminwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:luminwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:mirewood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:mirewood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:moonwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:moonwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:oasiswood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:oasiswood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:obsidianwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:obsidianwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:opalwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:opalwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:phantomwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:phantomwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:prismwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:prismwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:sapphirewood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:sapphirewood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:shadowthorn_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:shadowthorn_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:spiritwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:spiritwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:stormwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:stormwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:sunwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:sunwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:titanwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:titanwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:twilightwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:twilightwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:verdantwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:verdantwood_mosaic": {
+      "burn_time": 300
+    },
+    "arduousfantasy:whisperwood_carved": {
+      "burn_time": 300
+    },
+    "arduousfantasy:whisperwood_mosaic": {
+      "burn_time": 300
+    }
+  }
+}
