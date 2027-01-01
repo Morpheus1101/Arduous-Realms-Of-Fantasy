@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:moonveil_forest_grass_block"
+  },
+  "result": {
+    "id": "arduousfantasy:moonveil_forest_grass_slab",
+    "count": 6
+  }
+}

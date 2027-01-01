@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/arcane_wetlands_grass_block_top",
+    "bottom": "arduousfantasy:block/arcane_wetlands_dirt",
+    "side": "arduousfantasy:block/arcane_wetlands_grass_slab_side"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:emerald_basin_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:emerald_basin_dirt_slab",
+    "count": 6
+  }
+}

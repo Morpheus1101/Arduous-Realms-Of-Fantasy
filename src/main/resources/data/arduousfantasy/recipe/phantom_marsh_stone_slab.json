@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:phantom_marsh_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:phantom_marsh_stone_slab",
+    "count": 6
+  }
+}

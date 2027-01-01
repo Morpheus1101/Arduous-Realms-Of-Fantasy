@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:spiritwood_sanctuary_grass_block"
+  },
+  "result": {
+    "id": "arduousfantasy:spiritwood_sanctuary_grass_slab",
+    "count": 6
+  }
+}

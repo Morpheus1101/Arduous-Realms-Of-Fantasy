@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "arduousfantasy:block/subterranean_eden_stone",
+    "bottom": "arduousfantasy:block/subterranean_eden_stone",
+    "side": "arduousfantasy:block/subterranean_eden_stone"
+  }
+}

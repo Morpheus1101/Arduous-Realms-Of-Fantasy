@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/golden_evergrove_stone",
+    "bottom": "arduousfantasy:block/golden_evergrove_stone",
+    "side": "arduousfantasy:block/golden_evergrove_stone"
+  }
+}

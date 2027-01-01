@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:amethyst_woodlands_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:amethyst_woodlands_dirt_slab",
+    "count": 6
+  }
+}

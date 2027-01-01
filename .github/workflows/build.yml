@@ -36,6 +36,7 @@ jobs:
           python tools/validate.py
           python tools/generate_recipe_viewer_hints.py --check
           python tools/test_canopy_support.py
+          python tools/test_surface_rules.py
           python tools/test_verify_release.py
           python tools/test_world_options.py
       - name: Build the production mod

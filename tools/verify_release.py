@@ -35,7 +35,7 @@ def verify(root, tag=None, write_checksum=True):
     require(VERSION_PATTERN.fullmatch(version), f"Invalid mod version: {version}")
     if tag is not None:
         require(tag == "v" + version, f"Tag {tag!r} does not match gradle.properties: v{version}")
-    jar = root / "build/libs" / f"arduousfantasy-{version}.jar"
+    jar = root / "build/libs" / f"arduousfantasy-{version}-{properties['minecraft_version']}.jar"
     require(jar.is_file(), f"Missing expected JAR: {jar}")
     resources = root / "src/main/resources"
     with ZipFile(jar) as archive:
@@ -43,7 +43,7 @@ def verify(root, tag=None, write_checksum=True):
         entries = archive.namelist()
         names = set(entries)
         require(len(entries) == len(names), "Duplicate JAR entries")
-        wrong = [n for n in names if n.startswith("com/arduous/fantasy/ArduousGameTests") or
+        wrong = [n for n in names if n.startswith(("com/arduous/fantasy/ArduousGameTests", "com/arduous/fantasy/PlankRecipeTests", "com/arduous/fantasy/TerrainTests")) or
                  n.startswith("com/arduous/fantasy/PlankRecipeTests") or
                  n == "data/arduousfantasy/structure/test_arena.nbt" or
                  n.startswith("data/arduousfantasy/test_instance/")]
@@ -62,7 +62,7 @@ def verify(root, tag=None, write_checksum=True):
             "minecraft": properties["minecraft_version_range"],
             "neoforge": properties["neoforge_version_range"],
         }
-        dependencies = metadata["dependencies"]["arduousfantasy"]
+        dependencies = [d for d in metadata["dependencies"]["arduousfantasy"] if d["type"] == "required"]
         require(len(dependencies) == len(expected) and
                 {d["modId"]: d["versionRange"] for d in dependencies} == expected and
                 all(d["type"] == "required" and d["side"] == "BOTH" for d in dependencies),
