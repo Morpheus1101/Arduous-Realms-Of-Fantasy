@@ -53,6 +53,8 @@ public final class ArduousGameTests {
     public static void woodRecipes(GameTestHelper helper) {
         PlankRecipeTests.run(helper);
         TerrainTests.run(helper);
+        TerrainTests.farmland(helper);
+        TerrainTests.mechanics(helper);
         for (Catalog.Wood wood : Catalog.WOODS) {
             String w = wood.id();
             for (String log : List.of(w + "_log", w + "_wood", "stripped_" + w + "_log",
@@ -68,7 +70,7 @@ public final class ArduousGameTests {
 
     @GameTest(template = "test_arena")
     public static void itemModels(GameTestHelper helper) {
-        helper.assertTrue(ArduousFantasy.ITEM_CATALOG.size() == 990, "Unexpected item catalogue size");
+        helper.assertTrue(ArduousFantasy.ITEM_CATALOG.size() == 1060, "Unexpected item catalogue size");
         for (var entry : ArduousFantasy.ITEM_CATALOG.entrySet()) {
             String id = entry.getKey();
             var stack = entry.getValue().get().getDefaultInstance();

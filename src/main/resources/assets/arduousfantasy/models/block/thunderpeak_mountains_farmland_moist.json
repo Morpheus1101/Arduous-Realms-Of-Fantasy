@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "arduousfantasy:block/thunderpeak_mountains_dirt",
+    "top": "arduousfantasy:block/thunderpeak_mountains_farmland_moist"
+  }
+}

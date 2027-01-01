@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "arduousfantasy:block/enchanted_oasis_dirt",
+    "top": "arduousfantasy:block/enchanted_oasis_dirt_path"
+  }
+}
