@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:emberwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:emberwood_chest",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "chest",
+      "item": "arduousfantasy:emberwood_chest"
+    }
+  ]
+}

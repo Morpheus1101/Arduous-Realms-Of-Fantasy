@@ -16,5 +16,12 @@
   "result": {
     "id": "arduousfantasy:ivorywood_tendril",
     "count": 4
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "tendril",
+      "item": "arduousfantasy:ivorywood_tendril"
+    }
+  ]
 }

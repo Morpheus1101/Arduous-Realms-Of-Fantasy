@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "SSS",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:sapphirewood_planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:sapphirewood_ladder",
+    "count": 3
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "ladder",
+      "item": "arduousfantasy:sapphirewood_ladder"
+    }
+  ]
+}

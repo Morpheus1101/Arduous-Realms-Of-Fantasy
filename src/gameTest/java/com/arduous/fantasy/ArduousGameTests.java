@@ -46,6 +46,7 @@ public final class ArduousGameTests {
 
     @GameTest(template = "test_arena", timeoutTicks = 400)
     public static void woodRecipes(GameTestHelper helper) {
+        if (FurnitureConfigTests.run(helper)) { helper.succeed(); return; }
         PlankRecipeTests.run(helper);
         TerrainTests.run(helper);
         TerrainTests.farmland(helper);

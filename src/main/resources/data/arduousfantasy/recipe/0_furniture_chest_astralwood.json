@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:astralwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:astralwood_chest",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "chest",
+      "item": "arduousfantasy:astralwood_chest"
+    }
+  ]
+}

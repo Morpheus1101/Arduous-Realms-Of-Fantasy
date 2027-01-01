@@ -14,5 +14,12 @@
   "result": {
     "id": "arduousfantasy:titanwood_door",
     "count": 3
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "door",
+      "item": "arduousfantasy:titanwood_door"
+    }
+  ]
 }

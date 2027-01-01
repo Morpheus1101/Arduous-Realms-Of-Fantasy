@@ -13,5 +13,12 @@
   "result": {
     "id": "arduousfantasy:oasiswood_carved",
     "count": 4
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "carved",
+      "item": "arduousfantasy:oasiswood_carved"
+    }
+  ]
 }

@@ -33,7 +33,7 @@ def values_for_key(value, key):
 
 def collect_sources():
     catalog = read(ROOT / "docs/catalog.json")
-    registered = set(catalog["registered_blocks"])
+    registered = set(catalog["registered_blocks"]) - set(catalog["registered_wall_blocks"])
     sources = defaultdict(set)
     for path in sorted((DATA / "worldgen/biome").glob("*.json")):
         for stage in read(path)["features"]:
@@ -114,7 +114,7 @@ def audit_native_recipes(registered):
         assert kind in {"minecraft:crafting_shaped", "minecraft:crafting_shapeless"}, path
         result = recipe["result"]
         output = result["id"]
-        assert (output.startswith(NS) and output[len(NS):] in all_items) or (path.stem == "oak_sign_from_fantasy_planks" and output == "minecraft:oak_sign"), path
+        assert (output.startswith(NS) and output[len(NS):] in all_items) or (path.stem == "oak_sign_from_fantasy_planks" and output == "minecraft:oak_sign") or (path.stem.endswith("_chest_to_chest") and output == "minecraft:chest"), path
         assert 1 <= result.get("count", 1) <= 64, path
         if kind == "minecraft:crafting_shaped":
             rows, keys = recipe["pattern"], set(recipe["key"])

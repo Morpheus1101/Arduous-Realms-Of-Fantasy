@@ -12,5 +12,12 @@
   "result": {
     "id": "arduousfantasy:mirewood_branch",
     "count": 2
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "branch",
+      "item": "arduousfantasy:mirewood_branch"
+    }
+  ]
 }

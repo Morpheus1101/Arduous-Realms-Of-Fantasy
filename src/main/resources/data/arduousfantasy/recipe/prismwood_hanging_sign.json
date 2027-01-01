@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "L": {
+      "item": "arduousfantasy:stripped_prismwood_log"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:prismwood_hanging_sign",
+    "count": 6
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "hanging_sign",
+      "item": "arduousfantasy:prismwood_hanging_sign"
+    }
+  ]
+}

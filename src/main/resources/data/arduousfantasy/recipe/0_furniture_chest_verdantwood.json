@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:verdantwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:verdantwood_chest",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "chest",
+      "item": "arduousfantasy:verdantwood_chest"
+    }
+  ]
+}

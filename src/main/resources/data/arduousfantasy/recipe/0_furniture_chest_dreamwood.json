@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:dreamwood_planks"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:dreamwood_chest",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "chest",
+      "item": "arduousfantasy:dreamwood_chest"
+    }
+  ]
+}

@@ -418,5 +418,7 @@ from generate_boats import generate as generate_boats
 generate_boats()
 import generate_sky_compat
 generate_sky_compat.generate()
+from generate_furniture import generate as generate_furniture
+generate_furniture()
 from generate_recipe_viewer_hints import generate as generate_recipe_viewer_hints
 generate_recipe_viewer_hints()

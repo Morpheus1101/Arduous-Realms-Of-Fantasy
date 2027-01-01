@@ -13,5 +13,12 @@
   "result": {
     "id": "arduousfantasy:dreamwood_carved",
     "count": 4
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "carved",
+      "item": "arduousfantasy:dreamwood_carved"
+    }
+  ]
 }

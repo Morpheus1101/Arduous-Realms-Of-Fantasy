@@ -14,5 +14,12 @@
   "result": {
     "id": "arduousfantasy:stormwood_door",
     "count": 3
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "door",
+      "item": "arduousfantasy:stormwood_door"
+    }
+  ]
 }

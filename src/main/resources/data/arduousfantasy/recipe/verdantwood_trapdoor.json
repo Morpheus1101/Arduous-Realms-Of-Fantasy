@@ -13,5 +13,12 @@
   "result": {
     "id": "arduousfantasy:verdantwood_trapdoor",
     "count": 2
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "trapdoor",
+      "item": "arduousfantasy:verdantwood_trapdoor"
+    }
+  ]
 }

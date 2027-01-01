@@ -28,7 +28,7 @@ if v=='26.3':
         assert transforms[ns+p]['transformer']=='minecraft:hoe'
 else:
     assert read(R/'data/neoforge/data_maps/item/compostables.json')['values']=={ns+k:v for k,v in c['native_composting'].items()}
-assert len(c['native_decorative_fuels'])==60
+assert len(c['native_decorative_fuels'])==120
 if v!='26.3':
     assert read(R/'data/neoforge/data_maps/item/furnace_fuels.json')['values']=={ns+k:{'burn_time':ticks} for k,ticks in c['native_decorative_fuels'].items()}
 print('PASS: all 35 native path families, spawn/soil tags, 722 flammability and 250 compost definitions.')

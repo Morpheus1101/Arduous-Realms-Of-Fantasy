@@ -13,5 +13,12 @@
   "result": {
     "id": "arduousfantasy:obsidianwood_root",
     "count": 2
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "root",
+      "item": "arduousfantasy:obsidianwood_root"
+    }
+  ]
 }

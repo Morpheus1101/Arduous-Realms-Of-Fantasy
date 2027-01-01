@@ -9,5 +9,12 @@
   "result": {
     "id": "arduousfantasy:arcanewood_button",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "button",
+      "item": "arduousfantasy:arcanewood_button"
+    }
+  ]
 }

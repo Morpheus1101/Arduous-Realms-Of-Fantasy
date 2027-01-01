@@ -16,5 +16,12 @@
   "result": {
     "id": "arduousfantasy:crystalwood_fence",
     "count": 3
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "fence",
+      "item": "arduousfantasy:crystalwood_fence"
+    }
+  ]
 }
