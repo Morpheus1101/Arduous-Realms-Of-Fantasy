@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "arduousfantasy:block/shadowthorn_woods_dirt",
+    "top": "arduousfantasy:block/shadowthorn_woods_farmland"
+  }
+}

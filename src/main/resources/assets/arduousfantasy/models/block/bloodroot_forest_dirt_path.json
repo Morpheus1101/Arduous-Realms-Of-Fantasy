@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "arduousfantasy:block/bloodroot_forest_dirt",
+    "top": "arduousfantasy:block/bloodroot_forest_dirt_path"
+  }
+}
