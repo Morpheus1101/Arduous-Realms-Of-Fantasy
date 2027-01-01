@@ -1,0 +1,2892 @@
+{
+  "values": {
+    "arduousfantasy:amethyst_woodlands_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:amethyst_woodlands_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:amethyst_woodlands_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:amethyst_woodlands_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ancient_titanwood_forest_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ancient_titanwood_forest_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ancient_titanwood_forest_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ancient_titanwood_forest_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:arcane_wetlands_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:arcane_wetlands_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:arcane_wetlands_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:arcane_wetlands_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:arcanewood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:arcanewood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:arcanewood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:arcanewood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:arcanewood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:arcanewood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:arcanewood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:astral_meadows_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:astral_meadows_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:astral_meadows_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:astral_meadows_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:astralwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:astralwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:astralwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:astralwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:astralwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:astralwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:astralwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:azure_mangroves_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:azure_mangroves_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:azure_mangroves_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:azure_mangroves_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:azurewood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:azurewood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:azurewood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:azurewood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:azurewood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:azurewood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:azurewood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:bloodroot_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:bloodroot_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_forest_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:bloodroot_forest_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:bloodroot_forest_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:bloodroot_forest_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:bloodroot_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:bloodroot_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:bloodroot_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:bloodroot_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:bloodroot_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:bloodroot_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:celestial_highlands_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:celestial_highlands_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:celestial_highlands_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:celestial_highlands_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:celestial_plains_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:celestial_plains_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:celestial_plains_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:celestial_plains_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:cloudwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:cloudwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_isles_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:cloudwood_isles_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:cloudwood_isles_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:cloudwood_isles_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:cloudwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:cloudwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:cloudwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:cloudwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:cloudwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:cloudwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:crystalline_wastes_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:crystalline_wastes_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:crystalline_wastes_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:crystalline_wastes_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:crystalwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:crystalwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:crystalwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:crystalwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:crystalwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:crystalwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:crystalwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:dreamweaver_forest_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:dreamweaver_forest_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:dreamweaver_forest_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:dreamweaver_forest_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:dreamwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:dreamwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:dreamwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:dreamwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:dreamwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:dreamwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:dreamwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:emberfall_badlands_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emberfall_badlands_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emberfall_badlands_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emberfall_badlands_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emberwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:emberwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:emberwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:emberwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:emberwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emberwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emberwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:emerald_basin_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emerald_basin_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emerald_basin_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emerald_basin_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emeraldwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:emeraldwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:emeraldwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:emeraldwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:emeraldwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:emeraldwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:emeraldwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:enchanted_oasis_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:enchanted_oasis_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:enchanted_oasis_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:enchanted_oasis_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:eternal_twilight_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:eternal_twilight_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:eternal_twilight_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:eternal_twilight_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:forgotten_grove_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:forgotten_grove_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:forgotten_grove_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:forgotten_grove_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:frostfire_glades_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:frostfire_glades_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:frostfire_glades_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:frostfire_glades_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:frostwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:frostwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:frostwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:frostwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:frostwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:frostwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:frostwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:fungalwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:fungalwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:fungalwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:fungalwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:fungalwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:fungalwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:fungalwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:glasswood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:glasswood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_forest_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:glasswood_forest_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:glasswood_forest_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:glasswood_forest_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:glasswood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:glasswood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:glasswood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:glasswood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:glasswood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:glasswood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:golden_evergrove_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:golden_evergrove_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:golden_evergrove_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:golden_evergrove_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ivory_highlands_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ivory_highlands_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ivory_highlands_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ivory_highlands_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ivorywood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:ivorywood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:ivorywood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:ivorywood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:ivorywood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:ivorywood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:ivorywood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:luminescent_wilds_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:luminescent_wilds_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:luminescent_wilds_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:luminescent_wilds_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:luminwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:luminwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:luminwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:luminwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:luminwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:luminwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:luminwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:mirewood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:mirewood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:mirewood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:mirewood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:mirewood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:mirewood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:mirewood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:moonveil_forest_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:moonveil_forest_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:moonveil_forest_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:moonveil_forest_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:moonwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:moonwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:moonwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:moonwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:moonwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:moonwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:moonwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:mycelial_kingdom_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:mycelial_kingdom_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:mycelial_kingdom_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:mycelial_kingdom_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:oasiswood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:oasiswood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:oasiswood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:oasiswood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:oasiswood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:oasiswood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:oasiswood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:obsidian_grove_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:obsidian_grove_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:obsidian_grove_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:obsidian_grove_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:obsidianwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:obsidianwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:obsidianwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:obsidianwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:obsidianwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:obsidianwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:obsidianwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:opal_caverns_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:opal_caverns_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:opal_caverns_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:opal_caverns_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:opalwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:opalwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:opalwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:opalwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:opalwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:opalwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:opalwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:phantom_marsh_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:phantom_marsh_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:phantom_marsh_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:phantom_marsh_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:phantomwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:phantomwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:phantomwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:phantomwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:phantomwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:phantomwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:phantomwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:primordial_expanse_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:primordial_expanse_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:primordial_expanse_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:primordial_expanse_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:prismwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:prismwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:prismwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:prismwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:prismwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:prismwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:prismwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:rainbow_canopy_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:rainbow_canopy_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:rainbow_canopy_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:rainbow_canopy_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sapphire_coast_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sapphire_coast_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sapphire_coast_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sapphire_coast_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sapphirewood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:sapphirewood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:sapphirewood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:sapphirewood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:sapphirewood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sapphirewood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sapphirewood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:shadowthorn_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:shadowthorn_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:shadowthorn_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:shadowthorn_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:shadowthorn_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:shadowthorn_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:shadowthorn_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:shadowthorn_woods_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:shadowthorn_woods_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:shadowthorn_woods_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:shadowthorn_woods_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:shimmering_savannah_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:shimmering_savannah_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:shimmering_savannah_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:shimmering_savannah_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:spiritwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:spiritwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:spiritwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:spiritwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:spiritwood_sanctuary_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:spiritwood_sanctuary_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:spiritwood_sanctuary_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:spiritwood_sanctuary_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:spiritwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:spiritwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:spiritwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stormwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stormwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:stormwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stormwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stormwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:stormwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:stormwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_arcanewood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_arcanewood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_astralwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_astralwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_azurewood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_azurewood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_bloodroot_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_bloodroot_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_cloudwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_cloudwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_crystalwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_crystalwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_dreamwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_dreamwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_emberwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_emberwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_emeraldwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_emeraldwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_frostwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_frostwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_fungalwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_fungalwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_glasswood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_glasswood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_ivorywood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_ivorywood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_luminwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_luminwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_mirewood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_mirewood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_moonwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_moonwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_oasiswood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_oasiswood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_obsidianwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_obsidianwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_opalwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_opalwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_phantomwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_phantomwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_prismwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_prismwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_sapphirewood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_sapphirewood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_shadowthorn_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_shadowthorn_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_spiritwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_spiritwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_stormwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_stormwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_sunwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_sunwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_titanwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_titanwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_twilightwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_twilightwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_verdantwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_verdantwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_whisperwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:stripped_whisperwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:subterranean_eden_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:subterranean_eden_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:subterranean_eden_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:subterranean_eden_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sunfire_forest_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sunfire_forest_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sunfire_forest_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sunfire_forest_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sunwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:sunwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:sunwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:sunwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:sunwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:sunwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:sunwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:thunderpeak_mountains_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:thunderpeak_mountains_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:thunderpeak_mountains_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:thunderpeak_mountains_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:titanwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:titanwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:titanwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:titanwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:titanwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:titanwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:titanwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:twilightwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:twilightwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:twilightwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:twilightwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:twilightwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:twilightwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:twilightwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:verdant_hollows_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:verdant_hollows_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:verdant_hollows_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:verdant_hollows_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:verdantwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:verdantwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:verdantwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:verdantwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:verdantwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:verdantwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:verdantwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:violet_marshlands_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:violet_marshlands_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:violet_marshlands_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:violet_marshlands_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:whispering_fen_bloom": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:whispering_fen_frond": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:whispering_fen_spiral": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:whispering_fen_sporepod": {
+      "ignite_odds": 60,
+      "burn_odds": 100
+    },
+    "arduousfantasy:whisperwood_branch": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:whisperwood_button": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_carved": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_door": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "arduousfantasy:whisperwood_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:whisperwood_mosaic": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_root": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "arduousfantasy:whisperwood_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_tendril": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "arduousfantasy:whisperwood_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "arduousfantasy:whisperwood_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    }
+  }
+}

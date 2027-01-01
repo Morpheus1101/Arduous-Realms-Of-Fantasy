@@ -118,6 +118,8 @@ public final class ArduousGameTests {
     public static void woodRecipes(GameTestHelper helper) {
         PlankRecipeTests.run(helper);
         TerrainTests.run(helper);
+        TerrainTests.farmland(helper);
+        TerrainTests.mechanics(helper);
         for (Catalog.Wood wood : Catalog.WOODS) {
             String w = wood.id();
             // 26.3 replaces tag-driven furnace fuels and the axe-strip ability.
@@ -163,7 +165,7 @@ public final class ArduousGameTests {
     }
 
     public static void itemModels(GameTestHelper helper) {
-        check(helper, ArduousFantasy.ITEM_CATALOG.size() == 990, "Unexpected item catalogue size");
+        check(helper, ArduousFantasy.ITEM_CATALOG.size() == 1060, "Unexpected item catalogue size");
         for (var entry : ArduousFantasy.ITEM_CATALOG.entrySet()) {
             String id = entry.getKey();
             var stack = entry.getValue().get().getDefaultInstance();

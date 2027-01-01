@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_cube_bottom_top_indented",
+  "textures": {
+    "bottom": "arduousfantasy:block/luminescent_wilds_dirt",
+    "side": "arduousfantasy:block/luminescent_wilds_dirt",
+    "top": "arduousfantasy:block/luminescent_wilds_farmland_moist"
+  }
+}

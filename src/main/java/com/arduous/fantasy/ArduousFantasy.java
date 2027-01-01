@@ -60,6 +60,7 @@ public final class ArduousFantasy {
                 })
                 .build());
         FantasyBoats.register(bus);
+        NeoForge.EVENT_BUS.addListener(FantasyGrazingGoal::onJoin);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         FEATURES.register(bus);
@@ -78,6 +79,12 @@ public final class ArduousFantasy {
         return b;
     }
     private static Item.Properties itemProperties(String id, Item.Properties p) {
+        if (id.endsWith("_leaves") || id.endsWith("_sapling")) p.compostable(ContextIntProviders.COMPOSTABLE_LOW);
+        if (id.endsWith("_tendril")) p.compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM);
+        for (Catalog.Plant plant : Catalog.PLANTS) {
+            if (id.equals(plant.id())) p.compostable(plant.kind().equals("aquatic")
+                ? ContextIntProviders.COMPOSTABLE_LOW : ContextIntProviders.COMPOSTABLE_MEDIUM);
+        }
         for (Catalog.Wood w : Catalog.WOODS) {
             String n=w.id();
             if (id.equals(n+"_sapling")) return p.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS);
@@ -86,7 +93,7 @@ public final class ArduousFantasy {
             if (id.equals(n+"_door")) return p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE);
             if (id.equals("stripped_"+n+"_log") || id.equals("stripped_"+n+"_wood"))
                 return p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
-            for (String suffix : List.of("_log","_wood","_root","_branch","_planks","_stairs","_fence","_fence_gate","_trapdoor","_pressure_plate"))
+            for (String suffix : List.of("_log","_wood","_root","_branch","_planks","_stairs","_fence","_fence_gate","_trapdoor","_pressure_plate","_mosaic","_carved"))
                 if (id.equals(n+suffix)) return p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
         }
         return p;
@@ -149,6 +156,9 @@ public final class ArduousFantasy {
                 .strength(0.5f).sound(SoundType.GRAVEL));
         block(biome+"_grass_block", p -> new FantasyGrassBlock(biome+"_dirt", p),
                 BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.6f).sound(SoundType.GRASS).randomTicks());
+        block(biome+"_farmland", p -> new FarmlandBlock(CATALOG.get(biome+"_dirt").get(), p),
+                BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.6f).sound(SoundType.GRAVEL).randomTicks().isSuffocating((state, level, pos) -> true));
+        block(biome+"_dirt_path", p -> new FantasyPathBlock(biome+"_dirt", p), BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.65f).sound(SoundType.GRAVEL).isSuffocating((state,level,pos)->true));
     }
 
     private static void stone(Catalog.Stone s) {

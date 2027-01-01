@@ -143,8 +143,10 @@ for w in catalog['woods']:
 require(len([p for p in docs if p.parent==D/'worldgen/feature'])==247,'Wrong native feature count')
 require(not (D/'worldgen/configured_feature').exists(),'Obsolete configured_feature registry')
 transforms=docs[R/'data/neoforge/data_maps/block/transformables.json']['values']
-require(len(transforms)==60,'Wrong axe transform count')
-for source, entry in transforms.items():
+require(len(transforms)==165,'Wrong combined axe/hoe/shovel transform count')
+axe_transforms={source:entry for source,entry in transforms.items() if entry.get('transformer')=='minecraft:axe'}
+require(len(axe_transforms)==60,'Wrong axe transform count')
+for source, entry in axe_transforms.items():
  require(source.removeprefix('arduousfantasy:') in blocks and entry['transformer']=='minecraft:axe','Invalid axe transform '+source)
  require(entry['transform_data']['block_state_provider']['rules'][0]['then']['source']['id']=='arduousfantasy:stripped_'+source.removeprefix('arduousfantasy:'),'Incorrect stripped counterpart '+source)
 require('arduousfantasy:titanwood_sapling_tree' not in placed_refs,'Narrow Titanwood replaced original natural placement')
@@ -189,7 +191,7 @@ for name,p in overrides.items():
  require(sound=={'sound_id':'arduousambient:biome.'+name},f'{name}: wrong ambience sound event')
  require('biome.'+name in sounds and (rp/'assets/arduousambient/sounds/biome'/f'{name}.ogg').is_file(),
          f'{name}: missing ambience resource')
-require(len(blocks)==990,'Unexpected registered block total')
+require(len(blocks)==1060,'Unexpected registered block total')
 print(f'{len(docs):,} JSON resources; {checks:,} integrity assertions; {len(errors)} errors.')
 if errors:print('\n'.join(errors[:100]));sys.exit(1)
 print('PASS: asset references, block loot, biome features, world presets, textures, custom feature graph.')

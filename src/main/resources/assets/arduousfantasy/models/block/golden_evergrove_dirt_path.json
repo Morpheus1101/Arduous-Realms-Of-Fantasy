@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_cube_bottom_top_indented",
+  "textures": {
+    "bottom": "arduousfantasy:block/golden_evergrove_dirt",
+    "side": "arduousfantasy:block/golden_evergrove_dirt",
+    "top": "arduousfantasy:block/golden_evergrove_dirt_path"
+  }
+}

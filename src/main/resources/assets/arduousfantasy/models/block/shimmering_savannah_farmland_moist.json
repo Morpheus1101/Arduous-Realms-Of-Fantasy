@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_cube_bottom_top_indented",
+  "textures": {
+    "bottom": "arduousfantasy:block/shimmering_savannah_dirt",
+    "side": "arduousfantasy:block/shimmering_savannah_dirt",
+    "top": "arduousfantasy:block/shimmering_savannah_farmland_moist"
+  }
+}

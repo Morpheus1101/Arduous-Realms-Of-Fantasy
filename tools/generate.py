@@ -2,6 +2,7 @@
 """Generate original fantasy resources from the catalog. Requires Python/Pillow."""
 from pathlib import Path
 from PIL import Image, ImageDraw
+from generate_joinery import write_door, write_trapdoor, door_states, trapdoor_states
 import json, random, hashlib, math, copy
 ROOT=Path(__file__).resolve().parents[1]
 R=ROOT/'src/main/resources'
@@ -141,10 +142,7 @@ def png(n,kind,base,accent=None):
     draw.ellipse((7,4,9,6),fill=(245,248,220,255))
   if n.endswith('_folded'):
    folded=Image.new('RGBA',(16,16));folded.alpha_composite(im.resize((8,8),Image.Resampling.NEAREST),(4,8));im=folded
- elif kind=='door':
-  draw.rectangle((0,0,15,15),fill=rgb(base)+(255,))
-  draw.rectangle((1,1,14,14),outline=tint(base,-28)+(255,));draw.rectangle((3,2,12,12),outline=tint(base,25)+(255,))
-  draw.rectangle((5,3,10,8),fill=(0,0,0,0));draw.point((12,11),fill=(248,211,140,255))
+
  else:
   for y in range(16):
    for x in range(16):
@@ -236,16 +234,16 @@ for w,bark,board,leaf,glow,tree in woods:
    for a in ['','_open','_wall','_wall_open']:model(n+a,'template_fence_gate'+a,{'texture':pl})
    bstate(n,{'variants':{f'facing={f},in_wall={str(wall).lower()},open={str(op).lower()}':variant(n+('_wall' if wall else '')+('_open' if op else ''),y=rot,uvlock=True) for f,rot in [('south',0),('west',90),('north',180),('east',270)] for wall in [False,True] for op in [False,True]}});item(n);recipe(n,['SPS','SPS'],{'P':ID+pl,'S':'minecraft:stick'},n)
   elif suffix=='door':
-   png(n+'_bottom','door',board);png(n+'_top','door',board)
+   write_door(A,w,bark,board)
    for half in ['bottom','top']:
     for hinge in ['left','right']:
      for op in ['','_open']:model(n+'_'+half+'_'+hinge+op,'door_'+half+'_'+hinge+op,{'bottom':n+'_bottom','top':n+'_top'})
-   bstate(n,{'variants':{f'facing={f},half={half},hinge={hinge},open={str(op).lower()}':variant(n+'_'+('bottom' if half=='lower' else 'top')+'_'+hinge+('_open' if op else ''),y=rot) for f,rot in [('east',0),('south',90),('west',180),('north',270)] for half in ['lower','upper'] for hinge in ['left','right'] for op in [False,True]}});item(n,n+'_bottom',True);recipe(n,['PP','PP','PP'],{'P':ID+pl},n,3)
+   bstate(n,door_states(n));item(n);asset('models/item/'+n,{'parent':'minecraft:item/generated','textures':{'layer0':ID+'item/'+n}});recipe(n,['PP','PP','PP'],{'P':ID+pl},n,3)
    data('loot_table/blocks/'+n,{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':ID+n}],'conditions':[{'condition':'minecraft:block_state_property','block':ID+n,'properties':{'half':'lower'}},{'condition':'minecraft:survives_explosion'}]}]})
   elif suffix=='trapdoor':
-   png(n,'door',board)
+   write_trapdoor(A,w,bark,board)
    for a in ['bottom','top','open']:model(n+'_'+a,'template_orientable_trapdoor_'+a,{'texture':n})
-   bstate(n,{'variants':{f'facing={f},half={h},open={str(op).lower()}':variant(n+('_open' if op else '_'+h),180 if h=='top' and op else 0,rot) for f,rot in [('north',0),('east',90),('south',180),('west',270)] for h in ['bottom','top'] for op in [False,True]}});item(n,n+'_bottom');recipe(n,['PPP','PPP'],{'P':ID+pl},n,2)
+   bstate(n,trapdoor_states(n));item(n,n+'_bottom');recipe(n,['PPP','PPP'],{'P':ID+pl},n,2)
   elif suffix=='button':
    for a in ['','_pressed','_inventory']:model(n+a,'button'+a,{'texture':pl})
    bstate(n,{'variants':{f'face={face},facing={f},powered={str(p).lower()}':variant(n+('_pressed' if p else ''),{'floor':0,'wall':90,'ceiling':180}[face],rot,True) for face in ['floor','wall','ceiling'] for f,rot in [('north',0),('east',90),('south',180),('west',270)] for p in [False,True]}});item(n,n+'_inventory');shapeless(n,[ID+pl],n)
