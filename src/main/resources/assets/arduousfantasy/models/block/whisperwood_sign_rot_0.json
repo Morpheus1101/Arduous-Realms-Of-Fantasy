@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_0",
+  "textures": {
+    "all": "arduousfantasy:block/whisperwood_sign",
+    "particle": "arduousfantasy:block/whisperwood_planks"
+  }
+}

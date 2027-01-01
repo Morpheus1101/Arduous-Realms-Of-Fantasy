@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "SSS",
+    "P P"
+  ],
+  "key": {
+    "P": "arduousfantasy:phantomwood_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "arduousfantasy:phantomwood_ladder",
+    "count": 3
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "ladder",
+      "item": "arduousfantasy:phantomwood_ladder"
+    }
+  ]
+}

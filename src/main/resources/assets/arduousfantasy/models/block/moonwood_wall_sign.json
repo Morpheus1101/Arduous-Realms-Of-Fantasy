@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "arduousfantasy:block/moonwood_sign",
+    "particle": "arduousfantasy:block/moonwood_planks"
+  }
+}

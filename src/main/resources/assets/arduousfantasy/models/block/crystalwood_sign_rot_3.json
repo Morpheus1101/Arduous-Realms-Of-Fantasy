@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_3",
+  "textures": {
+    "all": "arduousfantasy:block/crystalwood_sign",
+    "particle": "arduousfantasy:block/crystalwood_planks"
+  }
+}
