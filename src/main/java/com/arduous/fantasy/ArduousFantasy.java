@@ -52,8 +52,12 @@ public final class ArduousFantasy {
         TABS.register("fantasy", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.arduousfantasy"))
                 .icon(() -> ITEM_CATALOG.get("luminwood_sapling").get().getDefaultInstance())
-                .displayItems((params, out) -> ITEM_CATALOG.values().forEach(i -> out.accept(i.get())))
+                .displayItems((params, out) -> {
+                    ITEM_CATALOG.values().forEach(i -> out.accept(i.get()));
+                    FantasyBoats.ITEMS.values().forEach(i -> out.accept(i.get()));
+                })
                 .build());
+        FantasyBoats.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         FEATURES.register(bus);
