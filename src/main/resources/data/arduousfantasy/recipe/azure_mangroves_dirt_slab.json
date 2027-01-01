@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:azure_mangroves_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:azure_mangroves_dirt_slab",
+    "count": 6
+  }
+}

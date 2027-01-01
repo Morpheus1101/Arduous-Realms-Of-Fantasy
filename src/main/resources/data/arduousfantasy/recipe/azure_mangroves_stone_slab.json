@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:azure_mangroves_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:azure_mangroves_stone_slab",
+    "count": 6
+  }
+}

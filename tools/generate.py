@@ -415,7 +415,11 @@ dump(ROOT/'docs/catalog.json',{'woods':[dict(id=w[0],tree=w[5],leaf_light=w[4],*
 print(f'{len(biomes)} biomes, {len(woods)} woods, {len(plants)} plants, {len(stones)} stones, {len(blocks)} blocks')
 
 # Keep shared vanilla/JEI/REI tooltips in sync with generated default worldgen.
+from generate_surface import generate as generate_surface
+generate_surface(biomes)
 from generate_boats import generate as generate_boats
 generate_boats()
+import generate_sky_compat
+generate_sky_compat.generate()
 from generate_recipe_viewer_hints import generate as generate_recipe_viewer_hints
 generate_recipe_viewer_hints()

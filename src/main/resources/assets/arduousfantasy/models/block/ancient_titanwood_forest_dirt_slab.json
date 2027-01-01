@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "arduousfantasy:block/ancient_titanwood_forest_dirt",
+    "bottom": "arduousfantasy:block/ancient_titanwood_forest_dirt",
+    "side": "arduousfantasy:block/ancient_titanwood_forest_dirt"
+  }
+}

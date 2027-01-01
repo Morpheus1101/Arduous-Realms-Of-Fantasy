@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "arduousfantasy:block/emerald_basin_stone",
+    "bottom": "arduousfantasy:block/emerald_basin_stone",
+    "side": "arduousfantasy:block/emerald_basin_stone"
+  }
+}

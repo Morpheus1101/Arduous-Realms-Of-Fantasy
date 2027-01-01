@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/mycelial_kingdom_stone",
+    "bottom": "arduousfantasy:block/mycelial_kingdom_stone",
+    "side": "arduousfantasy:block/mycelial_kingdom_stone"
+  }
+}

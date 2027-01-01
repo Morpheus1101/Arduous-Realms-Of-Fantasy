@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:shimmering_savannah_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:shimmering_savannah_stone_slab",
+    "count": 6
+  }
+}

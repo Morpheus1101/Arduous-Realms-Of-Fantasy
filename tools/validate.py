@@ -140,7 +140,7 @@ for name,p in overrides.items():
  require(sound=={'sound_id':'arduousambient:biome.'+name},f'{name}: wrong ambience sound event')
  require('biome.'+name in sounds and (rp/'assets/arduousambient/sounds/biome'/f'{name}.ogg').is_file(),
          f'{name}: missing ambience resource')
-require(len(blocks)==810,'Unexpected registered block total')
+require(len(blocks)==990,'Unexpected registered block total')
 print(f'{len(docs):,} JSON resources; {checks:,} integrity assertions; {len(errors)} errors.')
 if errors:print('\n'.join(errors[:100]));sys.exit(1)
 print('PASS: asset references, block loot, biome features, world presets, textures, custom feature graph.')

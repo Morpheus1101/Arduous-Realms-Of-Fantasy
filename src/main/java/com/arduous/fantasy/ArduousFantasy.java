@@ -44,6 +44,9 @@ public final class ArduousFantasy {
         for (Catalog.Wood w : Catalog.WOODS) wood(w);
         for (Catalog.Plant p : Catalog.PLANTS) plant(p);
         for (Catalog.Stone s : Catalog.STONES) stone(s);
+        for (String biome : TerrainCatalog.BIOMES) terrain(biome);
+        for (String biome : TerrainCatalog.ALL_BIOMES) terrainStoneSlab(biome);
+        bus.addListener(SkyTerrainCompatibility::setup);
         for (String kind : List.of("forest","mountain","meadow","wetland","dry","cold","ocean","cave","coast")) {
             String name = "ambient."+kind;
             SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(ID,name)));
@@ -121,6 +124,21 @@ public final class ArduousFantasy {
         if(p.kind().equals("aquatic")) block(p.id(), AquaticPlantBlock::new, props);
         else block(p.id(), properties -> new FantasyPlantBlock(properties, p.kind()), props);
     }
+    private static void terrainSlabs(String biome) {
+        block(biome+"_dirt_slab", p -> new FantasySoilSlab(biome,false,p), BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.5f).sound(SoundType.GRAVEL).randomTicks());
+        block(biome+"_grass_slab", p -> new FantasySoilSlab(biome,true,p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.6f).sound(SoundType.GRASS).randomTicks());
+    }
+    private static void terrainStoneSlab(String biome) {
+        block(biome+"_stone_slab", SlabBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(2.0f,6.0f).sound(SoundType.AMETHYST));
+    }
+    private static void terrain(String biome) {
+        terrainSlabs(biome);
+        block(biome+"_dirt", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.DIRT)
+                .strength(0.5f).sound(SoundType.GRAVEL));
+        block(biome+"_grass_block", p -> new FantasyGrassBlock(biome+"_dirt", p),
+                BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.6f).sound(SoundType.GRASS).randomTicks());
+    }
+
     private static void stone(Catalog.Stone s) {
         block(s.id(), Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
                 .requiresCorrectToolForDrops().strength(2.0f, 6.0f).sound(SoundType.AMETHYST)

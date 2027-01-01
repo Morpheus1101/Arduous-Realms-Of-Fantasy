@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:subterranean_eden_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:subterranean_eden_stone_slab",
+    "count": 6
+  }
+}

@@ -1,13 +1,13 @@
 # Arduous: Realms of Fantasy
-**v1.0.0-mc1.21.4-beta.2 | Minecraft 1.21.4 | NeoForge 21.4.161 | Java 21**
+**v1.1.0 Stable Full Release | Minecraft 1.21.4 | NeoForge 21.4.161 | Java 21**
 
-This compatibility port preserves all existing registry IDs and game content. Use a new test world before upgrading any existing saves.
+The 1.1.0 terrain update for Minecraft 1.21.4 preserves existing registry IDs and content. It introduces 35 grass/soil pairs, 110 native terrain slabs and optional Sky terrain mappings. Manual client gameplay and rendering checks remain necessary before public release. Use a new world or new chunks to see the changes.
 
 An original world-generation expansion for Minecraft. Explore magical, alien, aquatic, subterranean and extreme fantasy biomes. This is a standalone mod, not a redistribution or fork of Biomes O' Plenty. No Avatar assets, names, or models are included.
 
-## Install the 1.21.4 compatibility beta
+## Install the stable release
 1. Create a Minecraft **1.21.4** instance with **NeoForge 21.4.161** (Java 21).
-2. Place the compiled `arduousfantasy-1.0.0-mc1.21.4-beta.2.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
+2. Place the compiled `arduousfantasy-1.1.0-1.21.4.jar` in `mods/`. If only the source archive is supplied, build it using the steps below; never place the source ZIP in `mods/`.
 3. Install the same JAR on every multiplayer client and the server.
 4. Create a **new** world. In the world creation screen choose a world type starting with **Arduous**.
    - **Mixed World:** fantasy ecosystems plus selected vanilla biomes.
@@ -32,13 +32,13 @@ Windows:
 ```bat
 gradlew.bat build
 ```
-Output: `build/libs/arduousfantasy-1.0.0-mc1.21.4-beta.2.jar`.
+Output: `build/libs/arduousfantasy-1.1.0-1.21.4.jar`.
 For development use `./gradlew runClient` or `./gradlew runServer`. A first server launch requires acceptance of Minecraft's EULA in the server working directory.
 
 ## What is included
 - 40 biome definitions, each with distinct palette, foliage, four native plants and natural formation.
 - 30 wood families, each with log, bark, stripped forms, planks, stairs, slabs, fences, gates, doors, trapdoors, buttons, pressure plates, leaves, saplings, roots, branches, mosaics, carved blocks and hanging/climbable tendrils.
-- 160 biome-specific plants (including aquatic plants, spores, responsive spirals and day/night flowers), 30 additional tendrils, 50 stone/crystal blocks, 810 total block/item pairs.
+- 160 biome-specific plants (including aquatic plants, spores, responsive spirals and day/night flowers), 30 additional tendrils, 50 stone/crystal blocks, 990 total block/item pairs.
 - 50 custom formation configurations (40 primary and 10 secondary) using spires, arches, giant trees with hollow trunks and hanging vegetation, mushroom towers, reefs, cavern spires and floating islands.
 - Custom biome surface layers, sky/fog/grass/foliage/water colours, glow particles and nine original non-musical environmental sound loops.
 - Native Minecraft datapack registries, recipes, loot, tags and world presets. No third-party mod is required.
@@ -66,7 +66,7 @@ retain their pre-existing custom generation behavior.
 See `docs/catalog.json` for every ID, `docs/TESTING.md` for testing, and `docs/ROADMAP.md` for the development checkpoint.
 
 ## JEI and REI compatibility
-Either recipe viewer is optional. All 630 recipes use native Minecraft crafting serializers, and all 810 block items have Minecraft 1.21.4 item definitions, standard item models and translated names. This keeps recipe discovery, usage lookup and crafting-table transfer on each viewer's existing path; no custom recipe categories, duplicate recipe registrations, viewer API dependency or server-side viewer plugin are added.
+Either recipe viewer is optional. All 801 recipes use native Minecraft crafting serializers, and all 990 block items have Minecraft 1.21.4 item definitions, standard item models and translated names. This keeps recipe discovery, usage lookup and crafting-table transfer on each viewer's existing path; no custom recipe categories, duplicate recipe registrations, viewer API dependency or server-side viewer plugin are added.
 
 Natural resources also have concise translated biome-source tooltips in the inventory and viewers' normal item hover displays. The hints are generated from the built-in biome/feature definitions and leaf loot tables (including the giant-tree tendrils). They are cached in immutable lists once at item registration and do not scan registries, allocate recipe displays, or read world data on hover. They describe **default** biome sources, not a promise of availability in a particular preset or custom datapack.
 
@@ -114,3 +114,13 @@ exceptions. Availability of source code does not make the Mod open source.
 
 All 30 fantasy woods now have native boats and 27-slot chest boats. Craft a boat with five matching planks, then combine it with a chest. Generic vanilla plank recipes continue to use Minecraft tags, including wooden tools and shields. Six fantasy planks and a stick craft three vanilla oak signs (no fantasy-coloured sign block has been added). Bamboo rafts remain bamboo-specific.
 Carved wood retains its four-plank cost and four-block yield, with a staggered two-row pattern so it no longer competes with the vanilla crafting table.
+
+## 1.1.0 — biome terrain
+
+35 terrestrial biomes now have individually coloured grass blocks and matching soil. Normal dry ground has grass over three layers of dirt, then a shallow band of biome stone; submerged land has dirt instead of grass. Mountain peaks above Y=112 and steep mountain faces expose their biome stone. High steep cliffs elsewhere also expose stone. Ocean floors retain biome stone; cave geology, deeper vanilla geology and native ore generation are preserved. Existing generated chunks are not rewritten. Grass drops matching dirt unless Silk Touch is used, and spreads only to its matching dirt.
+
+### Optional Minecraft Mineralogy integration
+
+See [compatibility and terrain host settings](docs/MINERALOGY_COMPATIBILITY.md).
+
+See [optional Sky terrain compatibility](docs/SKY_TERRAIN_COMPATIBILITY.md).

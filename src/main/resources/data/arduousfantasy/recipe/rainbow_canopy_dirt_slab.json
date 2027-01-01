@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:rainbow_canopy_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:rainbow_canopy_dirt_slab",
+    "count": 6
+  }
+}

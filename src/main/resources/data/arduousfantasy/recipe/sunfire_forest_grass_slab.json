@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:sunfire_forest_grass_block"
+  },
+  "result": {
+    "id": "arduousfantasy:sunfire_forest_grass_slab",
+    "count": 6
+  }
+}

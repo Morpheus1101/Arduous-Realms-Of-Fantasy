@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/astral_meadows_grass_block_top",
+    "bottom": "arduousfantasy:block/astral_meadows_dirt",
+    "side": "arduousfantasy:block/astral_meadows_grass_slab_side"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:mycelial_kingdom_grass_block"
+  },
+  "result": {
+    "id": "arduousfantasy:mycelial_kingdom_grass_slab",
+    "count": 6
+  }
+}

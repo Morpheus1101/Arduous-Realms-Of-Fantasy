@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/celestial_highlands_grass_block_top",
+    "bottom": "arduousfantasy:block/celestial_highlands_dirt",
+    "side": "arduousfantasy:block/celestial_highlands_grass_slab_side"
+  }
+}
