@@ -116,6 +116,7 @@ public final class ArduousGameTests {
     }
 
     public static void woodRecipes(GameTestHelper helper) {
+        PlankRecipeTests.run(helper);
         for (Catalog.Wood wood : Catalog.WOODS) {
             String w = wood.id();
             // 26.3 replaces tag-driven furnace fuels and the axe-strip ability.

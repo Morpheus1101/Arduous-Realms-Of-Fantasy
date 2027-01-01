@@ -99,6 +99,8 @@ def render():
 
 def audit_native_recipes(registered):
     """Keep the shared auto-indexing path intact and detect accidental duplicates."""
+    boat_items = set(read(ROOT / "docs/catalog.json")["registered_boat_items"])
+    all_items = registered | boat_items
     signatures = set()
     single_item_recipes = {}
     recipes = sorted((DATA / "recipe").glob("*.json"))
@@ -108,7 +110,7 @@ def audit_native_recipes(registered):
         assert kind in {"minecraft:crafting_shaped", "minecraft:crafting_shapeless"}, path
         result = recipe["result"]
         output = result["id"]
-        assert output.startswith(NS) and output[len(NS):] in registered, path
+        assert (output.startswith(NS) and output[len(NS):] in all_items) or (path.stem == "oak_sign_from_fantasy_planks" and output == "minecraft:oak_sign"), path
         assert 1 <= result.get("count", 1) <= 64, path
         if kind == "minecraft:crafting_shaped":
             rows, keys = recipe["pattern"], set(recipe["key"])
@@ -124,7 +126,7 @@ def audit_native_recipes(registered):
                        else [recipe["key"][c] for row in recipe["pattern"] for c in row if c != " "])
         for entry in ingredients:
             assert isinstance(entry, str), (path, "26.3 expects a direct item/tag ID", entry)
-            assert not entry.startswith(NS) or entry[len(NS):] in registered, (path, entry)
+            assert not entry.startswith(NS) or entry[len(NS):] in all_items, (path, entry)
         if len(ingredients) == 1 and not ingredients[0].startswith("#"):
             item = ingredients[0]
             assert item not in single_item_recipes, (
@@ -155,6 +157,9 @@ def audit_native_recipes(registered):
         assert (RES / "assets/arduousfantasy/models/item" / (item + ".json")).is_file(), item
         assert read(RES / "assets/arduousfantasy/items" / (item + ".json")) == {
             "model": {"type": "minecraft:model", "model": NS + "item/" + item}}, item
+    for item in boat_items:
+        assert "item.arduousfantasy." + item in lang, item
+        assert (RES / "assets/arduousfantasy/models/item" / (item + ".json")).is_file(), item
     return len(recipes)
 
 
@@ -171,7 +176,8 @@ def generate(check=False):
     for key in ("tooltip.arduousfantasy.default_sources", "tooltip.arduousfantasy.leaf_sources"):
         assert key in lang, key
     total = audit_native_recipes(registered)
-    print(f"PASS: {total} unique native recipes, {len(registered)} item models/names, {len(sources)} natural resource hints.")
+    item_count = len(registered) + len(read(ROOT / "docs/catalog.json")["registered_boat_items"])
+    print(f"PASS: {total} unique native recipes, {item_count} item models/names, {len(sources)} natural resource hints.")
 
 
 if __name__ == "__main__":
