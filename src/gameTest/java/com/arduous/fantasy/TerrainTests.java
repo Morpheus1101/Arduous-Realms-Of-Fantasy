@@ -214,7 +214,7 @@ final class TerrainTests {
             int fireCount=0, compostCount=0, fuelCount=0;
             for (Catalog.Wood wood:Catalog.WOODS) {
                 String n=wood.id();
-                for (String suffix:List.of("_log","_wood","_root","_branch","_planks","_stairs","_slab","_fence","_fence_gate","_door","_trapdoor","_button","_pressure_plate","_sapling","_mosaic","_carved")) {
+                for (String suffix:List.of("_log","_wood","_root","_branch","_planks","_stairs","_slab","_fence","_fence_gate","_door","_trapdoor","_button","_pressure_plate","_sapling","_mosaic","_carved","_sign","_hanging_sign","_chest","_ladder")) {
                     var stack=new ItemStack(ArduousFantasy.CATALOG.get(n+suffix).get().asItem());
                     check(helper,stack.getBurnTime(net.minecraft.world.item.crafting.RecipeType.SMELTING, helper.getLevel().fuelValues())>0,"Native wood fuel missing "+n+suffix);
                     fuelCount++;

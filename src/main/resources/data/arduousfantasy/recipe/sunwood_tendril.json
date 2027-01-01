@@ -12,5 +12,12 @@
   "result": {
     "id": "arduousfantasy:sunwood_tendril",
     "count": 4
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "tendril",
+      "item": "arduousfantasy:sunwood_tendril"
+    }
+  ]
 }

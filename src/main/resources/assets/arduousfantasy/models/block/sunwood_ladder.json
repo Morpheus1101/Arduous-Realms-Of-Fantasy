@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/ladder",
+  "textures": {
+    "particle": "arduousfantasy:block/sunwood_ladder",
+    "texture": "arduousfantasy:block/sunwood_ladder"
+  },
+  "render_type": "minecraft:cutout"
+}

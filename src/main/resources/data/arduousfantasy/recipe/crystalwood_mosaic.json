@@ -11,5 +11,12 @@
   "result": {
     "id": "arduousfantasy:crystalwood_mosaic",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "mosaic",
+      "item": "arduousfantasy:crystalwood_mosaic"
+    }
+  ]
 }

@@ -12,5 +12,12 @@
   "result": {
     "id": "arduousfantasy:fungalwood_fence",
     "count": 3
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "fence",
+      "item": "arduousfantasy:fungalwood_fence"
+    }
+  ]
 }

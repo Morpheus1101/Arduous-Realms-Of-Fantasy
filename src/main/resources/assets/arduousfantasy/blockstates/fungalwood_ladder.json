@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "arduousfantasy:block/fungalwood_ladder"
+    },
+    "facing=east": {
+      "model": "arduousfantasy:block/fungalwood_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "arduousfantasy:block/fungalwood_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arduousfantasy:block/fungalwood_ladder",
+      "y": 270
+    }
+  }
+}

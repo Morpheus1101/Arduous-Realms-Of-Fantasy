@@ -12,5 +12,12 @@
   "result": {
     "id": "arduousfantasy:frostwood_door",
     "count": 3
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "door",
+      "item": "arduousfantasy:frostwood_door"
+    }
+  ]
 }

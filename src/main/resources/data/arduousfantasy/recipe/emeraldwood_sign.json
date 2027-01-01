@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PPP",
+    " S "
+  ],
+  "key": {
+    "P": "arduousfantasy:emeraldwood_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "arduousfantasy:emeraldwood_sign",
+    "count": 3
+  },
+  "neoforge:conditions": [
+    {
+      "type": "arduousfantasy:wood_piece_enabled",
+      "category": "sign",
+      "item": "arduousfantasy:emeraldwood_sign"
+    }
+  ]
+}

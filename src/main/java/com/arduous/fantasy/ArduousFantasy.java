@@ -40,7 +40,9 @@ public final class ArduousFantasy {
     public static final Map<String, DeferredItem<BlockItem>> ITEM_CATALOG = new LinkedHashMap<>();
     private static final Map<DeferredBlock<Block>, DeferredBlock<Block>> STRIP = new LinkedHashMap<>();
 
-    public ArduousFantasy(IEventBus bus) {
+    public ArduousFantasy(IEventBus bus, net.neoforged.fml.ModContainer container) {
+        WoodCraftingConfig.register(bus, container);
+        FantasyFurniture.register(bus);
         for (Catalog.Wood w : Catalog.WOODS) wood(w);
         for (Catalog.Plant p : Catalog.PLANTS) plant(p);
         for (Catalog.Stone s : Catalog.STONES) stone(s);
