@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/verdant_hollows_stone",
+    "bottom": "arduousfantasy:block/verdant_hollows_stone",
+    "side": "arduousfantasy:block/verdant_hollows_stone"
+  }
+}

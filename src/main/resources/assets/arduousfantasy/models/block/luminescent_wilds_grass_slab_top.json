@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/luminescent_wilds_grass_block_top",
+    "bottom": "arduousfantasy:block/luminescent_wilds_dirt",
+    "side": "arduousfantasy:block/luminescent_wilds_grass_slab_side"
+  }
+}

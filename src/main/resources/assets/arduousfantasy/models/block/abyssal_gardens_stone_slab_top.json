@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/abyssal_gardens_stone",
+    "bottom": "arduousfantasy:block/abyssal_gardens_stone",
+    "side": "arduousfantasy:block/abyssal_gardens_stone"
+  }
+}

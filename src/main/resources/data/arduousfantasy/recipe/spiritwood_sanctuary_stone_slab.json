@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:spiritwood_sanctuary_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:spiritwood_sanctuary_stone_slab",
+    "count": 6
+  }
+}

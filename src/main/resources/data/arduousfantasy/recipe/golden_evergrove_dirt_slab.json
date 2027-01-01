@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:golden_evergrove_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:golden_evergrove_dirt_slab",
+    "count": 6
+  }
+}

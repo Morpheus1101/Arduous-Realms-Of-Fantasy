@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:arcane_wetlands_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:arcane_wetlands_dirt_slab",
+    "count": 6
+  }
+}

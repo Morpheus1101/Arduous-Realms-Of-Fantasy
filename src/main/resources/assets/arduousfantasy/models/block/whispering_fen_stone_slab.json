@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "arduousfantasy:block/whispering_fen_stone",
+    "bottom": "arduousfantasy:block/whispering_fen_stone",
+    "side": "arduousfantasy:block/whispering_fen_stone"
+  }
+}
