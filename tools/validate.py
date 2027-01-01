@@ -5,7 +5,7 @@ from collections import defaultdict
 import json,re,sys
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1];R=ROOT/'src/main/resources';A=R/'assets/arduousfantasy';D=R/'data/arduousfantasy'
-catalog=json.loads((ROOT/'docs/catalog.json').read_text());blocks=set(catalog['registered_blocks']);errors=[];checks=0
+catalog=json.loads((ROOT/'docs/catalog.json').read_text());blocks=set(catalog['registered_blocks']);boat_items=set(catalog['registered_boat_items']);all_items=blocks|boat_items;errors=[];checks=0
 def require(cond,msg):
  global checks
  checks+=1
@@ -24,18 +24,22 @@ def walk(x):
 def modname(x):return isinstance(x,str) and x.startswith('arduousfantasy:')
 def suffix(x):return x.split(':',1)[1]
 lang=docs[A/'lang/en_us.json']
+for item in sorted(boat_items):
+ require('item.arduousfantasy.'+item in lang,'Missing boat language '+item)
+ require((A/'models/item'/f'{item}.json').is_file(),'Missing boat model '+item)
+ require((A/'textures/item'/f'{item}.png').is_file(),'Missing boat icon '+item)
 for b in sorted(blocks):
  for p in [A/'blockstates'/f'{b}.json',A/'models/item'/f'{b}.json',A/'items'/f'{b}.json',D/'loot_table/blocks'/f'{b}.json']:
   require(has(p),'Missing '+str(p.relative_to(R)))
  require('block.arduousfantasy.'+b in lang,'Missing lang '+b)
  require(docs.get(A/'items'/f'{b}.json')=={'model':{'type':'minecraft:model','model':'arduousfantasy:item/'+b}},f'{b}: invalid 1.21.4 item definition')
-require({p.stem for p in docs if p.parent==A/'items'}==blocks,'Item definition registry coverage mismatch')
+require({p.stem for p in docs if p.parent==A/'items'}==all_items,'Item definition registry coverage mismatch')
 for p,v in docs.items():
  for k,x in walk(v):
   if not modname(x):continue
   n=suffix(x)
   if k=='model' or k=='parent':require(has(A/'models'/(n+'.json')),f'{p.name}: missing model {n}')
-  if k=='Name' or k in ('item','id','block') and ('recipe' in p.parts or 'loot_table' in p.parts):require(n in blocks,f'{p.name}: missing block/item {n}')
+  if k=='Name' or k in ('item','id','block') and ('recipe' in p.parts or 'loot_table' in p.parts):require(n in all_items,f'{p.name}: missing block/item {n}')
   if n.startswith('block/') and k not in ('model','parent'):require((A/'textures'/(n+'.png')).exists(),f'{p.name}: missing texture {n}')
 for p in (A/'textures/block').glob('*.png'):
  try:

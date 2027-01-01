@@ -188,7 +188,7 @@ for w,bark,board,leaf,glow,tree in woods:
  recipe(w+'_wood',['LL','LL'],{'L':ID+log},w+'_wood',3)
  recipe('stripped_'+w+'_wood',['LL','LL'],{'L':ID+stripped},'stripped_'+w+'_wood',3)
  recipe(w+'_mosaic',['S','S'],{'S':ID+w+'_slab'},w+'_mosaic',1)
- recipe(w+'_carved',['PP','PP'],{'P':ID+pl},w+'_carved',4)
+ recipe(w+'_carved',['PP ',' PP'],{'P':ID+pl},w+'_carved',4)
  # Keep one-log crafting exclusive to planks. Two horizontal logs make two
  # branches; two vertical logs still make two roots, with no extra plank yield.
  recipe(w+'_root',['L','L'],{'L':ID+log},w+'_root',2)
@@ -415,5 +415,7 @@ dump(ROOT/'docs/catalog.json',{'woods':[dict(id=w[0],tree=w[5],leaf_light=w[4],*
 print(f'{len(biomes)} biomes, {len(woods)} woods, {len(plants)} plants, {len(stones)} stones, {len(blocks)} blocks')
 
 # Keep shared vanilla/JEI/REI tooltips in sync with generated default worldgen.
+from generate_boats import generate as generate_boats
+generate_boats()
 from generate_recipe_viewer_hints import generate as generate_recipe_viewer_hints
 generate_recipe_viewer_hints()

@@ -44,6 +44,7 @@ def verify(root, tag=None, write_checksum=True):
         names = set(entries)
         require(len(entries) == len(names), "Duplicate JAR entries")
         wrong = [n for n in names if n.startswith("com/arduous/fantasy/ArduousGameTests") or
+                 n.startswith("com/arduous/fantasy/PlankRecipeTests") or
                  n == "data/arduousfantasy/structure/test_arena.nbt"]
         require(not wrong, f"Development-only tests leaked into runtime JAR: {wrong}")
         for cls in ("ArduousFantasy", "Catalog", "CanopySupportDecorator", "RecipeViewerHints"):
