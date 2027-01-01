@@ -36,6 +36,7 @@ jobs:
           python tools/validate.py
           python tools/generate_recipe_viewer_hints.py --check
           python tools/test_canopy_support.py
+          python tools/test_surface_rules.py
           python tools/test_verify_release.py
       - name: Build the production mod
         run: |
@@ -98,7 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           version="${TAG#v}"
-          jar="arduousfantasy-${version}.jar"
+          jar="arduousfantasy-${version}-1.21.1.jar"
           (cd release && sha256sum -c "${jar}.sha256")
           extra=()
           if [[ "$version" == *-* ]]; then extra+=(--prerelease); fi

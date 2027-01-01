@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:whispering_fen_dirt"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:whispering_fen_dirt_slab",
+    "count": 6
+  }
+}

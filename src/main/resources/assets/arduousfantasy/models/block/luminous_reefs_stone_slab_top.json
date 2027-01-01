@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/luminous_reefs_stone",
+    "bottom": "arduousfantasy:block/luminous_reefs_stone",
+    "side": "arduousfantasy:block/luminous_reefs_stone"
+  }
+}

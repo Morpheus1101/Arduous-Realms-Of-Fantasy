@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:primordial_expanse_grass_block"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:primordial_expanse_grass_slab",
+    "count": 6
+  }
+}

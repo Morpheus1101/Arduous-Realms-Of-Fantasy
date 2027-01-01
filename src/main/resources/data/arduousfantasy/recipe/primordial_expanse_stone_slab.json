@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:primordial_expanse_stone"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:primordial_expanse_stone_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:emberfall_badlands_dirt"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:emberfall_badlands_dirt_slab",
+    "count": 6
+  }
+}

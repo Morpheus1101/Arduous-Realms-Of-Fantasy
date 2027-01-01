@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:enchanted_oasis_grass_block"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:enchanted_oasis_grass_slab",
+    "count": 6
+  }
+}

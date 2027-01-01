@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:luminous_reefs_stone"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:luminous_reefs_stone_slab",
+    "count": 6
+  }
+}

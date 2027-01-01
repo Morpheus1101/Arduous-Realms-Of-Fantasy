@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:rainbow_canopy_stone"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:rainbow_canopy_stone_slab",
+    "count": 6
+  }
+}

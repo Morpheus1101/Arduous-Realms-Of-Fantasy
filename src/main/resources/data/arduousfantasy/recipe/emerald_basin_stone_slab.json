@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:emerald_basin_stone"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:emerald_basin_stone_slab",
+    "count": 6
+  }
+}

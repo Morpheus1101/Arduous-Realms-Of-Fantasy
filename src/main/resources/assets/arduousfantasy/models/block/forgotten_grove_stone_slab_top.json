@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/forgotten_grove_stone",
+    "bottom": "arduousfantasy:block/forgotten_grove_stone",
+    "side": "arduousfantasy:block/forgotten_grove_stone"
+  }
+}

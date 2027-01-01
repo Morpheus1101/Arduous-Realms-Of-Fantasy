@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/crystalline_wastes_stone",
+    "bottom": "arduousfantasy:block/crystalline_wastes_stone",
+    "side": "arduousfantasy:block/crystalline_wastes_stone"
+  }
+}

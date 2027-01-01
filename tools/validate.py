@@ -116,7 +116,7 @@ for c in tree_configs:
  leaf=c['foliage_provider']['state']['Properties']
  require(leaf['persistent']=='false' and leaf['distance']=='7',
          'Tree should use ordinary decay, not persistent leaves: '+log['Name'])
-require(len(blocks)==810,'Unexpected registered block total')
+require(len(blocks)==990,'Unexpected registered block total')
 print(f'{len(docs):,} JSON resources; {checks:,} integrity assertions; {len(errors)} errors.')
 if errors:print('\n'.join(errors[:100]));sys.exit(1)
 print('PASS: asset references, block loot, biome features, world presets, textures, custom feature graph.')

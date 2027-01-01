@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:bloodroot_forest_dirt"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:bloodroot_forest_dirt_slab",
+    "count": 6
+  }
+}

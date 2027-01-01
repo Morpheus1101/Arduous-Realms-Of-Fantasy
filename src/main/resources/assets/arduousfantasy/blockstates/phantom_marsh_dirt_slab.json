@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/phantom_marsh_dirt_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/phantom_marsh_dirt_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/phantom_marsh_dirt"
+    }
+  }
+}

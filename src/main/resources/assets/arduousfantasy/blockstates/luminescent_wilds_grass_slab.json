@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/luminescent_wilds_grass_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/luminescent_wilds_grass_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/luminescent_wilds_grass_block"
+    }
+  }
+}

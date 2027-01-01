@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/shimmering_savannah_grass_block_top",
+    "bottom": "arduousfantasy:block/shimmering_savannah_dirt",
+    "side": "arduousfantasy:block/shimmering_savannah_grass_slab_side"
+  }
+}

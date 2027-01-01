@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:thunderpeak_mountains_stone"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:thunderpeak_mountains_stone_slab",
+    "count": 6
+  }
+}

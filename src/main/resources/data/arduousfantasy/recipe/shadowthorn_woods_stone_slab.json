@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:shadowthorn_woods_stone"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:shadowthorn_woods_stone_slab",
+    "count": 6
+  }
+}

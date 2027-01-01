@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "arduousfantasy:block/sunfire_forest_grass_block_top",
+    "side": "arduousfantasy:block/sunfire_forest_grass_block_side",
+    "bottom": "arduousfantasy:block/sunfire_forest_dirt"
+  }
+}

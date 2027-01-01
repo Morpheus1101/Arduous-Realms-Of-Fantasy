@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/azure_mangroves_dirt",
+    "bottom": "arduousfantasy:block/azure_mangroves_dirt",
+    "side": "arduousfantasy:block/azure_mangroves_dirt"
+  }
+}

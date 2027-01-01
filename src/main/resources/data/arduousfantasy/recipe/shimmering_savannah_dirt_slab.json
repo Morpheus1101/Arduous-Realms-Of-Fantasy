@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:shimmering_savannah_dirt"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:shimmering_savannah_dirt_slab",
+    "count": 6
+  }
+}

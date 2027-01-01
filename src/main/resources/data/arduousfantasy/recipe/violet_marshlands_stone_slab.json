@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:violet_marshlands_stone"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:violet_marshlands_stone_slab",
+    "count": 6
+  }
+}

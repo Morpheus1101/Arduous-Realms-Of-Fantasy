@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:astral_meadows_stone"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:astral_meadows_stone_slab",
+    "count": 6
+  }
+}

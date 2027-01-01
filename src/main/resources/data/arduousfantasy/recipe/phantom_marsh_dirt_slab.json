@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:phantom_marsh_dirt"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:phantom_marsh_dirt_slab",
+    "count": 6
+  }
+}

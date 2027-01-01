@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:mycelial_kingdom_dirt"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:mycelial_kingdom_dirt_slab",
+    "count": 6
+  }
+}

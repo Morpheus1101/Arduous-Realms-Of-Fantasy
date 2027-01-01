@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "arduousfantasy:ancient_titanwood_forest_dirt"
+    }
+  },
+  "result": {
+    "id": "arduousfantasy:ancient_titanwood_forest_dirt_slab",
+    "count": 6
+  }
+}
