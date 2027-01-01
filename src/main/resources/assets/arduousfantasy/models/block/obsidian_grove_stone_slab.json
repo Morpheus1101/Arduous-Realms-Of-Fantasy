@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "arduousfantasy:block/obsidian_grove_stone",
+    "bottom": "arduousfantasy:block/obsidian_grove_stone",
+    "side": "arduousfantasy:block/obsidian_grove_stone"
+  }
+}

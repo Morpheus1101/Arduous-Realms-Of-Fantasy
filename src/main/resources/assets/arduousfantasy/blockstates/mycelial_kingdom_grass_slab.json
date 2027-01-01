@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/mycelial_kingdom_grass_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/mycelial_kingdom_grass_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/mycelial_kingdom_grass_block"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:crystalline_wastes_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:crystalline_wastes_stone_slab",
+    "count": 6
+  }
+}

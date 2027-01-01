@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/celestial_plains_stone_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/celestial_plains_stone_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/celestial_plains_stone"
+    }
+  }
+}

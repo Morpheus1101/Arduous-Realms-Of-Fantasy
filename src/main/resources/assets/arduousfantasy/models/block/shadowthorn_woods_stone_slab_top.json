@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/shadowthorn_woods_stone",
+    "bottom": "arduousfantasy:block/shadowthorn_woods_stone",
+    "side": "arduousfantasy:block/shadowthorn_woods_stone"
+  }
+}

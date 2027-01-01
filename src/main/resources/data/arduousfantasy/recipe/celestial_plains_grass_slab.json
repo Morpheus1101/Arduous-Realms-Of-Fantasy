@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:celestial_plains_grass_block"
+  },
+  "result": {
+    "id": "arduousfantasy:celestial_plains_grass_slab",
+    "count": 6
+  }
+}

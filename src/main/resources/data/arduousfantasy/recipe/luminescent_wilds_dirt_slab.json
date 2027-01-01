@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:luminescent_wilds_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:luminescent_wilds_dirt_slab",
+    "count": 6
+  }
+}

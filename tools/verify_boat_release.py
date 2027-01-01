@@ -13,7 +13,7 @@ assert len(boats)==60 and len(cat['woods'])==30
 with ZipFile(jar) as z:
     assert not z.testzip()
     names=set(z.namelist())
-    assert not any('PlankRecipeTests' in f or 'ArduousGameTests' in f or '/test_instance/' in f or f.endswith('/test_arena.nbt') for f in names)
+    assert not any('PlankRecipeTests' in f or 'ArduousGameTests' in f or 'TerrainTests' in f or '/test_instance/' in f or f.endswith('/test_arena.nbt') for f in names)
     assert 'com/arduous/fantasy/FantasyBoats.class' in names
     assert ('com/arduous/fantasy/FantasyBoatClient.class' in names or 'META-INF/enumextensions.json' in names)
     for item in boats:
@@ -27,11 +27,13 @@ with ZipFile(jar) as z:
     assert z.read('LICENSE')==(ROOT/'LICENSE').read_bytes()
     meta=tomllib.loads(z.read('META-INF/neoforge.mods.toml').decode('utf-8'))
     assert meta['mods'][0]['modId']=='arduousfantasy'
-    assert jar.name == 'arduousfantasy-'+meta['mods'][0]['version']+'.jar'
+    minecraft_version = next(line.split('=',1)[1].strip() for line in (ROOT/'gradle.properties').read_text().splitlines() if line.startswith('minecraft_version='))
+    assert jar.name == 'arduousfantasy-'+meta['mods'][0]['version']+'-'+minecraft_version+'.jar'
     assert meta['license']=='All Rights Reserved'
     deps={d['modId']:d for d in meta['dependencies']['arduousfantasy']}
-    assert set(deps)=={'minecraft','neoforge'}
-    assert all(d['type']=='required' and d['side']=='BOTH' for d in deps.values())
+    assert set(deps)=={'minecraft','neoforge','skysgrassslabs','skysterrainsmoother'}
+    assert all(deps[n]['type']=='required' and deps[n]['side']=='BOTH' for n in ('minecraft','neoforge'))
+    assert all(deps[n]['type']=='optional' and deps[n]['side']=='BOTH' and deps[n]['ordering']=='AFTER' and deps[n]['versionRange']=='[0,)' for n in ('skysgrassslabs','skysterrainsmoother'))
     source_metadata=res/'META-INF/neoforge.mods.toml'
     if '${mod_version}' not in source_metadata.read_text():
         assert z.read('META-INF/neoforge.mods.toml')==source_metadata.read_bytes()

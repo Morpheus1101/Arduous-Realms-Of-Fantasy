@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:luminescent_wilds_stone"
+  },
+  "result": {
+    "id": "arduousfantasy:luminescent_wilds_stone_slab",
+    "count": 6
+  }
+}

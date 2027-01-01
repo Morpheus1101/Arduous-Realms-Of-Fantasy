@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "arduousfantasy:celestial_highlands_dirt"
+  },
+  "result": {
+    "id": "arduousfantasy:celestial_highlands_dirt_slab",
+    "count": 6
+  }
+}

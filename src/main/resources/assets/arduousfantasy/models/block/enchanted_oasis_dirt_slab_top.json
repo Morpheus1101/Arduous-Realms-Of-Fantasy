@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "arduousfantasy:block/enchanted_oasis_dirt",
+    "bottom": "arduousfantasy:block/enchanted_oasis_dirt",
+    "side": "arduousfantasy:block/enchanted_oasis_dirt"
+  }
+}

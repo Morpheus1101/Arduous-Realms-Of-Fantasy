@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arduousfantasy:block/emerald_basin_stone_slab"
+    },
+    "type=top": {
+      "model": "arduousfantasy:block/emerald_basin_stone_slab_top"
+    },
+    "type=double": {
+      "model": "arduousfantasy:block/emerald_basin_stone"
+    }
+  }
+}
